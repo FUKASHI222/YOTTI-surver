@@ -1945,7 +1945,7 @@ const WEAPONS=[
  {id:'ricosnipe',cat:'sniper',rar:2,name:'跳弾スナイパー',kind:'sniper',dmg:84,rate:1.05,mag:5,res:25,rel:2.1,spr:.002,bounce:2,zoom:1,color:0x2f7f8a,snd:240,snd2:7000,len:.82,tracer:0x7fe8ff,desc:'弾が壁や床で2回まで跳ね返る。物陰の敵を跳弾で狙い撃て。'},
  {id:'hawkauto',cat:'sniper',rar:3,name:'鷹の目オートスナイパー',kind:'sniper',dmg:36,rate:.22,mag:15,res:75,rel:2.4,spr:.007,auto:1,zoom:1,color:0x6b6250,snd:360,snd2:3400,len:.8,tracer:0xffd890,desc:'フルオートで撃てる狙撃銃。スコープ越しの連射で仕留める。'},
  {id:'sougetsu',cat:'sniper',rar:4,name:'双月スナイパー',kind:'sniper',dmg:72,burst:2,rate:1.2,mag:10,res:40,rel:2.3,spr:.001,pierce:2,kb:.25,zoom:1,color:0x1e2240,snd:200,snd2:7500,len:.9,tracer:0xd8c8ff,desc:'上下2本の銃身から月光弾を2連射。2発とも当てれば一撃。'},
- {id:'solarlance',cat:'sniper',rar:5,name:'サンバーストランス',kind:'sniper',dmg:170,rate:.25,mag:1,res:20,rel:5,spr:0,zoom:1,bounce:10,beamW:7.8,beamHit:3,bspd:110,mob:.25,color:0xfff3c4,snd:200,snd2:5200,len:.95,tracer:0xffe11a,desc:'極太の黄色い光弾が壁や床で10回まで跳ね返りながら飛んでいく。1発ごとに5秒のリロード。'},
+ {id:'solarlance',cat:'sniper',rar:5,name:'サンバーストランス',kind:'sniper',dmg:170,rate:.25,mag:1,res:20,rel:5,spr:0,zoom:1,bounce:25,beamW:15.6,beamHit:6,bspd:110,mob:.25,color:0xfff3c4,snd:200,snd2:5200,len:.95,tracer:0xffe11a,desc:'極太の黄色い光弾が壁や床で25回まで跳ね返りながら飛んでいく。1発ごとに5秒のリロード。'},
  /*NEWW:sniper*/
  {id:'drumsg',cat:'heavy',rar:0,name:'ドラムショットガン',kind:'shotgun',dmg:8,pel:6,rate:.3,mag:16,res:64,rel:2.6,spr:.09,auto:1,kb:.04,color:0x5a5f4a,snd:170,snd2:1000,len:.62,desc:'ドラム給弾のフルオート散弾銃。近距離で撃ちまくれ。'},
  {id:'minibaz',cat:'heavy',rar:0,name:'ミニバズーカ',kind:'rocket',dmg:85,rate:.75,mag:3,res:15,rel:2.6,rocket:{r:3,spd:30},color:0x7a8a4a,snd:130,snd2:850,len:.6,desc:'3連装の小型バズーカ。弾が速く、爆風は小さめ。'},
@@ -5570,7 +5570,7 @@ function rayBlockN(o,d,maxD,n){
     if(tx<ty&&tx<tz){x+=sx;t=tx;tx+=tdx;ax=0;}else if(ty<tz){y+=sy;t=ty;ty+=tdy;ax=1;}else{z+=sz;t=tz;tz+=tdz;ax=2;}
   }
   n.set(0,0,0);return maxD;}
-const BN_TH=touchUI?0.055:0.042,BN_MAX=12,BNS=[],BND=[],BNE=[],BNR=[],BNL=new Float32Array(BN_MAX),BNW=new Uint8Array(BN_MAX),bnN=new V3(),bnSeen=new Set();
+const BN_TH=touchUI?0.055:0.042,BN_MAX=27,BNS=[],BND=[],BNE=[],BNR=[],BNL=new Float32Array(BN_MAX),BNW=new Uint8Array(BN_MAX),bnN=new V3(),bnSeen=new Set();
 // path budget: bounce<=4 (astro, the 2-bounce guns) keeps 110; longer ricochets get 110+15 per bounce (or w.bounceLen). w.beamW = beam width multiplier (streak + glow sleeve + core, bounce sparks)
 const bnLen=w=>w.bounceLen||(w.bounce>4?110+15*w.bounce:110),bnTh=w=>BN_TH*(w.beamW||1),bnLife=w=>w.beamW?0.24:0.1,bnSp=w=>w.beamW?1.5:1;
 for(let i=0;i<BN_MAX;i++){BNS.push(new V3());BND.push(new V3());BNE.push(new V3());BNR.push(new V3());}
@@ -5611,7 +5611,7 @@ function fatHits(o,d,L,m,out){out=out||[];out.length=0;const R=0.25*m;
     const head=cy>=en.y+1.5*s;out.push({t,object:{userData:{enemy:en,head}},point:new V3(px,cy,pz)});}
   out.sort((a,b)=>a.t-b.t);return out;}
 /* travelling ricochet bolt (w.bspd = world units / s): the bouncePath is copied into a pooled bolt that flies along it. Player bolts sweep [d0,d1] each sim step with the fat test (damage / pierce / kill flags as fireBounce); remote bolts (netOnFire) only animate */
-const BOLT_MAX=6,BOLT_TRL=0.06,BOLT_TS=1.5,BOLT_HL=1.8,BOLT_NEAR=1.3,bolts=[],boltHits=[],boltO=new V3(),boltP=new V3(),boltQ=new V3(),boltI=new V3();
+const BOLT_MAX=6,BOLT_TRL=0.06,BOLT_TS=1.5,BOLT_HL=1.8,BOLT_NEAR=2.6,bolts=[],boltHits=[],boltO=new V3(),boltP=new V3(),boltQ=new V3(),boltI=new V3();
 function boltMake(){const mk=(c,o,add)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending});
   const m=new THREE.Mesh(trGeo,mk(0xffe11a,0.95,false));m.visible=false;m.frustumCulled=false;scene.add(m);
   const halo=new THREE.Mesh(trGeo,mk(0xffe11a,0.22,true));halo.scale.set(2.8,2.8,1.2);halo.position.z=-0.1;halo.frustumCulled=false;m.add(halo);
@@ -5636,7 +5636,7 @@ function boltRemote(w,o,a,lid){const n=Math.min(BN_MAX,Math.floor(a.length/3));i
 function boltSeg(b,s){let i=0;while(i<b.n-1&&b.C[i+1]<s)i++;return i;}
 // drawn position at path distance s (segment 0 is drawn from the muzzle v0; the hit test uses the camera ray)
 function boltAt(b,s,out){const i=boltSeg(b,s);if(i===0){const L=b.L[0];return out.lerpVectors(b.v0,b.E[0],L>1e-6?Math.min(1,s/L):1);}return out.copy(b.S[i]).addScaledVector(b.D[i],s-b.C[i]);}
-const boltFade=(b,s)=>b.cos?1:Math.max(0.2,Math.min(1,(s-BOLT_NEAR)/5+0.2));
+const boltFade=(b,s)=>b.cos?1:Math.max(0.2,Math.min(1,(s-BOLT_NEAR)/8+0.2));
 // player bolt: hit test of the swept part [d0,d1] (split at the corners); returns the path distance where it stopped, or -1
 function boltSweep(b,d0,d1){const w=b.w;
   for(let i=0;i<b.n;i++){const c0=b.C[i],c1=b.C[i+1];if(c1<d0||c0>d1||b.L[i]<=0)continue;const a=Math.max(d0,c0)-c0,e=Math.min(d1,c1)-c0;if(e<a)continue;
@@ -8005,7 +8005,7 @@ function netValidateHit(g,ev){const bad=r=>{console.warn('[net] hit from '+g+' r
   if(typeof dmg!=='number'||!Number.isFinite(dmg)||dmg<=0)return bad('dmg');
   if(!ngNums(ev,5,9))return bad('fields');
   if(typeof wid!=='string')return bad('wid');const w=wid==='grenade'?null:W(wid);if(wid!=='grenade'&&(!w||!ngHasW(s,wid)))return bad('weapon');
-  if(w&&w.bspd&&!(performance.now()-(s._bsT||-1e9)<6000))return bad('bolt time');
+  if(w&&w.bspd&&!(performance.now()-(s._bsT||-1e9)<Math.max(6000,bnLen(w)/w.bspd*1000+3000)))return bad('bolt time');
   const a=s.ent;if(!a||(a.dead&&!(w&&w.bspd)))return false;// shot from just before death: dropped quietly (a travelling bolt may land after its shooter died)
   let vp,vy;if(vn===0){if(P.dead||P.spawnProt>0)return false;vp=P.pos;vy=P.pos.y;}else{const ve=MP.slots[vn].ent;if(!ve||ve.dead||ve.prot>0)return false;vp=ve.g.position;vy=ve.y;}
   if(!hostileId(g,vn))return bad('friendly');
@@ -8187,7 +8187,7 @@ function netSanLo(src){const lo={},lv={};for(const c of CAT_ORDER){lo[c]=null;co
 function netSig(){return NET_V+':'+WEAPONS.length+':'+STAGES.map(s=>s.id).join()+':'+N;}
 function netMapHash(){let h=0x811c9dc5;for(const A of [H,C,R])for(let i=0;i<A.length;i++){h^=A[i];h=Math.imul(h,16777619);}return h>>>0;}
 // wire values: finite numbers, short strings, or one level of number arrays (f-event end points / velocities, sc score lists)
-function netOkVal(v,d){if(typeof v==='number')return Number.isFinite(v);if(typeof v==='string')return v.length<=16;if(typeof v==='boolean'||v===null)return true;if(Array.isArray(v)&&!d&&v.length<=36)return v.every(x=>netOkVal(x,1));return false;}/* 36 = 3*BN_MAX: a 10-bounce shot sends 11 end points */
+function netOkVal(v,d){if(typeof v==='number')return Number.isFinite(v);if(typeof v==='string')return v.length<=16;if(typeof v==='boolean'||v===null)return true;if(Array.isArray(v)&&!d&&v.length<=3*BN_MAX)return v.every(x=>netOkVal(x,1));return false;}/* 3*BN_MAX: a 25-bounce shot sends 26 end points */
 function netOkEv(ev){return Array.isArray(ev)&&ev.length>=1&&ev.length<=16&&typeof ev[0]==='string'&&ev[0].length<=6&&ev.every((x,i)=>i===0||netOkVal(x,0));}
 function netEvs(d){return Array.isArray(d[1])&&d[1].length<=NET_EVMAX?d[1].filter(netOkEv):[];}
 // ---- lazy PeerJS loader (unpkg, then jsdelivr; 10 s overall) ----

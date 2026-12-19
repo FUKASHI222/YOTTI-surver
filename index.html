@@ -6605,7 +6605,7 @@ const MAILS=[
   {id:'lv10',t:'レベル10達成ボーナス',b:'レベル10到達おめでとうございます！',r:{c:500,g:30},when:()=>level(save.xp)>=10},
 ];
 // serial codes: compared after normalising (NFKC, upper-case, no spaces/hyphens)
-const CODES={BLOCKSTART:{r:{c:500},t:'スタートダッシュ'},BLASTER2026:{r:{g:30},t:'2026記念'},NEONCITY:{r:{c:300,g:5},t:'ネオンシティ'},SNOWFORT:{r:{c:300,g:5},t:'雪の要塞'},ALLWEAPONS:{all:1,r:{},t:'全武器解放'},MODULES:{mch:{n:3,p:1},r:{},t:'モジュールチェスト'}};
+const CODES={BLOCKSTART:{r:{c:500},t:'スタートダッシュ'},BLASTER2026:{r:{g:30},t:'2026記念'},NEONCITY:{r:{c:300,g:5},t:'ネオンシティ'},SNOWFORT:{r:{c:300,g:5},t:'雪の要塞'},ALLWEAPONS:{all:1,r:{},t:'全武器解放'},MODULES:{mch:{n:3,p:1},r:{},t:'モジュールチェスト'},ALLMODULES:{amod:1,r:{},t:'全モジュール配布'}};
 // ALLWEAPONS: every weapon (part weapons too) is owned at once at Lv1 or higher; empty slots get the best weapon of their category
 function unlockAllWeapons(){
   let n=0;WEAPONS.forEach(w=>{if(!save.owned[w.id]){save.owned[w.id]=1;n++;}});
@@ -6668,6 +6668,11 @@ function redeemCode(){
     save.mail.extra.push({id:'code_'+k,t:'シリアルコード「'+c.t+'」',b:'シリアルコード「'+k+'」で、すべての武器（'+WEAPONS.length+'種）が解放されました。\n格納庫で装備を変更できます。',r:{c:0,g:0},at:Date.now()});
     if(save.mail.extra.length>50)save.mail.extra.shift();
     persist();sfx.chest();say('成功！すべての武器を解放しました（新しく'+n+'種）',true);$('codeIn').value='';mailBadge();return;}
+  if(c.amod){save.codes[k]=1;let n=0;/* ALLMODULES: one of every module: 4 types x rarities 0-4, plus a mythic of every type with every special (4x5) = 40 */
+    for(const t of MOD_TK){for(let r=0;r<5;r++){save.mods.push({u:save.modU++,t,r,sp:null});n++;}for(const sp of MOD_SPK){save.mods.push({u:save.modU++,t,r:5,sp});n++;}}
+    modDirty();save.mail.extra.push({id:'code_'+k,t:'シリアルコード「'+c.t+'」',b:'シリアルコード「'+k+'」で、すべてのモジュール（'+n+'個）を受け取りました。\nロビーの🧩ボタン（モジュール画面）や格納庫で装備できます。',r:{c:0,g:0},at:Date.now()});
+    if(save.mail.extra.length>50)save.mail.extra.shift();
+    persist();sfx.chest();say('成功！すべてのモジュール（'+n+'個）を獲得しました',true);codeIn.value='';mailBadge();return;}
   if(c.mch){save.codes[k]=1;save.mchest.n=Math.min(9999,save.mchest.n+c.mch.n);save.mchest.p=Math.min(9999,save.mchest.p+c.mch.p);
     save.mail.extra.push({id:'code_'+k,t:'シリアルコード「'+c.t+'」',b:'シリアルコード「'+k+'」で、'+MOD_CHEST.n.name+'×'+c.mch.n+' と '+MOD_CHEST.p.name+'×'+c.mch.p+' を受け取りました。\nロビーの🧩ボタン（モジュール画面）で開けられます。',r:{c:0,g:0},at:Date.now()});
     if(save.mail.extra.length>50)save.mail.extra.shift();

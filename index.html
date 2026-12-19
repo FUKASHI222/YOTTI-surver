@@ -1918,6 +1918,7 @@ const WEAPONS=[
  {id:'apistol',cat:'backup',rar:2,name:'徹甲ピストル',kind:'pistol',dmg:45,rate:.38,mag:7,res:Infinity,rel:1.7,spr:.004,pierce:99,kb:.15,color:0x3d4450,snd:300,snd2:2800,len:.44,tracer:0xffd27a,desc:'徹甲弾が一直線上の敵を全て貫く高精度ピストル。弾数無限。'},
  {id:'ricopist',cat:'backup',rar:3,name:'リコシェピストル',kind:'pistol',dmg:32,rate:.25,mag:10,res:Infinity,rel:1.5,spr:.006,bounce:2,color:0x2f3a4f,snd:520,snd2:3600,len:.38,tracer:0xffc23a,desc:'弾が床や壁で2回まで跳ね返り、物陰の敵も狙える。弾数無限。'},
  {id:'solarcan',cat:'backup',rar:4,name:'ソーラーハンドキャノン',kind:'pistol',dmg:46,rate:.55,mag:6,res:Infinity,rel:1.9,spr:.005,expl:{r:2.2,d:26},burn:1,kb:.2,color:0xe8e2d0,snd:170,snd2:1400,len:.4,tracer:0xffb030,desc:'太陽の弾を撃つ大型拳銃。着弾点で炸裂し、当てた敵を燃やす。弾数無限。'},
+ {id:'quadorb',cat:'backup',rar:5,name:'エレメンタルオーブ',kind:'laser',dmg:25,rate:.0706,mag:100,res:Infinity,rel:1.8,spr:.004,auto:1,orbs:1,color:0xffffff,snd:900,snd2:4200,len:.5,tracer:0xffffff,desc:'両手と頭上に浮かぶ4つのエネルギー球から順番に光線を放つ。赤＝爆発、黄＝毒の爆発、青＝スロウの爆発、黄緑＝爆発＋近くの味方を回復。'},
  /*NEWW:backup*/
  {id:'rivet',cat:'special',rar:0,name:'リベットシューター',kind:'pistol',dmg:30,rate:.28,mag:12,res:72,rel:1.4,spr:.008,pierce:3,kb:.12,color:0x4f7ca8,snd:780,snd2:2200,len:.44,desc:'重いリベットを単発で撃ち、敵を3体まで貫く。'},
  {id:'popgl',cat:'special',rar:0,name:'ポップランチャー',kind:'gl',dmg:42,rate:.5,mag:8,res:40,rel:1.9,lob:{r:2.6},color:0xf08a24,snd:190,snd2:1100,len:.42,desc:'小型の榴弾を素早く連射する。爆発は小さめ。'},
@@ -2063,7 +2064,7 @@ const shadeHex=(h,k)=>{const f=v=>Math.max(0,Math.min(255,Math.round(v*k)));retu
 function buildWeapon(w,withHand){
   const g=new THREE.Group();const m=lambMat(w.color);const acc=lambMat(RAR[w.rar].c);const glow=basicMat(RAR[w.rar].c);
   const L=w.len||.4;let tipZ=-L-0.15;const fn=WM[w.id];
-  if(fn){const t=fn(g,{box,m,acc,glow,dark:darkMat,L,lamb:lambMat,basic:basicMat,w,shade:shadeHex});if(Number.isFinite(t))tipZ=t;}
+  if(fn){const t=fn(g,{box,m,acc,glow,dark:darkMat,L,lamb:lambMat,basic:basicMat,w,shade:shadeHex,fp:!!withHand});if(Number.isFinite(t))tipZ=t;}
   else switch(w.kind){
     case 'pistol':box(.08,.09,L,m,0,0,-L/2,g);box(.06,.15,.07,darkMat,0,-.1,-.04,g).rotation.x=.25;box(.045,.045,.1,darkMat,0,.012,-L-.04,g);
       if(w.id==='revolver')box(.1,.1,.12,darkMat,0,0,-.13,g);break;
@@ -2086,14 +2087,15 @@ function buildWeapon(w,withHand){
   }
   if(!fn&&!w.melee&&w.kind!=='bow'){box(.085,.022,L*.5,acc,0,.056,-L*.45,g);}
   if(!fn&&w.rar>=4&&!w.melee)box(.02,.02,.02,glow,.05,.03,-L*.3,g);
-  if(withHand){box(.09,.09,.13,handMat,0,w.melee?-.02:-.15,w.melee?.05:0,g);box(.11,.11,.26,sleeveMat,0,w.melee?-.03:-.16,w.melee?.23:.19,g);if(w.melee)box(.11,.11,.5,sleeveMat,0,-.03,.58,g);// melee: longer forearm sleeve (thrust / reap / draw turn the arm toward the camera)
+  if(withHand&&!w.orbs){box(.09,.09,.13,handMat,0,w.melee?-.02:-.15,w.melee?.05:0,g);box(.11,.11,.26,sleeveMat,0,w.melee?-.03:-.16,w.melee?.23:.19,g);if(w.melee)box(.11,.11,.5,sleeveMat,0,-.03,.58,g);// melee: longer forearm sleeve (thrust / reap / draw turn the arm toward the camera)
     if(w.twin){const a=new THREE.Group();a.name='twin1';while(g.children.length)a.add(g.children[0]);g.add(a);const o=a.clone();o.name='twin2';o.scale.x=-1;g.add(o);}}// twin: right gun (twin1) + mirrored left-hand copy (twin2); placeGun spreads them either side of the crosshair
   let flash=null;if(!w.melee){// star muzzle flash tinted by the weapon's tracer colour: cross + diagonal arms, white core, additive glow halo, forward jet
     const fc=w.tracer&&w.tracer!==0xffee88?w.tracer:0xffd23f,fm=basicMat(fc),hm=flashHaloMat(fc);
     flash=box(.24,.07,.07,fm,0,.012,tipZ-.03,g);box(.07,.24,.07,fm,0,0,0,flash);
     const dg=box(.17,.05,.05,fm,0,0,0,flash);dg.rotation.z=Math.PI/4;const dg2=box(.17,.05,.05,fm,0,0,0,flash);dg2.rotation.z=-Math.PI/4;
     box(.11,.11,.11,basicMat(0xffffff),0,0,0,flash);box(.06,.06,.2,basicMat(0xfff6d0),0,0,-.1,flash);box(.2,.2,.04,hm,0,0,.01,flash);
-    flash.visible=false;if(withHand&&w.twin)g.getObjectByName('twin1').add(flash);}
+    flash.visible=false;if(withHand&&w.twin)g.getObjectByName('twin1').add(flash);
+    if(withHand&&w.orbs&&g.userData.orbs){g.userData.orbs[0].add(flash);flash.position.set(0,0,-.03);flash.scale.setScalar(.5);}}
   return {g,flash};
 }
 /* small 2D icons for cards (drawn with canvas, pixel style side view) */
@@ -3955,6 +3957,63 @@ WM.solarcan=function(g,c){
   box(.068,.03,.085,acc,0,-.164,.045,g).rotation.x=.3;    // grip butt (rarity)
   return -.34;
 };
+/* elemental orbs (quadorb). ORB_COL is the fire order: 0 red (left hand), 1 yellow (upper left), 2 yellow-green (upper right), 3 blue (right hand) */
+const ORB_COL=[0xff3b3b,0xffd21a,0x8dff3a,0x3b8bff];
+const orbG={},orbMt={};
+function orbBall(i,fp){
+  if(!orbG.ico){orbG.ico=new THREE.IcosahedronGeometry(1,1);orbG.ring=new THREE.TorusGeometry(1,.07,4,24);orbG.oct=new THREE.OctahedronGeometry(1,0);}
+  const col=ORB_COL[i];let M=orbMt[col];
+  if(!M){const t=new THREE.Color(col).lerp(new THREE.Color(0xffffff),.6).getHex(),A=THREE.AdditiveBlending;
+    M=orbMt[col]={core:basicMat(t),shell:new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.55,depthWrite:false}),
+      glow:new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.22,depthWrite:false,blending:A}),
+      ring:new THREE.MeshBasicMaterial({color:t,transparent:true,opacity:.85,depthWrite:false,blending:A})};}
+  const a=new THREE.Group(),b=new THREE.Group(),sp=new THREE.Group();a.name='orb'+i;a.add(b);b.add(sp);
+  const ball=(m,r)=>{const o=new THREE.Mesh(orbG.ico,m);o.scale.setScalar(r);b.add(o);return o;};
+  const core=ball(M.core,.022);ball(M.shell,.036);ball(M.glow,.054);
+  const rg=new THREE.Mesh(orbG.ring,M.ring);rg.scale.setScalar(.047);rg.rotation.x=1.2;sp.add(rg);
+  if(fp)for(let k=0;k<3;k++){const q=k*2.094;box(.008,.008,.008,basicMat(0xffffff),Math.cos(q)*.06,Math.sin(q*2)*.02,Math.sin(q)*.06,sp);}
+  const u=a.userData;u.k=0;
+  core.onBeforeRender=function(){const t=performance.now()*.001,dt=Math.min(.1,Math.max(0,t-(u.t||t)));u.t=t;
+    if(u.k>0)u.k=Math.max(0,u.k-dt*6);
+    b.position.y=Math.sin(t*2.1+i*1.9)*.007;b.scale.setScalar(1+Math.sin(t*4.2+i*1.3)*.07+u.k*.5);
+    sp.rotation.set(Math.sin(t*.9+i)*.5,t*(2.2+i*.3),0);};
+  return a;}
+/* first-person open hand, palm up; side -1 = left, +1 = right */
+function orbHand(side){const h=new THREE.Group();
+  box(.078,.078,.32,sleeveMat,0,-.014,.2,h);
+  box(.07,.06,.06,handMat,0,-.008,.065,h);
+  box(.09,.026,.1,handMat,0,0,0,h);
+  for(let k=0;k<4;k++)box(.018,.02,.052,handMat,-.0315+k*.021,.004,-.072,h).rotation.x=.35;
+  const th=box(.02,.02,.05,handMat,side*.052,.004,-.012,h);th.rotation.set(.2,-side*.6,0);
+  h.rotation.set(.32,side*.38,side*.15);return h;}
+WM.quadorb=function(g,c){
+  const O=[0,1,2,3].map(i=>orbBall(i,c.fp));g.userData.orbs=O;
+  if(c.fp){
+    const hL=orbHand(-1),hR=orbHand(1);g.add(hL,hR);for(const o of O)g.add(o);
+    /* portrait: the hands sit low in the corners (small) and the two hand orbs float higher, above the joystick and the fire button */
+    g.userData.orbLay=(pt,lo)=>{const s=pt?.62:1,
+      H=pt?[.165,-.45,-.62]:lo?[.36,-.325,-.62]:[.34,-.33,-.62],
+      U=pt?[.135,.17,-.7]:lo?[.47,.15,-.7]:[.4,.17,-.7];
+      g.position.set(0,0,0);g.rotation.set(0,0,0);g.scale.setScalar(1);
+      hL.position.set(-H[0],H[1],H[2]);hR.position.set(H[0],H[1],H[2]);hL.scale.setScalar(s);hR.scale.setScalar(s);
+      /* touch layouts keep the orbs off the buttons. Landscape: the hand orbs stay left of the jump / grenade column (about 218 px from the right edge), the upper-left orb right of the pause / board buttons. Portrait: the hand orbs stay above the fire button (top 246 px above the bottom), the upper orbs below the board button (bottom 214 px) */
+      const tf=Math.tan(gunCam.fov*Math.PI/360),h2=vpH/2,cl=!pt&&(lo||touchUI),
+        hx=cl?Math.max(.15,Math.min(H[0]-.006,(vpW/2-218-.074*vpH)/h2*tf*.635)):H[0]-.006,ux=cl?Math.max(.2,Math.min(U[0],(vpW/2-150)/h2*tf*.7)):U[0],
+        py=Math.max(.04,Math.min(.15,(h2-252-.0453*vpH)/h2*tf*.64)),uy=pt?Math.max(.06,Math.min(U[1],(h2-220-.0414*vpH)/h2*tf*.7)):U[1];
+      if(cl){hL.position.x=-hx-.006;hR.position.x=hx+.006;}
+      if(pt){O[0].position.set(-.148,-py,-.64);O[3].position.set(.148,-py,-.64);}
+      else{O[0].position.set(-hx,H[1]+.085,H[2]-.015);O[3].position.set(hx,H[1]+.085,H[2]-.015);}
+      O[1].position.set(-ux,uy,U[2]);O[2].position.set(ux,uy,U[2]);
+      for(const o of O)o.scale.setScalar(pt?.78:1);};
+    g.userData.orbWorld=(i,out,dist)=>{O[i].getWorldPosition(out).project(gunCam);out.z=.5;out.unproject(camera).sub(camera.position).normalize();return out.multiplyScalar(dist||.62).add(camera.position);};
+    return -.6;}
+  /* third person / lobby avatar / card icon: a square of the 4 orbs in the Y-Z plane, linked by a faint white frame */
+  const P=[[-.075,-.08],[.075,-.08],[.075,-.34],[-.075,-.34]],ln=basicMat(0xfff6d0);
+  O.forEach((o,i)=>{o.position.set(0,P[i][0],P[i][1]);o.scale.setScalar(1.25);g.add(o);});
+  box(.006,.15,.006,ln,0,0,-.08,g);box(.006,.15,.006,ln,0,0,-.34,g);box(.006,.006,.26,ln,0,.075,-.21,g);box(.006,.006,.26,ln,0,-.075,-.21,g);
+  const d=new THREE.Mesh(orbG.oct,basicMat(0xffffff));d.scale.setScalar(.024);d.position.set(0,0,-.21);g.add(d);
+  return -.38;
+};
 /*NEWWM:backup*/
 WM.rivet=function(g,c){
   const {box,m,acc,dark,lamb,w,shade}=c;
@@ -5144,7 +5203,7 @@ const SHORT={prism:'プリズム',phoenix:'不死鳥',meteor:'メテオ',titan:'
  knife:'ナイフ',hammer:'ハンマー',katana:'カタナ',flameaxe:'アックス',thunderblade:'大剣',scythe:'大鎌',gl:'ランチャ',laser:'レーザー',flamer:'火炎放射',blackhole:'重力砲',
  sniper:'スナイパ',nailgun:'ネイル',hunt:'ハント',drum:'ドラム',bow:'ボウ',railgun:'レール',stardust:'スター',rocket:'バズーカ',minigun:'ミニガン',swarm:'スウォーム',doom:'キャノン',
  scout:'スカウト',pump:'ポンプ',plasma:'プラズマ',flare:'フレア',mpistol:'マシピス',pipe:'パイプ',spear:'スピア',drill:'ドリル',paint:'ペイント',tesla:'テスラ',crossbow:'クロスボウ',mortar:'モルタル',
- csmg:'コンパクト',dbarrel:'ダブル',lmg:'LMG',dmr:'DMR',blazesg:'ブレイズ',vortexsmg:'ボルテク',nebula:'ネビュラ', slugsg:'スラッグ',hvyar:'バトルR',frostbr:'氷バースト',crackr:'クラッカー',railcb:'イオン',ricostorm:'リコAR', /*NEWSHORT:primary*/ pocketsg:'ポケショ',tripist:'トリプル',needlep:'ニードル',pocketgl:'ポケラン',heatlaser:'ヒートL',plasmatwin:'ツインプラ', derringer:'デリンジャ',handbow:'ハンドボウ',pyrotorch:'トーチ',apistol:'徹甲',ricopist:'リコピスト',solarcan:'ソーラー', /*NEWSHORT:backup*/ rivet:'リベット',popgl:'ポップ',frostspray:'クライオ',arcsmg:'アーク',plasmasplit:'スプリッタ',novaplasma:'ノヴァ',astro:'アストロ', pulsecarb:'パルス',harpoongun:'ハープン',ricomag:'跳弾',sonicsg:'ソニック',sunlaser:'ランス',stormlob:'ストーム', /*NEWSHORT:special*/ sdmr:'マークス',firebow:'火炎弓',trisnipe:'トライ',frostsnipe:'氷結',amrifle:'鋼鉄',raitei:'雷霆', leversnipe:'レバー',repxbow:'連射弓',blastdmr:'炸裂DMR',ricosnipe:'リコSR',hawkauto:'鷹の目',sougetsu:'双月',solarlance:'サンバー', /*NEWSHORT:sniper*/ drumsg:'ドラムSG',minibaz:'ミニバズ',flakcan:'フラック',heatgat:'ヒートG',twinrkt:'ツインロケ',voltrail:'雷電', hvturret:'タレット',hvclust:'クラスタ',hvnapalm:'ナパーム',hvacan:'オートキャ',hvballi:'バリスタ',hvrail:'リバレール', /*NEWSHORT:heavy*/};
+ csmg:'コンパクト',dbarrel:'ダブル',lmg:'LMG',dmr:'DMR',blazesg:'ブレイズ',vortexsmg:'ボルテク',nebula:'ネビュラ', slugsg:'スラッグ',hvyar:'バトルR',frostbr:'氷バースト',crackr:'クラッカー',railcb:'イオン',ricostorm:'リコAR', /*NEWSHORT:primary*/ pocketsg:'ポケショ',tripist:'トリプル',needlep:'ニードル',pocketgl:'ポケラン',heatlaser:'ヒートL',plasmatwin:'ツインプラ', derringer:'デリンジャ',handbow:'ハンドボウ',pyrotorch:'トーチ',apistol:'徹甲',ricopist:'リコピスト',solarcan:'ソーラー',quadorb:'オーブ', /*NEWSHORT:backup*/ rivet:'リベット',popgl:'ポップ',frostspray:'クライオ',arcsmg:'アーク',plasmasplit:'スプリッタ',novaplasma:'ノヴァ',astro:'アストロ', pulsecarb:'パルス',harpoongun:'ハープン',ricomag:'跳弾',sonicsg:'ソニック',sunlaser:'ランス',stormlob:'ストーム', /*NEWSHORT:special*/ sdmr:'マークス',firebow:'火炎弓',trisnipe:'トライ',frostsnipe:'氷結',amrifle:'鋼鉄',raitei:'雷霆', leversnipe:'レバー',repxbow:'連射弓',blastdmr:'炸裂DMR',ricosnipe:'リコSR',hawkauto:'鷹の目',sougetsu:'双月',solarlance:'サンバー', /*NEWSHORT:sniper*/ drumsg:'ドラムSG',minibaz:'ミニバズ',flakcan:'フラック',heatgat:'ヒートG',twinrkt:'ツインロケ',voltrail:'雷電', hvturret:'タレット',hvclust:'クラスタ',hvnapalm:'ナパーム',hvacan:'オートキャ',hvballi:'バリスタ',hvrail:'リバレール', /*NEWSHORT:heavy*/};
 WEAPONS.forEach(w=>w.short=SHORT[w.id]||w.name.slice(0,5));
 
 /* ---------- player / run ---------- */
@@ -5173,6 +5232,7 @@ function viewModel(w){
 }
 // portrait has a narrow gun frustum: show one twin pistol only and pull short guns inward/up so they aren't a sliver behind the fire button
 function placeGun(w,g){
+  if(w.orbs&&g.userData.orbLay){g.userData.orbLay(vpH>vpW,vpH<=480);return;}
   const pt=vpH>vpW;
   // twin pistols: one gun per hand, mirrored either side of the crosshair and toed in slightly; portrait's narrow frustum keeps the right gun only
   if(w.twin){const a=g.getObjectByName('twin1'),b=g.getObjectByName('twin2');if(a&&b){const X=pt?0:0.22/g.scale.x;g.rotation.y=0;g.position.set(pt?0.13:0,pt?-0.13:-0.18,-0.42);
@@ -5390,7 +5450,7 @@ function respawnBot(s){
 }
 function respawnPlayer(){
   const p=pickSpawn(MP.me());P.pos.set(p.x,0,p.z);P.vel.set(0,0,0);P.yaw=spawnYaw(p.x,p.z,MP.me())+Math.PI;P.pitch=0;// spawnYaw is a bot heading (forward = sin,cos); the camera looks down -z, hence +PI
-  Object.assign(P,{hp:P.maxHp,armor:0,dead:false,respawnT:0,spawnProt:2,reloading:0,burstLeft:0,swing:0,meleeHitT:0,swooshT:0,cool:0.3,grenades:2,grenTimer:0,lastAtkT:0,hurtT:0,regenT:0,dirT:0,onGround:true,land:0});
+  Object.assign(P,{hp:P.maxHp,armor:0,dead:false,respawnT:0,spawnProt:2,orbI:0,reloading:0,burstLeft:0,swing:0,meleeHitT:0,swooshT:0,cool:0.3,grenades:2,grenTimer:0,lastAtkT:0,hurtT:0,regenT:0,dirT:0,onGround:true,land:0});
   for(const c in runEq){const w=W(runEq[c]);runAmmo[w.id]={mag:wMag(w),res:w.res};}
   curW=WI(runEq.primary||runEq.backup||runEq.melee);showGun();gunRoot.visible=true;
   $('deathOv').classList.add('hidden');$('dmg').style.opacity=0;$('dir').style.opacity=0;$('reload').style.display='none';
@@ -5515,10 +5575,39 @@ function botTake(e,k){// bots use the same spots; fields the bot record may have
   return false;
 }
 const holes=[],lobs=[];
+/* elemental orbs (w.orbs): one orb per shot in order 0 red blast, 1 yellow poison blast, 2 yellow-green blast + ally heal, 3 blue slow blast */
+const ORB_C=[0xff3b3b,0xffd21a,0x8dff3a,0x3b8bff],ORB_X={r:1.6,d:10,ps:4,pt:3,sl:1.5,h:4,hr:8},orbV=new V3(),orbV2=new V3();let orbCur=-1;
+function orbAnchors(g){if(!g)return null;const u=g.userData;if(u._ob!==undefined)return u._ob;let r=null;const inG=o=>{for(let p=o;p;p=p.parent)if(p===g)return true;return false;};
+  g.traverse(c=>{const a=c.userData&&c.userData.orbs;if(!r&&Array.isArray(a)&&a.length>=4&&a.every(o=>o&&o.isObject3D&&inG(o)))r=a;});u._ob=r;return r;}/* anchors must still hang under g (a merged bot copy has none: muzzle fallback) */
+function orbOwn(w){if(orbCur<0||!w||!w.id)return false;const q=W(w.id);return !!(q&&q.orbs&&(w===q||w.bl));}
+function popTxt(pos,txt,col){const bx=$('dnums');if(!bx)return;let x=vpW/2,y=vpH*0.6;if(pos){orbV2.copy(pos).project(camera);if(orbV2.z>1)return;x=(orbV2.x+1)/2*vpW;y=(1-orbV2.y)/2*vpH;}
+  if(bx.children.length>14)bx.firstChild.remove();const d=document.createElement('div');d.className='dnum pix';d.textContent=txt;d.style.color=col;d.style.left=(x+(Math.random()-.5)*16)+'px';d.style.top=y+'px';bx.appendChild(d);setTimeout(()=>d.remove(),700);}
+const psn=[];/* poison DoT, host / offline only: {e,t,dps,by,wid,tk}; a new hit refreshes the timer instead of stacking */
+function psnAdd(e,by,wid,dps){if(ngCli()||!e||state!=='play')return;if(e===P?(P.dead||P.spawnProt>0):(e.dead||e.decor||e.prot>0))return;
+  for(const q of psn)if(q.e===e){q.t=ORB_X.pt;q.dps=Math.max(q.dps,dps);q.by=by;q.wid=wid;return;}
+  psn.push({e,t:ORB_X.pt,dps,by,wid,tk:0.5});}
+function psnUpd(dt){for(let i=psn.length-1;i>=0;i--){const q=psn[i],e=q.e,isP=e===P;
+  if(state!=='play'||(isP?P.dead:(e.dead||!enemies.includes(e)))){psn.splice(i,1);continue;}
+  q.t-=dt;q.tk-=dt;
+  if(q.tk<=0){q.tk+=0.5;const d=q.dps*0.5;
+    if(isP)hurtPlayer(d,null,q.by,q.wid);
+    else{const p=orbV.set(e.g.position.x,e.y+1.2*e.t.size,e.g.position.z);burst(p,Math.random()<.5?0xa040ff:0x7dff3a,2,2,0.09);
+      if(e.human&&ngHost())netHurtHuman(e,d,false,q.by,q.wid,null,null);else damageEnemy(e,d,false,p.clone(),0,{id:q.wid,ps:1},true,q.by);}}
+  const j=psn.indexOf(q);if(q.t<=0&&j>=0)psn.splice(j,1);}}
+/* the local player's orb hit on a bot / puppet: visuals here; poison and slow only where the game state is owned (offline / host) */
+function orbFx(e,k,by,wid,lm){const p=orbV.set(e.g.position.x,e.y+1.2*e.t.size,e.g.position.z),now=performance.now();
+  const fb=(k===1||k===3)&&now-(e._ofB||0)>80;if(fb)e._ofB=now;
+  if(k===1){if(fb)burst(p,0xa040ff,touchUI?2:3,2,0.07);if(by===0&&now-(e._psL||0)>900){e._psL=now;popTxt(orbV2.set(p.x,e.y+2.3*e.t.size,p.z),'毒','#c77dff');}psnAdd(e,by,wid,ORB_X.ps*lm);}
+  else if(k===3){if(fb)burst(p,0xb8f0ff,touchUI?2:3,2,0.07);if(!ngCli()&&!e.human)e.slowT=Math.max(e.slowT||0,ORB_X.sl);}}
+/* green orb direct hit: the shooter (slot id by, at pos) and every teammate within ORB_X.hr heal ORB_X.h, capped at max HP (offline / host) */
+function orbHeal(by,pos){const R2=ORB_X.hr*ORB_X.hr,h=ORB_X.h;
+  if(meAlive()&&!hostileId(by,0)){const dx=P.pos.x-pos.x,dy=P.pos.y-pos.y,dz=P.pos.z-pos.z;if(dx*dx+dy*dy+dz*dz<=R2&&P.hp<P.maxHp){P.hp=Math.min(P.maxHp,P.hp+h);updHUD();popTxt(null,'+'+h,'#8dff3a');}}
+  for(const e of enemies){if(e.dead||e.decor||hostileId(by,e.sid))continue;const p=e.g.position,dx=p.x-pos.x,dy=e.y-pos.y,dz=p.z-pos.z;if(dx*dx+dy*dy+dz*dz>R2||e.hp>=e.maxHp)continue;
+    e.hp=Math.min(e.maxHp,e.hp+h);burst(orbV.set(p.x,e.y+1.3*e.t.size,p.z),0x8dff3a,3,2,0.08);}}
 function clearWorld(){
   enemies.slice().forEach(removeEnemy);enemies.length=0;hitTargets.length=0;aliveCount=0;
   for(const arr of [eBullets,rockets,grenades,lobs,holes]){arr.forEach(b=>scene.remove(b.m));arr.length=0;}
-  shocks.forEach(s=>{scene.remove(s.m);s.m.material.dispose();});shocks.length=0;hitStop=0;phxClear();boltClear();metClear();
+  shocks.forEach(s=>{scene.remove(s.m);s.m.material.dispose();});shocks.length=0;hitStop=0;phxClear();boltClear();metClear();psn.length=0;
   for(const s of MP.slots){s.ent=null;s.respawnT=0;}
   $('deathOv').classList.add('hidden');showBoard(false);gunRoot.visible=true;
   pickups.forEach(p=>scene.remove(p.m));pickups.length=0;particles.forEach(p=>partFree.push(p));particles.length=0;partIM.count=0;tracerPool.forEach(t=>{t.life=0;t.l.visible=false;});impPool.forEach(f=>{f.life=0;f.m.visible=false;});ringPool.forEach(f=>{f.life=0;f.m.visible=false;});boomT=0;boomLight.intensity=0;
@@ -5529,7 +5618,7 @@ function resetRun(){
   for(const k in runAmmo)delete runAmmo[k];for(const c in runEq){const w=W(runEq[c]);runAmmo[w.id]={mag:wMag(w),res:w.res};}
   curW=WI(runEq.primary||runEq.backup||runEq.melee);showGun();hudCache={};
   Object.assign(P,{hp:100,maxHp:100,armor:0,kills:0,shots:0,hits:0,hsk:0,land:0,beatT:0,cool:0,reloading:0,recoil:0,speedBoost:1,yaw:Math.PI,pitch:0,hurtT:0,regenT:0,shake:0,grenades:2,grenCool:0,grenMax:3,grenRate:10,grenTimer:0,score:0,flashT:0,boots:false,jetpack:false,fuel:1,airJumps:0,swing:0,meleeHitT:0,swooshT:0,combo:0,comboT:0,dirT:0,burstLeft:0,burstT:0,
-    dead:false,respawnT:0,spawnProt:2,lastAtk:-1,lastAtkT:0,lastAtkW:null,deathFrom:-1,deathCamT:0});
+    dead:false,respawnT:0,spawnProt:2,orbI:0,lastAtk:-1,lastAtkT:0,lastAtkW:null,deathFrom:-1,deathCamT:0});
   for(const k in gunModels)if(gunModels[k].flash)gunModels[k].flash.visible=false;muzzleLight.intensity=0;gunFlashLight.intensity=0;$('lowhp').style.opacity=0;hudCache={};
   P.vel.set(0,0,0);runCoins=0;runGems=0;setZoom(false);
   $('dmg').style.opacity=0;$('reload').style.display='none';msgTimer=0;$('msg').style.opacity=0;$('combo').style.opacity=0;$('killfeed').innerHTML='';$('dnums').innerHTML='';$('dir').style.opacity=0;
@@ -5727,17 +5816,18 @@ function fireOnce(w){
   P.recoil=Math.min(P.recoil+(heavy?0.1:w.kind==='shotgun'?0.07:w.cone?0.004:0.035),heavy?0.22:0.12);
   // no firing recoil on the view: P.recoil now only drives the gun model's small kick, and firing adds no screen shake
   if(w.cone){P.coneSnd-=1;if(P.coneSnd<=0){beep('',900,0,0.18,0.12,true);P.coneSnd=3;}}else sfx.shot(w);
-  const fxc=w.tracer||0xffee88;
+  const ok=w.orbs?(P.orbI|0)&3:-1,fxc=ok>=0?ORB_C[ok]:w.tracer||0xffee88;
   const gm=viewModel(w);let sx=1;if(gm.tw&&gm.flash){const s=gm.tw[1].visible?(P.twS=P.twS?0:1):0;sx=s?-1:1;gm.tw[s].add(gm.flash);P.twK[s]=1;}// twin: shots alternate right/left; flash, light, sparks, tracer start and brass come from the gun that fired, and only that gun kicks
   muzzleLight.position.x=gunFlashLight.position.x=0.2*sx;if(gm.flash&&!w.cone){gm.flash.visible=true;gm.flash.rotation.z=Math.random()*3;gm.flash.scale.setScalar((heavy?1.1:0.8)+Math.random()*0.7);
     muzzleLight.color.setHex(0xffaa33);if(fxc!==0xffee88)muzzleLight.color.lerp(tmpCol.setHex(fxc),0.5);gunFlashLight.color.copy(muzzleLight.color);muzzleLight.intensity=heavy?2.6:2;gunFlashLight.intensity=heavy?2.2:1.6;P.flashT=heavy?0.07:0.05;}
   camera.getWorldPosition(camO);camera.getWorldDirection(camD);
   tipV.copy(camO).addScaledVector(camD,0.6);tmpA.set(0.2,-0.17,0).applyQuaternion(camera.quaternion);tipV.add(tmpA);
   if(gm.tw&&gm.flash){gm.flash.getWorldPosition(tmpA).project(gunCam);tmpA.z=0.5;tmpA.unproject(camera).sub(camO).normalize();tipV.copy(camO).addScaledVector(tmpA,0.62);}// twin: start at the muzzle actually on screen (gun camera -> world camera)
+  if(ok>=0){const oa=gm.orbs||orbAnchors(gm.g),ob=oa&&oa[ok];if(ob){ob.getWorldPosition(tmpA).project(gunCam);tmpA.z=0.5;tmpA.unproject(camera).sub(camO).normalize();tipV.copy(camO).addScaledVector(tmpA,0.62);ob.userData.k=1;if(gm.flash){ob.add(gm.flash);gm.flash.position.set(0,0,-.03);gm.flash.scale.multiplyScalar(0.3);}}orbCur=ok;P.orbI=(ok+1)&3;}/* elemental orbs: the beam starts at this shot's orb on screen, then the cycle moves on */
   if(!w.cone){// muzzle sparks flying forward + a brass casing kicked out to the right (bullet guns only)
     const ns=heavy?4:w.pel>1?3:(touchUI?1:2);
     for(let i=0;i<ns;i++){const sp=6+Math.random()*6;spawnPart(tipV,Math.random()<.5?fxc:0xfff2b0,0.035+Math.random()*0.03,camD.x*sp+(Math.random()-.5)*2.5,camD.y*sp+(Math.random()-.5)*2.5+0.5,camD.z*sp+(Math.random()-.5)*2.5,0.12+Math.random()*0.08,true);}
-    if(!w.rocket&&!w.lob&&!w.hole&&w.kind!=='bow'&&!(w.tracer&&w.rar>=3&&w.pel<=1&&/laser|rail|neon|aurora|galaxy|stardust|plasma|tesla|raitei|arcsmg|vortex|voltrail|astro|solarlance/.test(w.id))){tmpB.set(sx,0.8,0.3).applyQuaternion(camera.quaternion);
+    if(!w.rocket&&!w.lob&&!w.hole&&w.kind!=='bow'&&!(w.tracer&&w.rar>=3&&w.pel<=1&&/laser|rail|neon|aurora|galaxy|stardust|plasma|tesla|raitei|arcsmg|vortex|voltrail|astro|solarlance|quadorb/.test(w.id))){tmpB.set(sx,0.8,0.3).applyQuaternion(camera.quaternion);
       if(gm.tw){tmpB.set(sx*0.7,0.75,0).applyQuaternion(camera.quaternion).addScaledVector(camD,0.45);tmpA.set(0.03*sx,0.012,0).applyQuaternion(camera.quaternion).add(tipV).addScaledVector(camD,-0.05);}// twin: brass pops up/out of the firing gun's slide (just behind its on-screen muzzle) and drifts forward, instead of flying into the camera from a fixed point between the guns
       else tmpA.set(0.12*sx,-0.12,-0.35).applyQuaternion(camera.quaternion).add(camO);
       spawnPart(tmpA,w.id==='nebula'?0x9a5cff:0xd9a23a,gm.tw?0.022:0.03,tmpB.x*2.2+P.vel.x,tmpB.y*2.2+(gm.tw?0.5:1.6),tmpB.z*2.2+P.vel.z,gm.tw?0.45:0.55,false);}
@@ -5779,16 +5869,18 @@ function fireOnce(w){
       for(const h of hits){const en=h.object.userData.enemy;if(en.dead||en.decor||hitSeen.has(en))continue;hitSeen.add(en);hitAny=true;lastHit=h.point;
         const head=h.object.userData.head;const k=damageEnemy(en,wDmg(w)*(head?2:1),head,h.point,w.kb||0,w);anyHit=true;killed=killed||k;
         if(--pierceLeft<=0){end=h.point;break;}}
+      if(ok>=0&&p===0&&(hitAny||wallD<110)){explode((lastHit||end).clone(),ORB_X.d*lvMult(wLv(w))*wModStats(w).dmg,ORB_X.r,true,true,1,fxc,0,w.id,false,undefined,ok);if(ok===2&&hitAny){if(!ngCli())orbHeal(0,P.pos);else if(P.hp<P.maxHp)popTxt(null,'+'+ORB_X.h,'#8dff3a');}}
       if(w.rain&&p===0){const inM=v=>v.x>=0&&v.x<=N&&v.z>=0&&v.z<=N;if(lastHit&&!inM(end))end=lastHit.clone();if(inM(end)){rnSeed=1+((Math.random()*2147483646)|0);metRain(w,ngQ(end.x)/100,ngQ(end.y)/100,ngQ(end.z)/100,rnSeed,0,false,w.rain.d*lvMult(wLv(w))*wModStats(w).dmg);}}
       if(w.expl&&(hitAny||wallD<110))explode((lastHit||end).clone(),w.expl.d*lvMult(wLv(w))*wModStats(w).dmg,w.expl.r,true,true,1,undefined,0,w.id);
-      else if(!hitAny&&wallD<110){burst(end,0x9a9a9a,w.pel>1?1:3,2,0.07);if(w.pel<=1||Math.random()<.3){burst(end,fxc,w.pel>1?2:4,4,0.06);impactFx(end,fxc,w.pel>1?0.22:heavy?0.6:0.36);}}
+      else if(!hitAny&&wallD<110&&ok<0){burst(end,0x9a9a9a,w.pel>1?1:3,2,0.07);if(w.pel<=1||Math.random()<.3){burst(end,fxc,w.pel>1?2:4,4,0.06);impactFx(end,fxc,w.pel>1?0.22:heavy?0.6:0.36);}}
       else if(hitAny&&(w.pel<=1||p===0))impactFx(end,0xffffff,heavy?0.5:0.3);
       if(nf&&p<3)nf.push(ngQ(end.x),ngQ(end.y),ngQ(end.z));
-      tracer(tipV,end,w.tracer||0xffee88,w.kind==='sniper'?0.22:0,(w.kind==='sniper'||w.pierce>=99)?0.07:0);
+      tracer(tipV,end,fxc,w.kind==='sniper'?0.22:0,(w.kind==='sniper'||w.pierce>=99)?0.07:0);
     }
     if(nf&&rnSeed)nf.push(rnSeed);
     if(anyHit){P.hits++;hitMark(killed);sfx.hit();}
   }
+  if(nf&&ok>=0)nf.push(ok);orbCur=-1;
   if(nf)ngFire(ngMe(),w.id,camO,nf);
   updHUD();
 }
@@ -5798,6 +5890,7 @@ function applyFx(en,w,point,by){
   if(!w||en.dead)return;if(by===undefined)by=0;
   if(w.slow){en.slowT=2;burst(point,0xb8f0ff,3,2,0.07);}
   if(w.burn&&w.dmg){en.burnT=3;en.burnDps=Math.max(en.burnDps,dmgOf(w,by)*(w.cone?0.9:0.25));en.burnBy=by;en.burnRef={id:w.id};}
+  if(by===0&&orbOwn(w))orbFx(en,orbCur,0,w.id,lvMult(wLv(W(w.id))));
 }
 function chainFrom(en,w,dmg,by,n,mul){if(by===undefined)by=0;if(n===undefined)n=w.chain;if(mul===undefined)mul=0.6;
   let from=en,hitList=[en];
@@ -5843,8 +5936,8 @@ function damageEnemy(en,dmg,head,point,kb,w,quiet,by){
   if(kb&&!nx){const s=by>0?mpSlot(by):null,a=by===0?P.pos:(s&&s.ent?s.ent.g.position:null);if(a)knock(en,en.g.position.x-a.x,en.g.position.z-a.z,kb);}
   if(!quiet||Math.random()<0.3){burst(point,head?0xffff66:en.bm.color.getHex(),head?6:3,3,0.08);if(by===0)dmgNum(point,dmg,head);}
   if(head&&by===0)sfx.head();
-  if(nx===1){ngReportHit(en,dmg,head,point,kb,w,msp);if(w&&w.chain&&!quiet)chainFrom(en,w,dmg,by);if(msp)modAfterHit(en,dmg,msp,1,w,hp0,point);return false;}
-  if(nx===2){if(w&&w.chain&&!quiet)chainFrom(en,w,dmg,by);if(msp)modAfterHit(en,dmg,msp,2,w,hp0,point);return netHurtHuman(en,dmg,head,by,w&&w.id,null,null);}
+  if(nx===1){ngReportHit(en,dmg,head,point,kb,w,msp);if(orbOwn(w))orbFx(en,orbCur,0,w.id,1);if(w&&w.chain&&!quiet)chainFrom(en,w,dmg,by);if(msp)modAfterHit(en,dmg,msp,1,w,hp0,point);return false;}
+  if(nx===2){if(orbOwn(w))orbFx(en,orbCur,0,w.id,lvMult(wLv(W(w.id))));if(w&&w.chain&&!quiet)chainFrom(en,w,dmg,by);if(msp)modAfterHit(en,dmg,msp,2,w,hp0,point);return netHurtHuman(en,dmg,head,by,w&&w.id,null,null);}
   applyFx(en,w,point,by);
   if(w&&w.chain&&!quiet)chainFrom(en,w,dmg,by);
   if(msp)modAfterHit(en,dmg,msp,0,w,hp0,point);
@@ -5877,8 +5970,8 @@ const _blO=new V3(),_blD=new V3();
 function solidP(p){return solidAt(Math.floor(p.x),Math.floor(p.y),Math.floor(p.z));}
 // blast line of sight: from just above the blast point, nudged up to 0.5 toward the target (the point can sit on or inside the struck block), so walls / roofs / slabs shield targets
 function blastLOS(p,x,y,z){_blO.set(p.x,p.y+0.2,p.z);_blD.set(x-_blO.x,y-_blO.y,z-_blO.z);let L=_blD.length();if(L<0.7)return true;_blD.divideScalar(L);const n=Math.min(0.5,L*0.5);_blO.addScaledVector(_blD,n);L-=n;return rayBlock(_blO,_blD,L)>=L-0.05;}
-function explode(pos,dmg,radius,fromPlayer,small,selfMul,col,by,wid,vis,rn){if(selfMul===undefined)selfMul=1;if(by===undefined||by===null)by=fromPlayer?0:-1;
-  if(rn)metFx(pos,radius,col||0xff9a3a);else if(small){const sc=col||(wid&&W(wid)&&W(wid).tracer)||0xc77dff;beep('',1400,0,0.18,0.18,true);burst(pos,sc,8,5,0.12);impactFx(pos,sc,radius*0.7,0.2);ringFx(pos,sc,radius,0.25);}else{sfx.boom();boomFx(pos,radius,col);}
+function explode(pos,dmg,radius,fromPlayer,small,selfMul,col,by,wid,vis,rn,ob){if(selfMul===undefined)selfMul=1;if(by===undefined||by===null)by=fromPlayer?0:-1;
+  if(rn)metFx(pos,radius,col||0xff9a3a);else if(small){const sc=col||(wid&&W(wid)&&W(wid).tracer)||0xc77dff;if(!(ob>=0))beep('',1400,0,0.18,0.18,true);burst(pos,sc,ob>=0?(touchUI?2:4):8,5,0.12);impactFx(pos,sc,radius*(ob>=0?0.35:0.7),0.2);ringFx(pos,sc,ob>=0?radius*0.7:radius,0.25);}else{sfx.boom();boomFx(pos,radius,col);}
   if(vis)return;// online: cosmetic copy of someone else's shot, effects only (the owner deals the damage)
   let any=false;const wo=wid?(rn?{id:wid,bl:1,rn:1}:{id:wid,bl:1}):null;
   for(const en of enemies){if(en.dead||en.decor||en.prot>0||en.sid===by||!hostileId(by,en.sid))continue;const c=tmpC.set(en.g.position.x,en.y+en.t.size,en.g.position.z);const d=c.distanceTo(pos);
@@ -6086,7 +6179,7 @@ function updProjectiles(dt){
 let lastSwitch=0;
 function switchWeapon(i){
   if(i===curW||!WEAPONS[i]||runEq[WEAPONS[i].cat]!==WEAPONS[i].id)return;
-  curW=i;P.twS=1;P.reloading=0;P.burstLeft=0;P.swing=0;P.meleeHitT=0;P.swooshT=0;P.melPause=0;P.drawT=WEAPONS[i].melee?0:9;$('reload').style.display='none';P.cool=Math.max(P.cool,0.25);if(zoomed)setZoom(false);showGun();gunRoot.position.y=-0.3;lastSwitch=performance.now();renderWbar();updHUD();
+  curW=i;P.twS=1;P.orbI=0;P.reloading=0;P.burstLeft=0;P.swing=0;P.meleeHitT=0;P.swooshT=0;P.melPause=0;P.drawT=WEAPONS[i].melee?0:9;$('reload').style.display='none';P.cool=Math.max(P.cool,0.25);if(zoomed)setZoom(false);showGun();gunRoot.position.y=-0.3;lastSwitch=performance.now();renderWbar();updHUD();
 }
 function eqIdx(){return CAT_ORDER.map(c=>runEq[c]?WI(runEq[c]):-1).filter(i=>i>=0);}
 function switchCat(k){const c=CAT_ORDER[k];if(c&&runEq[c])switchWeapon(WI(runEq[c]));}
@@ -7379,8 +7472,9 @@ function movePlayer(dt){
   gunRoot.position.x=Math.cos(P.bob)*0.012+swayX;
   gunRoot.position.y+=(Math.abs(Math.sin(P.bob))*-0.015+swayY-rp*0.12-P.land*0.6-gunRoot.position.y)*Math.min(1,10*dt);
   const twm=cw.twin?gunModels[cw.id]:null,twq=twm&&twm.tw;// twin: each gun kicks on its own (P.twK) and rolls mirrored on reload
-  gunRoot.position.z=P.recoil*(twq?0.08:0.3);
-  gunRoot.rotation.x=(twq?0:P.recoil*0.35)-rp*0.8;
+  const lk=twq||cw.orbs;
+  gunRoot.position.z=P.recoil*(lk?0.08:0.3);
+  gunRoot.rotation.x=(lk?0:P.recoil*0.35)-rp*0.8;
   gunRoot.rotation.z=swayX*2.5+(twq?0:rp*0.5);
   gunRoot.rotation.y=swayX*1.5;
   if(twq){const K=P.twK,a=twq[0],b=twq[1],rz=(a.userData.rz||0)+rp*0.5;K[0]=Math.max(0,K[0]-dt*8);K[1]=Math.max(0,K[1]-dt*8);
@@ -7692,7 +7786,7 @@ function botFire(en,w,t,dist){
     if(!end)end=bEnd.copy(o).addScaledVector(d,wallD);
     if(w.expl&&(hits.length||wallD<110))explode(end.clone(),w.expl.d*sk.dmg,w.expl.r,false,true,1,undefined,sid,w.id);
     else if(!hits.length&&wallD<110&&p===0)impactFx(end,w.tracer||0xffee88,0.25);
-    if(p<3){tracer(o,end,w.tracer||0xffee88,w.kind==='sniper'?0.18:0,(w.kind==='sniper'||w.pierce>=99)?0.05:0);if(nf)nf.push(ngQ(end.x),ngQ(end.y),ngQ(end.z));}
+    if(p<3){const bk=w.orbs?(en.orbI=((en.orbI|0)+1)&3):-1;tracer(o,end,bk>=0?ORB_C[bk]:w.tracer||0xffee88,w.kind==='sniper'?0.18:0,(w.kind==='sniper'||w.pierce>=99)?0.05:0);if(nf){nf.push(ngQ(end.x),ngQ(end.y),ngQ(end.z));if(bk>=0)nf.push(bk);}}
   }
   if(nf)ngFire(sid,w.id,o,nf);
 }
@@ -8022,7 +8116,7 @@ function ngBlastHuman(en,pos,dmg,radius,small,selfMul,by,wid){const pc=ngBp.set(
   let pv=null;if(!small){const aw=ngBa.copy(pc).sub(pos);aw.y=0;if(aw.lengthSq()<1e-4)aw.set(1,0,0);aw.normalize();const k=9*(1-pd/radius)*Math.max(selfMul,0.35);pv={x:aw.x*k,y:6*(1-pd/radius*0.5),z:aw.z*k};}
   netHurtHuman(en,dmg*(small?0.7:0.6)*(1-pd/radius)*selfMul,false,by,wid,pos,pv);}
 // client: own hit on a puppet → 'h' (fx bits: 1 slow, 2 burn, 4 steal, 8 wave; modules: 16 burn, 32 slow, 64 vamp)
-function ngReportHit(en,dmg,head,point,kb,w,msp){const fx=(w&&w.slow?1:0)|(w&&w.burn&&w.dmg?2:0)|(w&&w.steal?4:0)|(w&&w.wv?8:0)|(w&&w.rn?128:0)|(msp?(msp.includes('burn')?16:0)|(msp.includes('slow')?32:0)|(msp.includes('vamp')?64:0):0);
+function ngReportHit(en,dmg,head,point,kb,w,msp){const fx=(w&&w.slow?1:0)|(w&&w.burn&&w.dmg?2:0)|(w&&w.steal?4:0)|(w&&w.wv?8:0)|(w&&w.rn?128:0)|(orbOwn(w)?(orbCur===1?256:0)|(orbCur===3?512:0)|(orbCur===2&&w===W(w.id)?1024:0):0)|(msp?(msp.includes('burn')?16:0)|(msp.includes('slow')?32:0)|(msp.includes('vamp')?64:0):0);
   ngE(['h',ngL(en.sid),Math.round(dmg*10)/10,head?1:0,(w&&w.id)||'',Math.round((kb||0)*100)/100,point?ngQ(point.x):0,point?ngQ(point.y):0,point?ngQ(point.z):0,fx]);}
 // host validation of a guest's hit report (deliberately loose; failures are dropped with a console warning)
 function ngDpsCap(s){if(s._dps)return s._dps;let m=0;
@@ -8062,7 +8156,12 @@ function ngApplyHit(g,ev){if(!netValidateHit(g,ev))return;
     else{damageEnemy(ve,dmg,head,new V3(ev[6]/100,ev[7]/100,ev[8]/100),Math.max(0,Math.min(3,ev[5])),W0?{id:wid,dmg:fx&8&&W0.wave?PHX_W.dmg:W0.dmg,cone:W0.cone,slow:!!(fx&1&&W0.slow),burn:!!(fx&2&&W0.burn)}:{id:wid},false,g);
       if(W0&&(fx&48)&&!ve.dead&&!(ve.prot>0)){if(fx&16){const s=MP.slots[g];ve.burnT=3;ve.burnDps=Math.max(ve.burnDps||0,modBurnDps(W0.dmg*lvMult((s.lv&&s.lv[wid])||1)));ve.burnBy=g;ve.burnRef={id:wid};}if(fx&32)ve.slowT=2;}}}
   if(fx&4&&W0&&W0.steal&&!a.dead)a.hp=Math.min(a.maxHp,a.hp+dmg*W0.steal);
-  if(fx&64&&W0&&!a.dead)a.hp=Math.min(a.maxHp,a.hp+Math.min(dmg,vh)*MOD_VAMP);}
+  if(fx&64&&W0&&!a.dead)a.hp=Math.min(a.maxHp,a.hp+Math.min(dmg,vh)*MOD_VAMP);
+  if(W0&&W0.orbs&&(fx&1792))ngOrbHit(g,a,vn,vt,fx,wid);}
+/* host: a guest's elemental-orb hit (fx 256 poison, 512 slow, 1024 green direct hit: heal the shooter and its teammates within 8) */
+function ngOrbHit(g,a,vn,vt,fx,wid){const s=MP.slots[g],lm=lvMult((s.lv&&s.lv[wid])||1),W0=W(wid);
+  if(fx&768){const live=vn===0?(!P.dead&&!(P.spawnProt>0)):(vt&&!vt.dead&&!(vt.prot>0));if(live){if(fx&256)psnAdd(vt,g,wid,ORB_X.ps*lm);if((fx&512)&&vn!==0&&!vt.human)vt.slowT=Math.max(vt.slowT||0,ORB_X.sl);}}
+  if((fx&1024)&&!a.dead){const now=performance.now();if(now-(a._ohT||-1e9)>=W0.rate*4*600/MOD_MAXMUL){a._ohT=now;orbHeal(g,a.g.position);}}}
 // client: the host says we were hurt (HP / armor are the host's numbers; the push comes from blasts)
 function netOnHurt(ev){if(state!=='play'||P.dead)return;
   const d=+ev[1]||0,fx=ev[2],fz=ev[3],src=(+ev[4])|0,wid=typeof ev[5]==='string'&&ev[5]?ev[5]:null,hp=+ev[6],ar=+ev[7],pa=P.armor;
@@ -8107,6 +8206,8 @@ function netOnFire(ev){const lid=ngL(ev[1]|0);if(lid===0)return;const s=MP.slots
     lobs.push({m,v,life:4,dmg:0,r:w.lob?w.lob.r:4.5,by:lid,wid:w.id,cos:true});return;}
   if(w.cone){const ya=en.g.rotation.y,pc=Math.cos(en.pitch),dx=Math.sin(ya)*pc,dy=Math.sin(en.pitch),dz=Math.cos(ya)*pc;
     for(let i=0;i<2;i++){const sp=8+Math.random()*4;spawnPart(mz,Math.random()<.5?(w.tracer||0xff7b00):(w.tracer?0xffffff:0xffd23f),0.12,dx*sp+(Math.random()-.5)*2,dy*sp+(Math.random()-.5)*2+1,dz*sp+(Math.random()-.5)*2,0.35,true);}return;}
+  if(w.orbs&&a.length>=3){const k=Number.isInteger(a[3])?a[3]&3:(en.orbI=((en.orbI|0)+1)&3),oa=orbAnchors(en.cwm&&en.cwm.g),st=oa&&oa[k]?oa[k].getWorldPosition(new V3()):mz,end=new V3(a[0]/100,a[1]/100,a[2]/100),c=ORB_C[k];
+    tracer(st,end,c,0,0);if(o.distanceTo(end)<109)explode(end,0,ORB_X.r,false,true,1,c,lid,w.id,true,undefined,k);return;}
   if(w.bounce&&w.bspd){boltRemote(w,mz,a,lid);return;}
   if(w.bounce){let pv=mz;const nm=3*Math.min(BN_MAX,w.bounce+1);for(let i=0;i+2<a.length&&i<nm;i+=3){const e=BNR[i/3].set(a[i]/100,a[i+1]/100,a[i+2]/100);tracer(pv,e,col,bnLife(w),bnTh(w),!!w.beamW);impactFx(e,col,w.beamW?0.33:0.22,0.12);pv=e;}return;}
   if(w.rain&&a.length>=4){const c=new V3(a[0]/100,a[1]/100,a[2]/100);if(w.expl)explode(c,0,w.expl.r,false,true,1,undefined,lid,w.id,true);if(Number.isInteger(a[3])&&a[3]>0)metRain(w,c.x,c.y,c.z,a[3],lid,true,0);}
@@ -8473,7 +8574,7 @@ function simStep(dt,rdt,now){
     setS('cross','--sp',Math.round(3+(w.melee?3:(w.spr||0.004)*wModStats(w).acc*(P.onGround||w.spr===0?1:1.7)*260))+'px');setS('cross','opacity',P.reloading>0||(w.nomag&&o.rt>0)?'0.35':'1');
     tickMatch(dt);
     if(state==='play')(typeof updBots==='function'?updBots:updEnemies)(dt);
-    updProjectiles(dt);updShocks(dt);phxUpd(dt);updPickups(dt);boltUpd(dt);metUpd(dt);
+    updProjectiles(dt);updShocks(dt);phxUpd(dt);updPickups(dt);boltUpd(dt);metUpd(dt);psnUpd(dt);
     P.regenT-=dt;if(!P.dead&&P.regenT<=0&&P.hp<P.maxHp*0.5){P.hp=Math.min(P.maxHp*0.5,P.hp+dt*3);updHUD();}
     if(P.hurtT>0){P.hurtT-=dt;if(P.hurtT<=0)$('dmg').style.opacity=0;}
     {const f=P.hp/P.maxHp,low=P.hp>0&&f<0.3;

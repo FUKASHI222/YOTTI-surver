@@ -1945,7 +1945,7 @@ const WEAPONS=[
  {id:'ricosnipe',cat:'sniper',rar:2,name:'跳弾スナイパー',kind:'sniper',dmg:84,rate:1.05,mag:5,res:25,rel:2.1,spr:.002,bounce:2,zoom:1,color:0x2f7f8a,snd:240,snd2:7000,len:.82,tracer:0x7fe8ff,desc:'弾が壁や床で2回まで跳ね返る。物陰の敵を跳弾で狙い撃て。'},
  {id:'hawkauto',cat:'sniper',rar:3,name:'鷹の目オートスナイパー',kind:'sniper',dmg:36,rate:.22,mag:15,res:75,rel:2.4,spr:.007,auto:1,zoom:1,color:0x6b6250,snd:360,snd2:3400,len:.8,tracer:0xffd890,desc:'フルオートで撃てる狙撃銃。スコープ越しの連射で仕留める。'},
  {id:'sougetsu',cat:'sniper',rar:4,name:'双月スナイパー',kind:'sniper',dmg:72,burst:2,rate:1.2,mag:10,res:40,rel:2.3,spr:.001,pierce:2,kb:.25,zoom:1,color:0x1e2240,snd:200,snd2:7500,len:.9,tracer:0xd8c8ff,desc:'上下2本の銃身から月光弾を2連射。2発とも当てれば一撃。'},
- {id:'solarlance',cat:'sniper',rar:5,name:'サンバーストランス',kind:'sniper',dmg:170,rate:.25,mag:1,res:20,rel:5,spr:0,zoom:1,bounce:10,beamW:2.6,mob:.25,color:0xfff3c4,snd:200,snd2:5200,len:.95,tracer:0xffe11a,desc:'極太の黄色い光線が壁や床で10回まで跳ね返る。1発ごとに5秒のリロード。'},
+ {id:'solarlance',cat:'sniper',rar:5,name:'サンバーストランス',kind:'sniper',dmg:170,rate:.25,mag:1,res:20,rel:5,spr:0,zoom:1,bounce:10,beamW:5.2,beamHit:2,mob:.25,color:0xfff3c4,snd:200,snd2:5200,len:.95,tracer:0xffe11a,desc:'極太の黄色い光線が壁や床で10回まで跳ね返る。1発ごとに5秒のリロード。'},
  /*NEWW:sniper*/
  {id:'drumsg',cat:'heavy',rar:0,name:'ドラムショットガン',kind:'shotgun',dmg:8,pel:6,rate:.3,mag:16,res:64,rel:2.6,spr:.09,auto:1,kb:.04,color:0x5a5f4a,snd:170,snd2:1000,len:.62,desc:'ドラム給弾のフルオート散弾銃。近距離で撃ちまくれ。'},
  {id:'minibaz',cat:'heavy',rar:0,name:'ミニバズーカ',kind:'rocket',dmg:85,rate:.75,mag:3,res:15,rel:2.6,rocket:{r:3,spd:30},color:0x7a8a4a,snd:130,snd2:850,len:.6,desc:'3連装の小型バズーカ。弾が速く、爆風は小さめ。'},
@@ -5585,7 +5585,7 @@ function bounceSpark(p,col,s){s=s||1;impactFx(p,col,0.26*s,s>1?0.18:0.12);if(par
 function fireBounce(w,d,nf){
   const n=bouncePath(camO,d,bnLen(w),w.bounce),col=w.tracer||0xffee88,th=bnTh(w),lf=bnLife(w),bs=bnSp(w);hitSeen.clear();let left=(w.pierce||1)+(wModStats(w).sp.includes('pierce')?1:0),r=0,stop=-1;
   for(let i=0;i<n&&stop<0;i++){const s=BNS[i],dd=BND[i];if(BNL[i]<=0)continue;ray.set(s,dd);ray.far=BNL[i];
-    const hits=ray.intersectObjects(rayTargets(s,dd,BNL[i]),false);
+    const hits=w.beamHit?fatHits(s,dd,BNL[i],w.beamHit):ray.intersectObjects(rayTargets(s,dd,BNL[i]),false);
     for(const h of hits){const en=h.object.userData.enemy;if(en.dead||en.decor||hitSeen.has(en))continue;hitSeen.add(en);r|=1;
       const head=h.object.userData.head;if(damageEnemy(en,wDmg(w)*(head?2:1),head,h.point,w.kb||0,w))r|=2;
       if(--left<=0){BNE[i].copy(h.point);stop=i;break;}}}
@@ -5603,6 +5603,13 @@ function botBounce(en,w,o,d,dmg,nf,tr){
   const last=stop<0?n-1:stop;
   for(let i=0;i<=last;i++){if(tr)tracer(i?BNE[i-1]:o,BNE[i],col,lf,th,!!w.beamW);if(nf)nf.push(ngQ(BNE[i].x),ngQ(BNE[i].y),ngQ(BNE[i].z));
     if(tr&&(i<last||(stop<0&&BNW[i])))bounceSpark(BNE[i],col,bs);}}
+/* fat beam (w.beamHit = hit-width multiplier): an enemy is hit when the segment passes within 0.25*beamHit of its body axis (bot body half-width ~0.25), head when the closest point is at head height */
+function fatHits(o,d,L,m){const out=[],R=0.25*m;
+  for(const en of enemies){if(!foe(en)||en.dead||en.decor)continue;const s=en.t.size*(en.elite?1.15:1),ex=en.g.position.x,ez=en.g.position.z,y0=en.y+0.05*s,y1=en.y+2.05*s,rr=R*s;
+    const h2=d.x*d.x+d.z*d.z;let t=h2>1e-6?((ex-o.x)*d.x+(ez-o.z)*d.z)/h2:((y0+y1)/2-o.y)/(d.y||1e-6);t=Math.max(0,Math.min(L,t));
+    const px=o.x+d.x*t,py=o.y+d.y*t,pz=o.z+d.z*t,cy=Math.max(y0,Math.min(y1,py)),dx=px-ex,dz=pz-ez,dy=py-cy;if(dx*dx+dz*dz+dy*dy>rr*rr)continue;
+    const head=cy>=en.y+1.5*s;out.push({t,object:{userData:{enemy:en,head}},point:new V3(px,cy,pz)});}
+  out.sort((a,b)=>a.t-b.t);return out;}
 const rayCand=[];
 function rayTargets(o,d,far){rayCand.length=0;
   for(const en of enemies){if(!foe(en))continue;const s=en.t.size*(en.elite?1.15:1),R=1.5*s;

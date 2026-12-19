@@ -1945,6 +1945,7 @@ const WEAPONS=[
  {id:'ricosnipe',cat:'sniper',rar:2,name:'跳弾スナイパー',kind:'sniper',dmg:84,rate:1.05,mag:5,res:25,rel:2.1,spr:.002,bounce:2,zoom:1,color:0x2f7f8a,snd:240,snd2:7000,len:.82,tracer:0x7fe8ff,desc:'弾が壁や床で2回まで跳ね返る。物陰の敵を跳弾で狙い撃て。'},
  {id:'hawkauto',cat:'sniper',rar:3,name:'鷹の目オートスナイパー',kind:'sniper',dmg:36,rate:.22,mag:15,res:75,rel:2.4,spr:.007,auto:1,zoom:1,color:0x6b6250,snd:360,snd2:3400,len:.8,tracer:0xffd890,desc:'フルオートで撃てる狙撃銃。スコープ越しの連射で仕留める。'},
  {id:'sougetsu',cat:'sniper',rar:4,name:'双月スナイパー',kind:'sniper',dmg:72,burst:2,rate:1.2,mag:10,res:40,rel:2.3,spr:.001,pierce:2,kb:.25,zoom:1,color:0x1e2240,snd:200,snd2:7500,len:.9,tracer:0xd8c8ff,desc:'上下2本の銃身から月光弾を2連射。2発とも当てれば一撃。'},
+ {id:'solarlance',cat:'sniper',rar:5,name:'サンバーストランス',kind:'sniper',dmg:170,rate:.25,mag:1,res:20,rel:5,spr:0,zoom:1,bounce:10,beamW:2.6,mob:.25,color:0xfff3c4,snd:200,snd2:5200,len:.95,tracer:0xffe11a,desc:'極太の黄色い光線が壁や床で10回まで跳ね返る。1発ごとに5秒のリロード。'},
  /*NEWW:sniper*/
  {id:'drumsg',cat:'heavy',rar:0,name:'ドラムショットガン',kind:'shotgun',dmg:8,pel:6,rate:.3,mag:16,res:64,rel:2.6,spr:.09,auto:1,kb:.04,color:0x5a5f4a,snd:170,snd2:1000,len:.62,desc:'ドラム給弾のフルオート散弾銃。近距離で撃ちまくれ。'},
  {id:'minibaz',cat:'heavy',rar:0,name:'ミニバズーカ',kind:'rocket',dmg:85,rate:.75,mag:3,res:15,rel:2.6,rocket:{r:3,spd:30},color:0x7a8a4a,snd:130,snd2:850,len:.6,desc:'3連装の小型バズーカ。弾が速く、爆風は小さめ。'},
@@ -4663,6 +4664,44 @@ WM.sougetsu=function(g,c){
   box(.03,.055,.03,sil,0,.085,-.04,g);
   return -.94;
 };
+WM.solarlance=function(g,c){
+  const {box,lamb,basic}=c;
+  const wh=lamb(0xf6f8ff),gold=lamb(0xe0a82e),goldD=lamb(0xb8861a),ylw=lamb(0xffd21a),
+        sun=basic(0xffe11a),hot=basic(0xfff6c8);
+  box(.1,.12,.34,wh,0,0,-.1,g);                       // white receiver
+  box(.096,.04,.32,gold,0,-.075,-.1,g);               // gold lower shell
+  box(.104,.014,.28,sun,0,.03,-.08,g);                // yellow glow lines (both sides)
+  box(.106,.07,.1,goldD,0,-.01,-.17,g);               // gold frame of the core window
+  box(.112,.044,.064,sun,0,-.01,-.17,g);              // glowing sun core in the receiver
+  box(.078,.1,.22,wh,0,-.01,.18,g);                   // white stock
+  box(.08,.014,.2,gold,0,.03,.18,g);                  // gold stock line
+  box(.05,.035,.1,wh,0,.055,.2,g);                    // cheek rest
+  box(.088,.14,.04,gold,0,-.02,.3,g);                 // gold butt plate
+  box(.06,.14,.07,goldD,0,-.12,0,g).rotation.x=.25;   // grip
+  box(.016,.04,.08,goldD,0,-.08,-.07,g);              // trigger guard
+  box(.055,.07,.07,wh,0,-.105,-.24,g);                // single-round energy cell
+  box(.058,.02,.04,sun,0,-.105,-.24,g);               // cell glow window
+  box(.09,.1,.24,wh,0,0,-.39,g);                      // white handguard
+  box(.094,.012,.22,sun,0,.022,-.39,g);               // twin yellow energy lines
+  box(.094,.012,.22,sun,0,-.022,-.39,g);
+  box(.044,.044,.4,wh,0,.01,-.71,g);                  // long white barrel
+  box(.048,.01,.38,sun,0,.01,-.71,g);                 // yellow energy line along the barrel
+  for(let i=0;i<3;i++)box(.062,.062,.022,gold,0,.01,-.6-i*.11,g); // gold barrel rings
+  box(.08,.08,.06,gold,0,.01,-.92,g);                 // gold muzzle housing
+  box(.12,.12,.016,ylw,0,.01,-.955,g);                // sun disc (two crossed squares = 8 points)
+  box(.12,.12,.016,ylw,0,.01,-.955,g).rotation.z=.785;
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;           // sun rays around the disc, alternating gold / glowing yellow
+    box(.022,.055,.012,i%2?gold:sun,Math.sin(a)*.1,.01+Math.cos(a)*.1,-.956,g).rotation.z=-a;}
+  box(.05,.05,.01,hot,0,.01,-.966,g);                 // white-hot bore
+  box(.066,.066,.32,gold,0,.14,-.13,g);               // big gold scope
+  box(.088,.088,.075,wh,0,.14,-.32,g);                // white objective
+  box(.094,.094,.02,goldD,0,.14,-.29,g);              // dark-gold objective ring
+  box(.07,.07,.012,sun,0,.14,-.361,g);                // yellow lens
+  box(.072,.072,.05,wh,0,.14,.05,g);                  // white eyepiece
+  box(.03,.055,.03,goldD,0,.085,-.2,g);               // scope mounts
+  box(.03,.055,.03,goldD,0,.085,-.04,g);
+  return -.97;
+};
 /*NEWWM:sniper*/
 WM.drumsg=function(g,c){
   const {box,m,acc,dark,lamb,basic,w,shade}=c;
@@ -5105,7 +5144,7 @@ const SHORT={prism:'プリズム',phoenix:'不死鳥',meteor:'メテオ',titan:'
  knife:'ナイフ',hammer:'ハンマー',katana:'カタナ',flameaxe:'アックス',thunderblade:'大剣',scythe:'大鎌',gl:'ランチャ',laser:'レーザー',flamer:'火炎放射',blackhole:'重力砲',
  sniper:'スナイパ',nailgun:'ネイル',hunt:'ハント',drum:'ドラム',bow:'ボウ',railgun:'レール',stardust:'スター',rocket:'バズーカ',minigun:'ミニガン',swarm:'スウォーム',doom:'キャノン',
  scout:'スカウト',pump:'ポンプ',plasma:'プラズマ',flare:'フレア',mpistol:'マシピス',pipe:'パイプ',spear:'スピア',drill:'ドリル',paint:'ペイント',tesla:'テスラ',crossbow:'クロスボウ',mortar:'モルタル',
- csmg:'コンパクト',dbarrel:'ダブル',lmg:'LMG',dmr:'DMR',blazesg:'ブレイズ',vortexsmg:'ボルテク',nebula:'ネビュラ', slugsg:'スラッグ',hvyar:'バトルR',frostbr:'氷バースト',crackr:'クラッカー',railcb:'イオン',ricostorm:'リコAR', /*NEWSHORT:primary*/ pocketsg:'ポケショ',tripist:'トリプル',needlep:'ニードル',pocketgl:'ポケラン',heatlaser:'ヒートL',plasmatwin:'ツインプラ', derringer:'デリンジャ',handbow:'ハンドボウ',pyrotorch:'トーチ',apistol:'徹甲',ricopist:'リコピスト',solarcan:'ソーラー', /*NEWSHORT:backup*/ rivet:'リベット',popgl:'ポップ',frostspray:'クライオ',arcsmg:'アーク',plasmasplit:'スプリッタ',novaplasma:'ノヴァ',astro:'アストロ', pulsecarb:'パルス',harpoongun:'ハープン',ricomag:'跳弾',sonicsg:'ソニック',sunlaser:'ランス',stormlob:'ストーム', /*NEWSHORT:special*/ sdmr:'マークス',firebow:'火炎弓',trisnipe:'トライ',frostsnipe:'氷結',amrifle:'鋼鉄',raitei:'雷霆', leversnipe:'レバー',repxbow:'連射弓',blastdmr:'炸裂DMR',ricosnipe:'リコSR',hawkauto:'鷹の目',sougetsu:'双月', /*NEWSHORT:sniper*/ drumsg:'ドラムSG',minibaz:'ミニバズ',flakcan:'フラック',heatgat:'ヒートG',twinrkt:'ツインロケ',voltrail:'雷電', hvturret:'タレット',hvclust:'クラスタ',hvnapalm:'ナパーム',hvacan:'オートキャ',hvballi:'バリスタ',hvrail:'リバレール', /*NEWSHORT:heavy*/};
+ csmg:'コンパクト',dbarrel:'ダブル',lmg:'LMG',dmr:'DMR',blazesg:'ブレイズ',vortexsmg:'ボルテク',nebula:'ネビュラ', slugsg:'スラッグ',hvyar:'バトルR',frostbr:'氷バースト',crackr:'クラッカー',railcb:'イオン',ricostorm:'リコAR', /*NEWSHORT:primary*/ pocketsg:'ポケショ',tripist:'トリプル',needlep:'ニードル',pocketgl:'ポケラン',heatlaser:'ヒートL',plasmatwin:'ツインプラ', derringer:'デリンジャ',handbow:'ハンドボウ',pyrotorch:'トーチ',apistol:'徹甲',ricopist:'リコピスト',solarcan:'ソーラー', /*NEWSHORT:backup*/ rivet:'リベット',popgl:'ポップ',frostspray:'クライオ',arcsmg:'アーク',plasmasplit:'スプリッタ',novaplasma:'ノヴァ',astro:'アストロ', pulsecarb:'パルス',harpoongun:'ハープン',ricomag:'跳弾',sonicsg:'ソニック',sunlaser:'ランス',stormlob:'ストーム', /*NEWSHORT:special*/ sdmr:'マークス',firebow:'火炎弓',trisnipe:'トライ',frostsnipe:'氷結',amrifle:'鋼鉄',raitei:'雷霆', leversnipe:'レバー',repxbow:'連射弓',blastdmr:'炸裂DMR',ricosnipe:'リコSR',hawkauto:'鷹の目',sougetsu:'双月',solarlance:'サンバー', /*NEWSHORT:sniper*/ drumsg:'ドラムSG',minibaz:'ミニバズ',flakcan:'フラック',heatgat:'ヒートG',twinrkt:'ツインロケ',voltrail:'雷電', hvturret:'タレット',hvclust:'クラスタ',hvnapalm:'ナパーム',hvacan:'オートキャ',hvballi:'バリスタ',hvrail:'リバレール', /*NEWSHORT:heavy*/};
 WEAPONS.forEach(w=>w.short=SHORT[w.id]||w.name.slice(0,5));
 
 /* ---------- player / run ---------- */
@@ -5157,18 +5196,18 @@ function spawnPart(pos,color,s,vx,vy,vz,life,fire){
 function burst(pos,color,n,speed,size){
   for(let i=0;i<n;i++)if(!spawnPart(pos,color,size*(0.6+Math.random()*0.8),(Math.random()-.5)*speed,Math.random()*speed,(Math.random()-.5)*speed,0.5+Math.random()*0.5))return;
 }
-const tracerPool=[];const trMats={};
+const tracerPool=[];const trMats={},trSolid={};
 const trGeo=new THREE.BoxGeometry(1,1,1);trGeo.translate(0,0,0.5);
-function tracer(a,b,color,life,th){// thick additive box streak that thins out as it fades
+function tracer(a,b,color,life,th,solid){// thick additive box streak that thins out as it fades (solid: normal-blend streak, for beamW beams)
   let tr=null;for(const t of tracerPool)if(t.life<=0){tr=t;break;}
   if(!tr){if(tracerPool.length>=28)return;const l=new THREE.Mesh(trGeo);l.visible=false;l.frustumCulled=false;scene.add(l);
     // children inherit the streak's scale: a soft glow sleeve (3x thick) and a hot white core (0.35x)
     const halo=new THREE.Mesh(trGeo);halo.scale.set(3.2,3.2,1);halo.frustumCulled=false;l.add(halo);
-    const core=new THREE.Mesh(trGeo,trCoreMat);core.scale.set(0.38,0.38,1);core.frustumCulled=false;l.add(core);
+    const core=new THREE.Mesh(trGeo,trCoreMat);core.scale.set(0.38,0.38,1);core.frustumCulled=false;core.renderOrder=1;l.add(core);
     tr={l,halo,life:0,th:0,max:1};tracerPool.push(tr);}
   const L=a.distanceTo(b);if(L<0.05)return;
   tr.l.position.copy(a);tr.l.lookAt(b);tr.th=th||(touchUI?0.045:0.03);tr.l.scale.set(tr.th,tr.th,L);
-  tr.l.material=trMats[color]||(trMats[color]=new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending}));
+  tr.l.material=solid?(trSolid[color]||(trSolid[color]=new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.9,depthWrite:false}))):(trMats[color]||(trMats[color]=new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending})));
   tr.halo.material=trHalo[color]||(trHalo[color]=new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.2,depthWrite:false,blending:THREE.AdditiveBlending}));
   tr.l.visible=true;tr.life=tr.max=life||(color===0xffee88?0.07:0.13);
 }
@@ -5531,7 +5570,9 @@ function rayBlockN(o,d,maxD,n){
     if(tx<ty&&tx<tz){x+=sx;t=tx;tx+=tdx;ax=0;}else if(ty<tz){y+=sy;t=ty;ty+=tdy;ax=1;}else{z+=sz;t=tz;tz+=tdz;ax=2;}
   }
   n.set(0,0,0);return maxD;}
-const BN_TH=touchUI?0.055:0.042,BN_MAX=8,BNS=[],BND=[],BNE=[],BNR=[],BNL=new Float32Array(BN_MAX),BNW=new Uint8Array(BN_MAX),bnN=new V3(),bnSeen=new Set();
+const BN_TH=touchUI?0.055:0.042,BN_MAX=12,BNS=[],BND=[],BNE=[],BNR=[],BNL=new Float32Array(BN_MAX),BNW=new Uint8Array(BN_MAX),bnN=new V3(),bnSeen=new Set();
+// path budget: bounce<=4 (astro, the 2-bounce guns) keeps 110; longer ricochets get 110+15 per bounce (or w.bounceLen). w.beamW = beam width multiplier (streak + glow sleeve + core, bounce sparks)
+const bnLen=w=>w.bounceLen||(w.bounce>4?110+15*w.bounce:110),bnTh=w=>BN_TH*(w.beamW||1),bnLife=w=>w.beamW?0.24:0.1,bnSp=w=>w.beamW?1.5:1;
 for(let i=0;i<BN_MAX;i++){BNS.push(new V3());BND.push(new V3());BNE.push(new V3());BNR.push(new V3());}
 // segment i: start BNS[i], unit dir BND[i], length BNL[i], end BNE[i], BNW[i]=1 if it ended on a block; total length <= maxD; returns the segment count
 function bouncePath(o,d,maxD,nb){let n=0,left=maxD;BNS[0].copy(o);BND[0].copy(d);
@@ -5539,29 +5580,29 @@ function bouncePath(o,d,maxD,nb){let n=0,left=maxD;BNS[0].copy(o);BND[0].copy(d)
     if(!BNW[n-1]||bnN.lengthSq()===0||n>nb||n>=BN_MAX||left<0.3)break;
     const k=2*dd.dot(bnN);BND[n].copy(dd).addScaledVector(bnN,-k).normalize();BNS[n].copy(BNE[n-1]).addScaledVector(bnN,0.02);}
   return n;}
-function bounceSpark(p,col){impactFx(p,col,0.26,0.12);if(particles.length<PMAX*0.6)burst(p,col,touchUI?1:2,3,0.05);}
+function bounceSpark(p,col,s){s=s||1;impactFx(p,col,0.26*s,s>1?0.18:0.12);if(particles.length<PMAX*0.6)burst(p,col,touchUI?1:2,3,0.05*s);}
 // player: one ricochet beam; returns bit 1 = hit something, bit 2 = killed. nf (online 'f' payload) gets every segment end point
 function fireBounce(w,d,nf){
-  const n=bouncePath(camO,d,110,w.bounce),col=w.tracer||0xffee88;hitSeen.clear();let left=(w.pierce||1)+(wModStats(w).sp.includes('pierce')?1:0),r=0,stop=-1;
+  const n=bouncePath(camO,d,bnLen(w),w.bounce),col=w.tracer||0xffee88,th=bnTh(w),lf=bnLife(w),bs=bnSp(w);hitSeen.clear();let left=(w.pierce||1)+(wModStats(w).sp.includes('pierce')?1:0),r=0,stop=-1;
   for(let i=0;i<n&&stop<0;i++){const s=BNS[i],dd=BND[i];if(BNL[i]<=0)continue;ray.set(s,dd);ray.far=BNL[i];
     const hits=ray.intersectObjects(rayTargets(s,dd,BNL[i]),false);
     for(const h of hits){const en=h.object.userData.enemy;if(en.dead||en.decor||hitSeen.has(en))continue;hitSeen.add(en);r|=1;
       const head=h.object.userData.head;if(damageEnemy(en,wDmg(w)*(head?2:1),head,h.point,w.kb||0,w))r|=2;
       if(--left<=0){BNE[i].copy(h.point);stop=i;break;}}}
   const last=stop<0?n-1:stop;
-  for(let i=0;i<=last;i++){tracer(i?BNE[i-1]:tipV,BNE[i],col,0.1,BN_TH);if(nf)nf.push(ngQ(BNE[i].x),ngQ(BNE[i].y),ngQ(BNE[i].z));
-    if(i<last||(stop<0&&BNW[i]))bounceSpark(BNE[i],col);}
-  if(stop>=0)impactFx(BNE[stop],0xffffff,0.3);
+  for(let i=0;i<=last;i++){tracer(i?BNE[i-1]:tipV,BNE[i],col,lf,th,!!w.beamW);if(nf)nf.push(ngQ(BNE[i].x),ngQ(BNE[i].y),ngQ(BNE[i].z));
+    if(i<last||(stop<0&&BNW[i]))bounceSpark(BNE[i],col,bs);}
+  if(stop>=0)impactFx(BNE[stop],0xffffff,0.3*bs);
   return r;}
 // bot: same path; damage goes through botHurt (usual 85 body cap on the player); tr = draw the tracers
 function botBounce(en,w,o,d,dmg,nf,tr){
-  const n=bouncePath(o,d,110,w.bounce),col=w.tracer||0xffee88;bnSeen.clear();let left=w.pierce||1,stop=-1;
+  const n=bouncePath(o,d,bnLen(w),w.bounce),col=w.tracer||0xffee88,th=bnTh(w),lf=bnLife(w),bs=bnSp(w);bnSeen.clear();let left=w.pierce||1,stop=-1;
   for(let i=0;i<n&&stop<0;i++){if(BNL[i]<=0)continue;const hits=botRay(en,BNS[i],BND[i],BNL[i]);
     for(const h of hits){if(bnSeen.has(h.e))continue;bnSeen.add(h.e);const pt=tmpC.copy(BNS[i]).addScaledVector(BND[i],h.t);botHurt(en,h.e,dmg,h.head,pt,w);
       if(--left<=0){BNE[i].copy(pt);stop=i;break;}}}
   const last=stop<0?n-1:stop;
-  for(let i=0;i<=last;i++){if(tr)tracer(i?BNE[i-1]:o,BNE[i],col,0.1,BN_TH);if(nf)nf.push(ngQ(BNE[i].x),ngQ(BNE[i].y),ngQ(BNE[i].z));
-    if(tr&&(i<last||(stop<0&&BNW[i])))bounceSpark(BNE[i],col);}}
+  for(let i=0;i<=last;i++){if(tr)tracer(i?BNE[i-1]:o,BNE[i],col,lf,th,!!w.beamW);if(nf)nf.push(ngQ(BNE[i].x),ngQ(BNE[i].y),ngQ(BNE[i].z));
+    if(tr&&(i<last||(stop<0&&BNW[i])))bounceSpark(BNE[i],col,bs);}}
 const rayCand=[];
 function rayTargets(o,d,far){rayCand.length=0;
   for(const en of enemies){if(!foe(en))continue;const s=en.t.size*(en.elite?1.15:1),R=1.5*s;
@@ -5597,7 +5638,7 @@ function fireOnce(w){
   if(!w.cone){// muzzle sparks flying forward + a brass casing kicked out to the right (bullet guns only)
     const ns=heavy?4:w.pel>1?3:(touchUI?1:2);
     for(let i=0;i<ns;i++){const sp=6+Math.random()*6;spawnPart(tipV,Math.random()<.5?fxc:0xfff2b0,0.035+Math.random()*0.03,camD.x*sp+(Math.random()-.5)*2.5,camD.y*sp+(Math.random()-.5)*2.5+0.5,camD.z*sp+(Math.random()-.5)*2.5,0.12+Math.random()*0.08,true);}
-    if(!w.rocket&&!w.lob&&!w.hole&&w.kind!=='bow'&&!(w.tracer&&w.rar>=3&&w.pel<=1&&/laser|rail|neon|aurora|galaxy|stardust|plasma|tesla|raitei|arcsmg|vortex|voltrail|astro/.test(w.id))){tmpB.set(sx,0.8,0.3).applyQuaternion(camera.quaternion);
+    if(!w.rocket&&!w.lob&&!w.hole&&w.kind!=='bow'&&!(w.tracer&&w.rar>=3&&w.pel<=1&&/laser|rail|neon|aurora|galaxy|stardust|plasma|tesla|raitei|arcsmg|vortex|voltrail|astro|solarlance/.test(w.id))){tmpB.set(sx,0.8,0.3).applyQuaternion(camera.quaternion);
       if(gm.tw){tmpB.set(sx*0.7,0.75,0).applyQuaternion(camera.quaternion).addScaledVector(camD,0.45);tmpA.set(0.03*sx,0.012,0).applyQuaternion(camera.quaternion).add(tipV).addScaledVector(camD,-0.05);}// twin: brass pops up/out of the firing gun's slide (just behind its on-screen muzzle) and drifts forward, instead of flying into the camera from a fixed point between the guns
       else tmpA.set(0.12*sx,-0.12,-0.35).applyQuaternion(camera.quaternion).add(camO);
       spawnPart(tmpA,w.id==='nebula'?0x9a5cff:0xd9a23a,gm.tw?0.022:0.03,tmpB.x*2.2+P.vel.x,tmpB.y*2.2+(gm.tw?0.5:1.6),tmpB.z*2.2+P.vel.z,gm.tw?0.45:0.55,false);}
@@ -6599,13 +6640,14 @@ const MAILS=[
   {id:'welcome',t:'ようこそ ブロックブラスターへ！',b:'ご参加ありがとうございます！\nささやかですが、スタート応援のプレゼントです。\nガチャで武器を集めて、バトルで暴れよう！',r:{c:300,g:10},when:()=>true},
   {id:'pvp',t:'PvP対戦 スタート記念',b:'チームデスマッチ・個人デスマッチが遊べるようになりました。\n人が足りないときはボットが参戦します。',r:{g:20},when:()=>true},
   {id:'codeinfo',t:'シリアルコード機能のお知らせ',b:'ロビー右上の🎟️ボタンからシリアルコードを入力できます。\n記念コード「BLOCKSTART」を入力してみよう！',when:()=>true},
+  {id:'allw2',t:'全武器配布コードのお知らせ',b:'今までに登場したすべての武器がもらえるシリアルコードを配布中です！\nロビー右上の🎟️ボタンから「ALLWEAPONS2」を入力してください。\n（以前のALLWEAPONSを使った人も受け取れます）',when:()=>true},
   {id:'win1',t:'初勝利おめでとう！',b:'はじめての勝利、おめでとうございます！\nこの調子でどんどん勝ち進もう。',r:{c:200},when:()=>save.pvp.wins>=1},
   {id:'lv5',t:'レベル5達成ボーナス',b:'レベル5到達おめでとうございます！',r:{g:15},when:()=>level(save.xp)>=5},
   {id:'k100',t:'通算100キル達成',b:'通算100キル達成！腕を上げてきましたね。',r:{c:500},when:()=>save.pvp.kills>=100},
   {id:'lv10',t:'レベル10達成ボーナス',b:'レベル10到達おめでとうございます！',r:{c:500,g:30},when:()=>level(save.xp)>=10},
 ];
 // serial codes: compared after normalising (NFKC, upper-case, no spaces/hyphens)
-const CODES={BLOCKSTART:{r:{c:500},t:'スタートダッシュ'},BLASTER2026:{r:{g:30},t:'2026記念'},NEONCITY:{r:{c:300,g:5},t:'ネオンシティ'},SNOWFORT:{r:{c:300,g:5},t:'雪の要塞'},ALLWEAPONS:{all:1,r:{},t:'全武器解放'},MODULES:{mch:{n:3,p:1},r:{},t:'モジュールチェスト'},ALLMODULES:{amod:1,r:{},t:'全モジュール配布'}};
+const CODES={BLOCKSTART:{r:{c:500},t:'スタートダッシュ'},BLASTER2026:{r:{g:30},t:'2026記念'},NEONCITY:{r:{c:300,g:5},t:'ネオンシティ'},SNOWFORT:{r:{c:300,g:5},t:'雪の要塞'},ALLWEAPONS:{all:1,r:{},t:'全武器解放'},ALLWEAPONS2:{all:1,r:{},t:'全武器解放2'},MODULES:{mch:{n:3,p:1},r:{},t:'モジュールチェスト'},ALLMODULES:{amod:1,r:{},t:'全モジュール配布'}};
 // ALLWEAPONS: every weapon (part weapons too) is owned at once at Lv1 or higher; empty slots get the best weapon of their category
 function unlockAllWeapons(){
   let n=0;WEAPONS.forEach(w=>{if(!save.owned[w.id]){save.owned[w.id]=1;n++;}});
@@ -6749,7 +6791,7 @@ document.addEventListener('keydown',e=>{if(e.code!=='Escape'||state!=='wshop')re
 let arCat='primary',arSel=null;
 function openArmory(cat){audio();if(cat)arCat=cat;state='armory';$('lobby').classList.add('hidden');$('armory').classList.remove('hidden');arSel=save.equipped[arCat]||null;renderArmory();}
 $('arBack').onclick=()=>{$('armory').classList.add('hidden');toLobby();};
-function statRows(w){const ms=wModStats(w),rt=w.rate/ms.rate;// 4th field: true when a module boosts that row
+function statRows(w){const ms=wModStats(w),rt=w.mag===1&&!w.nomag&&!w.melee?w.rate/ms.rate+w.rel/wMag(w):w.rate/ms.rate;/* single-round guns show the real shot cycle (cooldown + reload) */// 4th field: true when a module boosts that row
   const dps=w.dmg*((w.rocket&&w.rocket.multi)||w.pel)*(w.burst||1);
   const rg=w.melee?Math.min(1,w.range/4):w.cone?.3:w.kind==='sniper'||w.kind==='bow'?1:w.kind==='shotgun'&&w.pel>1?.35:.7;
   return [['威力',Math.min(1,dps*ms.dmg/220),Math.round(dps*wDmg(w)/w.dmg),ms.dmg>1],['連射',w.melee?Math.min(1,.3/rt):Math.min(1,.07/rt),Math.round(60/rt)+'/分',ms.rate>1],['装弾',w.mag===Infinity?1:Math.min(1,w.mag*ms.mag/80),w.mag===Infinity?'∞':w.nomag?wMag(w)+'発':wMag(w),w.mag!==Infinity&&ms.mag>1],['射程',rg,w.melee?w.range+'m':rg>=.9?'長':rg>=.6?'中':'短'],['機動',w.mob!=null?w.mob:MOB[w.cat],Math.round((w.mob!=null?w.mob:MOB[w.cat])*100)]];
@@ -7955,7 +7997,7 @@ function netOnFire(ev){const lid=ngL(ev[1]|0);if(lid===0)return;const s=MP.slots
     lobs.push({m,v,life:4,dmg:0,r:w.lob?w.lob.r:4.5,by:lid,wid:w.id,cos:true});return;}
   if(w.cone){const ya=en.g.rotation.y,pc=Math.cos(en.pitch),dx=Math.sin(ya)*pc,dy=Math.sin(en.pitch),dz=Math.cos(ya)*pc;
     for(let i=0;i<2;i++){const sp=8+Math.random()*4;spawnPart(mz,Math.random()<.5?(w.tracer||0xff7b00):(w.tracer?0xffffff:0xffd23f),0.12,dx*sp+(Math.random()-.5)*2,dy*sp+(Math.random()-.5)*2+1,dz*sp+(Math.random()-.5)*2,0.35,true);}return;}
-  if(w.bounce){let pv=mz;const nm=3*Math.min(BN_MAX,w.bounce+1);for(let i=0;i+2<a.length&&i<nm;i+=3){const e=BNR[i/3].set(a[i]/100,a[i+1]/100,a[i+2]/100);tracer(pv,e,col,0.1,BN_TH);impactFx(e,col,0.22,0.12);pv=e;}return;}
+  if(w.bounce){let pv=mz;const nm=3*Math.min(BN_MAX,w.bounce+1);for(let i=0;i+2<a.length&&i<nm;i+=3){const e=BNR[i/3].set(a[i]/100,a[i+1]/100,a[i+2]/100);tracer(pv,e,col,bnLife(w),bnTh(w),!!w.beamW);impactFx(e,col,w.beamW?0.33:0.22,0.12);pv=e;}return;}
   for(let i=0;i+2<a.length&&i<9;i+=3){const end=new V3(a[i]/100,a[i+1]/100,a[i+2]/100);tracer(mz,end,col,w.kind==='sniper'?0.18:0,(w.kind==='sniper'||w.pierce>=99)?0.05:0);if(i===0)impactFx(end,col,0.25);}}
 // ---- pickups ----
 function netTakeHuman(e,k){
@@ -8074,7 +8116,7 @@ function netSanLo(src){const lo={},lv={};for(const c of CAT_ORDER){lo[c]=null;co
 function netSig(){return NET_V+':'+WEAPONS.length+':'+STAGES.map(s=>s.id).join()+':'+N;}
 function netMapHash(){let h=0x811c9dc5;for(const A of [H,C,R])for(let i=0;i<A.length;i++){h^=A[i];h=Math.imul(h,16777619);}return h>>>0;}
 // wire values: finite numbers, short strings, or one level of number arrays (f-event end points / velocities, sc score lists)
-function netOkVal(v,d){if(typeof v==='number')return Number.isFinite(v);if(typeof v==='string')return v.length<=16;if(typeof v==='boolean'||v===null)return true;if(Array.isArray(v)&&!d&&v.length<=32)return v.every(x=>netOkVal(x,1));return false;}
+function netOkVal(v,d){if(typeof v==='number')return Number.isFinite(v);if(typeof v==='string')return v.length<=16;if(typeof v==='boolean'||v===null)return true;if(Array.isArray(v)&&!d&&v.length<=36)return v.every(x=>netOkVal(x,1));return false;}/* 36 = 3*BN_MAX: a 10-bounce shot sends 11 end points */
 function netOkEv(ev){return Array.isArray(ev)&&ev.length>=1&&ev.length<=16&&typeof ev[0]==='string'&&ev[0].length<=6&&ev.every((x,i)=>i===0||netOkVal(x,0));}
 function netEvs(d){return Array.isArray(d[1])&&d[1].length<=NET_EVMAX?d[1].filter(netOkEv):[];}
 // ---- lazy PeerJS loader (unpkg, then jsdelivr; 10 s overall) ----

@@ -849,9 +849,9 @@ body:has(#deathOv:not(.hidden)) :is(#cross,#hitmark,#dir,#wbar,#weap,#reload){vi
 .mch b{font-size:12px;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center;text-shadow:var(--ol1),0 2px 0 #000}
 .mcN{font-size:18px;font-weight:900;color:#fff36b;text-shadow:var(--ol2),0 2px 0 #000;font-variant-numeric:tabular-nums}
 .mch .btn{width:100%;min-width:0;margin:2px 0 0;padding:6px 4px;font-size:16px;min-height:44px}
-.mcArt{width:64px;height:64px;flex:none;background:center/100% 100% no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}
-.mcArt.n{background-image:var(--chest-coin);filter:hue-rotate(165deg) saturate(1.25) drop-shadow(0 3px 0 rgba(0,0,0,.45))}
-.mcArt.p{background-image:var(--chest-gem);filter:drop-shadow(0 0 8px #d78bff) drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.mcArt{width:96px;height:56px;flex:none;background:center/100% 100% no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}
+.mcArt.n{background-image:var(--mchest-n);filter:drop-shadow(0 0 6px rgba(80,230,255,.55)) drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.mcArt.p{background-image:var(--mchest-p);filter:drop-shadow(0 0 8px #ff7ad9) drop-shadow(0 3px 0 rgba(0,0,0,.45))}
 .mcOdds{width:100%;border-collapse:collapse;font-size:12px;background:rgba(8,8,36,.6);border:2px solid #0b0f1a}
 .mcOdds th,.mcOdds td{padding:2px 6px;font-weight:900;white-space:nowrap;text-shadow:var(--ol1)}
 .mcOdds thead th{background:rgba(255,255,255,.12);font-size:11px;color:#dfe6ff}
@@ -887,7 +887,7 @@ body:has(#deathOv:not(.hidden)) :is(#cross,#hitmark,#dir,#wbar,#weap,#reload){vi
 #moFx{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg,var(--rc) 0 7deg,transparent 7deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 42%);mask-image:radial-gradient(circle,#000 0,transparent 42%)}
 #moFlash{position:absolute;inset:0;pointer-events:none;opacity:0;background:var(--rc)}
 #moTtl{position:relative;font-size:22px;font-weight:900;color:#fff;text-shadow:var(--ol2),0 3px 0 #000}
-#moChest{position:relative;width:128px;height:128px}
+#moChest{position:relative;width:192px;height:112px}
 #modOpen.go #moChest{animation:moShake .2s linear infinite}
 #moCard{position:relative;display:none;flex-direction:column;align-items:center;gap:4px;min-width:230px;max-width:min(340px,92vw);padding:14px 16px 12px;border:3px solid #0b0f1a;border-radius:10px;background:linear-gradient(180deg,#5662b4,#2d3172);box-shadow:inset 0 0 0 3px var(--rc),0 5px 0 #0b0f1a,0 0 26px var(--rc);text-align:center;font-weight:900}
 #moCard .mIco{width:64px;height:64px;font-size:38px}
@@ -911,12 +911,12 @@ body:has(#deathOv:not(.hidden)) :is(#cross,#hitmark,#dir,#wbar,#weap,#reload){vi
 @keyframes moFlash{0%{opacity:.9}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#modOpen.go #moChest,#modOpen.rv #moFx,#modOpen.myth #moFx{animation:none}#modOpen.rv #moFx{opacity:.35}}
 @media (orientation:portrait),(max-width:640px){#mdBody{flex-direction:column;gap:8px}#mdChest{width:auto;flex:none;max-height:48%;padding:7px}#modScr .phead h2{font-size:20px;letter-spacing:1px}#mdGrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-  .mch{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:6px;row-gap:3px;align-items:center;text-align:left}.mch .mcArt{width:44px;height:44px;grid-row:1/3}.mch b{min-height:0;justify-content:flex-start;font-size:11px}.mch .mcN{font-size:16px}.mch .btn{grid-column:1/-1}
+  .mch{display:grid;grid-template-columns:62px 1fr;grid-template-rows:auto auto;column-gap:6px;row-gap:3px;align-items:center;text-align:left}.mch .mcArt{width:62px;height:36px;grid-row:1/3}.mch b{min-height:0;justify-content:flex-start;font-size:11px}.mch .mcN{font-size:16px}.mch .btn{grid-column:1/-1}
   .mcOdds.v{display:none}.mcOdds.h{display:table}#mdCnt{display:none}}
 @media (orientation:landscape) and (max-height:500px){#modScr .phead h2{font-size:20px}#mdChest{width:290px;gap:5px;padding:6px}
-  .mch{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:5px;row-gap:3px;align-items:center;text-align:left;padding:5px}.mch .mcArt{width:40px;height:40px;grid-row:1/3}.mch b{min-height:0;justify-content:flex-start;font-size:11px}.mch .mcN{font-size:15px}.mch .btn{grid-column:1/-1;min-height:40px;padding:4px;font-size:15px}
+  .mch{display:grid;grid-template-columns:58px 1fr;grid-template-rows:auto auto;column-gap:5px;row-gap:3px;align-items:center;text-align:left;padding:5px}.mch .mcArt{width:58px;height:34px;grid-row:1/3}.mch b{min-height:0;justify-content:flex-start;font-size:11px}.mch .mcN{font-size:15px}.mch .btn{grid-column:1/-1;min-height:40px;padding:4px;font-size:15px}
   #mdCnt{display:none}.mcOdds th,.mcOdds td{padding:1px 6px;font-size:11px}.mfc{min-height:40px;font-size:13px;padding:0 9px}#mdGrid{grid-template-columns:repeat(auto-fill,minmax(146px,1fr))}
-  #moChest{width:96px;height:96px}#moTtl{font-size:18px}#moCard{padding:10px 14px 8px;gap:2px}#moCard .mIco{width:48px;height:48px;font-size:28px}#moCard>b{font-size:22px}#moCard h3{font-size:17px}}
+  #moChest{width:144px;height:84px}#moTtl{font-size:18px}#moCard{padding:10px 14px 8px;gap:2px}#moCard .mIco{width:48px;height:48px;font-size:28px}#moCard>b{font-size:22px}#moCard h3{font-size:17px}}
 #bShop::before{content:"🏪"}
 #bShop{background:#d9532b;box-shadow:inset -4px -4px 0 #96361a,inset 4px 4px 0 #ff9a73,4px 4px 0 #000;position:relative}
 #shopDot{position:absolute;top:-9px;right:-9px;z-index:1;background:linear-gradient(#ff5a4e,#d81e1e);border:2px solid #fff;box-shadow:0 0 0 2px #000,0 3px 0 2px #000;border-radius:8px;min-width:24px;height:24px;padding:0 4px;font:900 13px/20px system-ui,sans-serif;color:#fff;text-shadow:1px 1px 0 #000;transform:rotate(8deg);text-align:center}
@@ -6942,6 +6942,47 @@ function renderGacha(){
   const pt=partTargets().length;
   $('gInfo').textContent=(rem===0?(pt?'ガチャ武器はコンプリート！ 引くとパーツが必ず出ます':'全武器コンプリート！おめでとう！'):'未入手の武器だけが出ます（ダブりなし・表示は現在の実際の確率）　残り '+rem+'種'+(unownedBy(4).length+unownedBy(5).length?'　ジェムガチャ天井：あと'+Math.max(0,30-save.pity)+'回でレジェンド以上確定':''))+(pt?'　パーツ'+PART_NEED+'個でミシックのパーツ武器を格納庫で作成':'');
 }
+/* module chests: 48x28 wide sci-fi supply cases (distinct from the 32x32 wooden gacha chests), CSS vars --mchest-n / --mchest-p */
+(function makeModChestArt(){
+  const W=48,H=28;
+  function draw(p){
+    const px=new Array(W*H).fill(null);
+    const set=(x,y,c)=>{if(x>=0&&y>=0&&x<W&&y<H)px[y*W+x]=c;},get=(x,y)=>(x<0||y<0||x>=W||y>=H)?null:px[y*W+x];
+    const rect=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)set(x,y,c);};
+    /* carry handle on top */
+    rect(18,1,29,1,p.tl);rect(17,2,17,4,p.tm);rect(30,2,30,4,p.td);rect(18,2,29,2,p.tm);
+    /* lid: bevelled slab with chamfered corners */
+    rect(3,5,44,11,p.bm);rect(5,4,42,4,p.bl);rect(3,5,44,5,p.bl);rect(3,6,3,11,p.bl);rect(44,6,44,11,p.bd);rect(3,11,44,11,p.bd);
+    set(3,5,null);set(44,5,null);rect(4,4,4,4,null);rect(43,4,43,4,null);
+    /* glowing seam between lid and body */
+    rect(2,12,45,12,p.g1);rect(4,12,43,12,p.g2);for(let x=6;x<42;x+=6)set(x,12,'#ffffff');
+    /* body */
+    rect(2,13,45,24,p.bm);rect(2,13,45,13,p.bl);rect(2,14,2,23,p.bl);rect(45,14,45,24,p.bd);rect(2,24,45,24,p.bd);
+    /* side vent grilles */
+    for(const vx of [5,37]){for(let y=15;y<=22;y+=2)rect(vx,y,vx+5,y,p.ln);rect(vx,15,vx,22,p.bd);}
+    /* circuit traces on the lid */
+    rect(7,8,16,8,p.g1);set(16,7,p.g1);set(16,6,p.g1);rect(31,8,40,8,p.g1);set(31,7,p.g1);set(31,6,p.g1);set(7,8,'#ffffff');set(40,8,'#ffffff');
+    /* trim plates on the corners */
+    for(const [x,y] of [[3,5],[42,5],[2,21],[43,21]])rect(x,y,x+2,y+2,p.tm);
+    set(3,5,p.tl);set(42,5,p.tl);set(2,21,p.tl);set(43,21,p.tl);
+    /* central hex core window */
+    rect(19,13,28,22,p.ln);rect(20,12,27,23,p.ln);rect(18,15,29,20,p.ln);
+    rect(21,14,26,21,p.c2);rect(20,15,27,20,p.c2);rect(22,15,25,20,p.c1);rect(21,16,26,19,p.c1);rect(23,16,24,19,'#ffffff');set(22,15,'#ffffff');
+    rect(19,12,28,12,p.tl);rect(19,23,28,23,p.td);
+    /* feet */
+    rect(4,25,9,26,p.tm);rect(38,25,43,26,p.tm);rect(4,25,9,25,p.tl);rect(38,25,43,25,p.tl);
+    /* status lights */
+    set(36,14,p.l1);set(38,14,p.l2);set(40,14,p.l1);
+    const out=px.slice();
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!get(x,y)&&(get(x-1,y)||get(x+1,y)||get(x,y-1)||get(x,y+1)))out[y*W+x]=p.k;
+    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+    out.forEach((col,i)=>{if(col){g.fillStyle=col;g.fillRect(i%W,i/W|0,1,1);}});
+    return c.toDataURL();
+  }
+  try{const r=document.documentElement.style;
+    r.setProperty('--mchest-n','url('+draw({bl:'#c9d6e6',bm:'#8796ad',bd:'#56627a',ln:'#3a4458',tl:'#e6f2ff',tm:'#a9b8cc',td:'#6b788f',g1:'#38d8ff',g2:'#9ff0ff',c1:'#7ff3ff',c2:'#1fa6d6',l1:'#5dff9a',l2:'#38d8ff',k:'#111725'})+')');
+    r.setProperty('--mchest-p','url('+draw({bl:'#4a3d78',bm:'#2a2150',bd:'#181232',ln:'#0e0a20',tl:'#ffe680',tm:'#f5b81c',td:'#b06f0c',g1:'#ff5cd6',g2:'#ffb0f0',c1:'#ff9bf0',c2:'#b23dff',l1:'#ffe680',l2:'#ff5cd6',k:'#08050f'})+')');}catch(e){}
+})();
 /* pixel-art gacha chests: 32x32 sprites drawn once into data URLs (CSS vars --chest-coin / --chest-gem), shown 4x with pixelated scaling */
 (function makeChestArt(){
   const W=32,H=32,G={w:'#fffbe0',l:'#ffe680',m:'#f5b81c',d:'#b06f0c'};

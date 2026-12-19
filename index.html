@@ -447,7 +447,8 @@ body.noCur #wbar div{pointer-events:none}
 #over #newBest{color:#ffd23f;font-weight:900;font-size:15px}
 #over #lvUp{color:#7cf;font-weight:900;font-size:14px}
 #over #fmBonus{color:#5fd35f;font-weight:900;font-size:12px;margin:2px 0}
-#newBest:empty,#lvUp:empty,#fmBonus:empty{display:none}
+#over #mChest{color:#6fd8ff;font-weight:900;font-size:14px;margin:2px 0;text-shadow:0 0 6px rgba(111,216,255,.55)}
+#newBest:empty,#lvUp:empty,#fmBonus:empty,#mChest:empty{display:none}
 .rew{position:relative;display:flex;gap:6px;justify-content:center;width:min(520px,100%);margin:16px 0 4px;padding:14px 8px 8px;background:linear-gradient(#263274,#141a44);border:3px solid #000;border-radius:6px;box-shadow:inset 0 0 0 2px #3fc4ff,0 4px 0 rgba(0,0,0,.45)}
 .rew::before{content:"獲得報酬";position:absolute;left:50%;top:0;transform:translate(-50%,-60%);background:linear-gradient(#ffe066,#f0a500);color:#2a1600;text-shadow:none;font-size:12px;letter-spacing:1px;padding:2px 12px;border:2px solid #000;border-radius:4px;white-space:nowrap}
 .rew span{flex:1 1 0;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -581,14 +582,14 @@ body.noCur #wbar div{pointer-events:none}
     <button class="lbtn" id="bShop">ショップ<small>武器を直接買う</small><span id="shopDot" class="hidden">!</span></button>
   </div>
   <div id="lBest" class="pix">勝利数 <span id="best">0</span><br>通算キル <span id="bestScore">0</span><br>コレクション <span id="collect">0</span></div>
-  <div id="lSet" class="pix"><button id="bMute" class="back" style="min-width:44px" aria-label="ミュート">🔊</button><button id="bMail" class="back lic" aria-label="メールボックス" title="メールボックス">📬<span id="mailDot" class="hidden">0</span></button><button id="bCode" class="back lic" aria-label="シリアルコード入力" title="シリアルコード">🎟️</button></div>
+  <div id="lSet" class="pix"><button id="bMute" class="back" style="min-width:44px" aria-label="ミュート">🔊</button><button id="bMail" class="back lic" aria-label="メールボックス" title="メールボックス">📬<span id="mailDot" class="hidden">0</span></button><button id="bMods" class="back lic" aria-label="モジュール" title="モジュール">🧩<span id="modDot" class="hidden">0</span></button><button id="bCode" class="back lic" aria-label="シリアルコード入力" title="シリアルコード">🎟️</button></div>
   <button id="bBattle">バトル<small>チームデスマッチ</small><span id="bRib" class="rbn hidden" aria-hidden="true">ボーナス</span></button>
   <div id="lHint">キャラをドラッグで回転・下の枠をタップで装備変更</div>
   <div id="loadout"></div>
 </div>
 
 <div id="armory" class="hidden">
-  <div class="phead"><button class="back" id="arBack">← 戻る</button><h2>格納庫</h2><div class="money pix"><span>🪙 <b id="aCoins">0</b></span></div></div>
+  <div class="phead"><button class="back" id="arBack">← 戻る</button><h2>格納庫</h2><button class="back" id="arMods" aria-label="モジュール">🧩<span class="arML">モジュール</span><span id="arModDot" class="hidden">0</span></button><div class="money pix"><span>🪙 <b id="aCoins">0</b></span></div></div>
   <div id="tabs"></div>
   <div id="arBody"><div id="grid"></div><div id="detail"></div></div>
 </div>
@@ -602,6 +603,28 @@ body.noCur #wbar div{pointer-events:none}
 <div id="wsDet" class="screen hidden mbx" role="dialog" aria-label="武器の購入">
   <div class="mPanel" id="wsDP"></div>
 </div>
+<div id="modScr" class="hidden">
+  <div class="phead"><button class="back" id="mdBack">← 戻る</button><h2>モジュール</h2><div class="money pix"><span>🪙 <b id="mdCoins">0</b></span></div></div>
+  <div id="mdBody">
+    <div id="mdChest">
+      <div class="mdH">🎁 モジュールチェスト</div>
+      <div class="mchs">
+        <div class="mch n"><div class="mcArt n"></div><b>モジュールチェスト</b><span class="mcN" id="mcNn">×0</span><button class="btn gold" id="mcBn">開ける</button></div>
+        <div class="mch p"><div class="mcArt p"></div><b>高級モジュールチェスト</b><span class="mcN" id="mcNp">×0</span><button class="btn purple" id="mcBp">開ける</button></div>
+      </div>
+      <div class="mdH">📊 中身の確率</div>
+      <div id="mdOdds"></div>
+      <p class="mdNote">1個開けるとモジュールが1個出ます。種類（ダメージ・連射・マガジン・精度）は均等。ミシックは特殊効果つき。チェストは試合に勝つと低確率で手に入ります（高級はさらに低確率）。</p>
+    </div>
+    <div id="mdInv">
+      <div id="mdBar"><div id="mdFil"></div><span id="mdCnt"></span></div>
+      <div id="mdGrid"></div>
+    </div>
+  </div>
+</div>
+<div id="modDlg" class="screen hidden mbx" role="dialog" aria-label="モジュール詳細"><div class="mPanel" id="mdP"></div></div>
+<div id="modPick" class="screen hidden mbx" role="dialog" aria-label="モジュールを装備"><div class="mPanel" id="mkP"></div></div>
+<div id="modOpen" class="hidden" role="dialog" aria-label="モジュールチェスト開封"><div id="moFx"></div><div id="moFlash"></div><div id="moTtl"></div><div id="moChest" class="mcArt n"></div><div id="moCard"></div><div id="moTap">タップで閉じる</div></div>
 
 <div id="gacha" class="hidden">
   <div class="phead"><button class="back" id="gaBack">← 戻る</button><h2>ガチャ</h2><div class="money pix"><span>🪙 <b id="gCoins">0</b></span><span>💎 <b id="gGems">0</b></span></div></div>
@@ -636,7 +659,7 @@ body.noCur #wbar div{pointer-events:none}
   <div id="oBoard" class="sb"></div>
   <div class="rew pix"><span><i>🪙</i><em>+<b id="rCoins">0</b></em></span><span><i>💎</i><em>+<b id="rGems">0</b></em></span><span><i class="xp">EXP</i><em>+<b id="rXp">0</b></em></span></div>
   <div id="oXp" class="pix">Lv<span id="oLvN">1</span>　<span id="oXpT"></span><div class="bar"><i id="oXpFill"></i></div></div>
-  <p id="lvUp"></p><p id="fmBonus"></p>
+  <p id="lvUp"></p><p id="fmBonus"></p><p id="mChest"></p>
   <div id="oBtns"><button class="btn gold" id="lobbyBtn">ロビーへ</button><button class="btn alt" id="overArm">格納庫へ</button><button class="btn" id="retryBtn">もう一度バトル</button></div>
 </div>
 <style id="msCss">
@@ -781,6 +804,119 @@ body:has(#deathOv:not(.hidden)) :is(#cross,#hitmark,#dir,#wbar,#weap,#reload){vi
 #codeMsg{min-height:1.4em;text-align:center;font-weight:900;text-shadow:var(--ol1)}#codeMsg.ok{color:#7dff6e}#codeMsg.ng{color:#ff6b6b}
 @media (max-height:480px){.mPanel{padding:6px 10px;gap:5px}.mHead h2{font-size:18px}}
 /* ---------- weapon shop ---------- */
+/* ---------- weapon modules (モジュール) UI ---------- */
+#bMods{background-color:#7a3fd0}
+#modDot,#arModDot{position:absolute;top:-9px;right:-9px;z-index:1;background:linear-gradient(#ff5a4e,#d81e1e);border:2px solid #fff;box-shadow:0 0 0 2px #000;border-radius:8px;min-width:22px;height:22px;padding:0 4px;font:900 12px/18px system-ui,sans-serif;color:#fff;text-shadow:1px 1px 0 #000;transform:rotate(8deg);text-align:center}
+@media (orientation:landscape) and (max-height:480px){#lTop{right:calc(232px + env(safe-area-inset-right))}}
+@media (orientation:landscape) and (min-height:481px) and (max-height:600px){#lSet{gap:6px}#lSet .lic,#lSet #bMute{width:44px;height:44px;min-width:44px;min-height:44px;font-size:19px}}
+#arMods{margin-left:auto;min-width:0;padding:0 12px;display:inline-flex;align-items:center;gap:4px;background:#8e44d6;box-shadow:inset 0 -4px 0 #5e2a94,inset 0 2px 0 #c39bff,0 3px 0 #0b0f1a}
+#arMods+.money{margin-left:0}
+@media (orientation:portrait) and (max-width:640px){#arMods .arML{display:none}#arMods{min-width:48px;padding:0 8px;font-size:20px}}
+#grid .card .mdot{position:absolute;top:4px;right:4px;z-index:2;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--mc,#6fd8ff) 55%);border:2px solid #0b0f1a;box-shadow:0 0 7px var(--mc,#6fd8ff);pointer-events:none}
+.mSlots{display:grid;gap:6px;margin:8px 0;padding:6px 8px 8px;background:rgba(8,8,36,.55);border:2px solid #0b0f1a;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(160,190,255,.25)}
+.mSlH{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:13px;font-weight:900;text-shadow:var(--ol1),0 2px 0 #000}
+.mSlH small{font-size:10px;opacity:.85;text-align:right}
+.mSlot,.mpRow,.mcard,.mdBig{--rc:#7f8ee8;position:relative;isolation:isolate;display:flex;align-items:center;gap:8px;text-align:left;color:#fff;font:inherit;font-weight:900}
+.mSlot{width:100%;min-height:54px;padding:5px 8px;border:2px dashed rgba(160,180,255,.6);border-radius:7px;background:rgba(0,0,0,.28);cursor:pointer}
+.mSlot.on{border:2px solid #0b0f1a;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.42)),linear-gradient(180deg,#5662b4,#2d3172);box-shadow:inset 0 0 0 2px var(--rc),0 2px 0 #0b0f1a}
+.mSlot:hover,.mpRow:hover,.mcard:hover{filter:brightness(1.12)}.mSlot:active,.mpRow:active,.mcard:active{transform:translateY(1px)}
+.mSlot:focus-visible,.mpRow:focus-visible,.mcard:focus-visible,.mfc:focus-visible{outline:3px solid #ffd23f}
+.mIco{flex:none;display:grid;place-items:center;width:38px;height:38px;font-size:21px;line-height:1;background:rgba(0,0,0,.35);border:2px solid var(--rc);border-radius:7px;box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 0 8px var(--rc)}
+.mSlot:not(.on) .mIco{border-style:dashed;box-shadow:none;color:#bcd0ff}
+.mTx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.2}
+.mTx b{font-size:14px;font-weight:900;text-shadow:var(--ol1),0 2px 0 #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mTx small{font-size:11px;font-weight:900;text-shadow:var(--ol1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mTx .mRl{color:var(--rc)}.mTx .mSp{color:#ff9ad0}
+.mSlot.r5,.mcard.r5,.mpRow.r5,.mdBig.r5{animation:myth 2.4s linear infinite}
+.mpSub{font-size:13px;font-weight:900;text-shadow:var(--ol1)}
+.mpCur{display:flex;gap:8px;align-items:center}.mpCur .mpRow{flex:1;min-width:0}
+.mpList{flex:1 1 auto;min-height:60px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px 2px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.mpRow{width:100%;flex:none;min-height:54px;padding:5px 8px;border:2px solid #0b0f1a;border-radius:7px;cursor:pointer;background:linear-gradient(#3d4763,#232a3e);box-shadow:inset 0 0 0 2px var(--rc),0 2px 0 #0b0f1a}
+.mpRow.cur{cursor:default;filter:none;transform:none}
+.mpWh{flex:none;max-width:42%;font-size:11px;font-weight:900;color:#ffe9a8;text-shadow:var(--ol1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpList .mEmpty,#mdGrid .mEmpty{white-space:pre-line;grid-column:1/-1;padding:18px 6px;line-height:1.6}
+#mkP .btn,#mdP .btn,.mpCur .btn{min-width:0;margin:0;font-size:15px;padding:8px 16px;min-height:44px}
+#mdP{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}#mdP>*{flex:none}
+@media (max-height:480px){.mdBig{padding:6px 8px}.mdBig .mIco{width:44px;height:44px;font-size:24px}.mdBig .mTx b{font-size:18px}}
+#modScr{position:fixed;inset:0;z-index:12;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));background:radial-gradient(ellipse 55% 70% at 16% 42%,rgba(111,216,255,.22),transparent 70%),radial-gradient(ellipse 50% 60% at 86% 70%,rgba(160,80,255,.26),transparent 70%),linear-gradient(160deg,rgba(28,30,90,.93),rgba(14,10,36,.95))}
+#modScr .phead h2{margin:0 auto 0 0;font-size:26px;letter-spacing:3px}
+#mdBody{flex:1;min-height:0;display:flex;gap:10px}
+#mdChest{width:300px;flex:none;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:8px;border:2px solid #0b0f1a;border-radius:10px;background:linear-gradient(180deg,rgba(56,58,128,.96),rgba(26,26,70,.96));box-shadow:inset 0 0 0 2px #7f8ee8,0 4px 0 rgba(0,0,0,.45),0 0 10px rgba(31,184,255,.3);touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.mdH{font-size:14px;font-weight:900;color:#ffd23f;text-align:left;text-shadow:var(--ol1),0 2px 0 #000}
+.mchs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mch{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 5px;border:2px solid #0b0f1a;border-radius:8px;background:linear-gradient(#3d5a9a,#22306a);box-shadow:inset 0 0 0 2px rgba(111,216,255,.6),0 2px 0 #0b0f1a;text-align:center}
+.mch.p{background:linear-gradient(#5a2f8f,#2e1a5a);box-shadow:inset 0 0 0 2px #d78bff,0 2px 0 #0b0f1a,0 0 10px rgba(215,139,255,.45)}
+.mch b{font-size:12px;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center;text-shadow:var(--ol1),0 2px 0 #000}
+.mcN{font-size:18px;font-weight:900;color:#fff36b;text-shadow:var(--ol2),0 2px 0 #000;font-variant-numeric:tabular-nums}
+.mch .btn{width:100%;min-width:0;margin:2px 0 0;padding:6px 4px;font-size:16px;min-height:44px}
+.mcArt{width:64px;height:64px;flex:none;background:center/100% 100% no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}
+.mcArt.n{background-image:var(--chest-coin);filter:hue-rotate(165deg) saturate(1.25) drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.mcArt.p{background-image:var(--chest-gem);filter:drop-shadow(0 0 8px #d78bff) drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.mcOdds{width:100%;border-collapse:collapse;font-size:12px;background:rgba(8,8,36,.6);border:2px solid #0b0f1a}
+.mcOdds th,.mcOdds td{padding:2px 6px;font-weight:900;white-space:nowrap;text-shadow:var(--ol1)}
+.mcOdds thead th{background:rgba(255,255,255,.12);font-size:11px;color:#dfe6ff}
+.mcOdds tbody tr:nth-child(odd){background:rgba(255,255,255,.06)}
+.mcOdds.v tbody th{text-align:left}.mcOdds.v td{text-align:right;font-variant-numeric:tabular-nums}
+.mcOdds.h th,.mcOdds.h td{text-align:center;padding:2px 2px;font-size:10px}.mcOdds.h tbody th{text-align:left;padding-left:4px}
+.mcOdds td.z{opacity:.4}
+.mcOdds.h{display:none}
+.mdNote{margin:0;font-size:11px;line-height:1.45;opacity:.9;text-align:left;text-shadow:var(--ol1)}
+#mdInv{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
+#mdBar{flex:none;display:flex;align-items:center;gap:8px}
+#mdFil{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;padding:2px}
+.mfc{flex:none;min-height:42px;padding:0 11px;font:900 14px system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#5a64a2 0,#3c437c 50%,#2c3163 100%);border:2px solid #0b0f1a;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(170,190,255,.35),inset 0 2px 0 rgba(255,255,255,.22),0 2px 0 #0b0f1a;text-shadow:var(--ol1),0 2px 0 #000;cursor:pointer;white-space:nowrap}
+.mfc.on{background:linear-gradient(180deg,#78dc4c 0%,#45b02c 60%,#2f8a20 100%);box-shadow:inset 0 0 0 2px #d8ffb8,0 2px 0 #0b0f1a}
+.mfc i{font-style:normal;font-size:11px;margin-left:4px;padding:0 5px;border-radius:7px;background:rgba(0,0,0,.4)}
+#mdCnt{flex:none;font-size:12px;font-weight:900;text-shadow:var(--ol1);white-space:nowrap}
+#mdGrid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;align-content:start;padding:4px 4px 8px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.mcard .mTx b{font-size:13px}.mcard{min-height:64px;padding:6px 6px 10px;border:2px solid #0b0f1a;border-radius:8px;cursor:pointer;background:linear-gradient(180deg,#5662b4 0%,#3e4794 60%,#2d3172 100%);box-shadow:inset 0 0 0 2px rgba(142,192,255,.55),inset 0 -6px 0 var(--rc),0 3px 0 #0b0f1a}
+.mcard:before,.mdBig:before{content:"";position:absolute;inset:2px 2px 6px;z-index:-1;border-radius:6px;background:radial-gradient(ellipse at 16% 50%,var(--rc),transparent 62%);opacity:.45;pointer-events:none}
+.mTx .mcEq{color:#ffe27a}.mcard.eq{box-shadow:inset 0 0 0 2px #ffd23f,inset 0 -6px 0 var(--rc),0 3px 0 #0b0f1a}
+#mdGrid,#mdChest,.mpList{scrollbar-width:thin;scrollbar-color:#6f8cff rgba(0,0,0,.35)}
+.mdBig{padding:10px;border:2px solid #0b0f1a;border-radius:8px;background:linear-gradient(180deg,#5662b4,#2d3172);box-shadow:inset 0 0 0 2px var(--rc),0 3px 0 #0b0f1a}
+.mdBig .mIco{width:56px;height:56px;font-size:32px}.mdBig .mTx b{font-size:22px}.mdBig .mTx small{font-size:13px}
+.mdSp{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border-radius:6px;background:linear-gradient(90deg,rgba(255,59,107,.4),rgba(180,92,255,.4));border:2px solid #ff3b6b;text-shadow:var(--ol1);font-weight:900}
+.mdSp b{color:#ffd0e4;font-size:14px}.mdSp span{font-size:12px}
+.mdActs{display:flex;gap:8px;flex-wrap:wrap}.mdActs .btn{flex:1 1 40%}
+.mdConf{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border:2px solid #ff6b6b;border-radius:6px;background:rgba(120,10,20,.45)}
+.mdConf p{flex-basis:100%;margin:0;font-size:13px;font-weight:900;line-height:1.5;white-space:pre-line;text-shadow:var(--ol1)}
+.mdConf .btn{flex:1 1 40%}
+.mdConf .btn.red{background:#e0413a;box-shadow:inset 0 -5px 0 #9e231e,inset 0 3px 0 #ff9a8f,0 4px 0 #0b0f1a}
+#modOpen{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;overflow:hidden;cursor:pointer;touch-action:none;background:radial-gradient(circle at 50% 45%,rgba(60,50,150,.6),rgba(0,0,0,.92) 72%),rgba(0,0,0,.35);--rc:#fff}
+#modOpen.prem{background:radial-gradient(circle at 50% 45%,rgba(140,60,200,.6),rgba(0,0,0,.92) 72%),rgba(0,0,0,.35)}
+#moFx{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg,var(--rc) 0 7deg,transparent 7deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 42%);mask-image:radial-gradient(circle,#000 0,transparent 42%)}
+#moFlash{position:absolute;inset:0;pointer-events:none;opacity:0;background:var(--rc)}
+#moTtl{position:relative;font-size:22px;font-weight:900;color:#fff;text-shadow:var(--ol2),0 3px 0 #000}
+#moChest{position:relative;width:128px;height:128px}
+#modOpen.go #moChest{animation:moShake .2s linear infinite}
+#moCard{position:relative;display:none;flex-direction:column;align-items:center;gap:4px;min-width:230px;max-width:min(340px,92vw);padding:14px 16px 12px;border:3px solid #0b0f1a;border-radius:10px;background:linear-gradient(180deg,#5662b4,#2d3172);box-shadow:inset 0 0 0 3px var(--rc),0 5px 0 #0b0f1a,0 0 26px var(--rc);text-align:center;font-weight:900}
+#moCard .mIco{width:64px;height:64px;font-size:38px}
+#moCard h3{margin:0;font-size:20px;text-shadow:var(--ol2),0 3px 0 #000}
+#moCard>b{font-size:26px;color:#fff36b;text-shadow:var(--ol2),0 3px 0 #000}
+.moRl{font-size:14px;color:var(--rc);letter-spacing:2px;text-shadow:var(--ol2),0 2px 0 #000}
+.moNew{position:absolute;top:-11px;left:-9px;padding:1px 8px;font-size:12px;color:#fff;background:linear-gradient(#ff7468 0 50%,#d81e1e 50%);border:2px solid #000;border-radius:5px;transform:rotate(-8deg);text-shadow:var(--ol1)}
+#moTap{position:relative;visibility:hidden;font-size:13px;opacity:.85;text-shadow:var(--ol1)}
+#modOpen.rv #moChest{display:none}
+#modOpen.rv #moCard{display:flex;animation:moPop .45s cubic-bezier(.3,1.6,.5,1) both}
+#modOpen.rv #moFx{animation:moRays 7s linear infinite,moFxIn .5s ease-out both}
+#modOpen.rv #moFlash{animation:moFlash .6s ease-out both}
+#modOpen.rv #moTap{visibility:visible}
+#modOpen.myth #moFlash{background:linear-gradient(100deg,#ff3b6b,#ffd23f,#5fd35f,#3fa9f5,#b45cff,#ff3b6b);animation:moFlash 1.1s ease-out both}
+#modOpen.myth #moFx{background:repeating-conic-gradient(from 0deg,#ff3b6b 0 5deg,#ffd23f 5deg 10deg,transparent 10deg 18deg,#b45cff 18deg 23deg,#6fd8ff 23deg 28deg,transparent 28deg 36deg);animation:moRays 4s linear infinite,moFxIn .5s ease-out both}
+#modOpen.myth #moCard{animation:moPop .55s cubic-bezier(.3,1.6,.5,1) both,myth 2.4s linear infinite}
+@keyframes moShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) scale(1.05)}75%{transform:rotate(7deg) scale(1.05)}}
+@keyframes moPop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+@keyframes moRays{to{transform:rotate(360deg)}}
+@keyframes moFxIn{from{opacity:0}to{opacity:.5}}
+@keyframes moFlash{0%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#modOpen.go #moChest,#modOpen.rv #moFx,#modOpen.myth #moFx{animation:none}#modOpen.rv #moFx{opacity:.35}}
+@media (orientation:portrait),(max-width:640px){#mdBody{flex-direction:column;gap:8px}#mdChest{width:auto;flex:none;max-height:48%;padding:7px}#modScr .phead h2{font-size:20px;letter-spacing:1px}#mdGrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .mch{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:6px;row-gap:3px;align-items:center;text-align:left}.mch .mcArt{width:44px;height:44px;grid-row:1/3}.mch b{min-height:0;justify-content:flex-start;font-size:11px}.mch .mcN{font-size:16px}.mch .btn{grid-column:1/-1}
+  .mcOdds.v{display:none}.mcOdds.h{display:table}#mdCnt{display:none}}
+@media (orientation:landscape) and (max-height:500px){#modScr .phead h2{font-size:20px}#mdChest{width:290px;gap:5px;padding:6px}
+  .mch{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:5px;row-gap:3px;align-items:center;text-align:left;padding:5px}.mch .mcArt{width:40px;height:40px;grid-row:1/3}.mch b{min-height:0;justify-content:flex-start;font-size:11px}.mch .mcN{font-size:15px}.mch .btn{grid-column:1/-1;min-height:40px;padding:4px;font-size:15px}
+  #mdCnt{display:none}.mcOdds th,.mcOdds td{padding:1px 6px;font-size:11px}.mfc{min-height:40px;font-size:13px;padding:0 9px}#mdGrid{grid-template-columns:repeat(auto-fill,minmax(146px,1fr))}
+  #moChest{width:96px;height:96px}#moTtl{font-size:18px}#moCard{padding:10px 14px 8px;gap:2px}#moCard .mIco{width:48px;height:48px;font-size:28px}#moCard>b{font-size:22px}#moCard h3{font-size:17px}}
 #bShop::before{content:"🏪"}
 #bShop{background:#d9532b;box-shadow:inset -4px -4px 0 #96361a,inset 4px 4px 0 #ff9a73,4px 4px 0 #000;position:relative}
 #shopDot{position:absolute;top:-9px;right:-9px;z-index:1;background:linear-gradient(#ff5a4e,#d81e1e);border:2px solid #fff;box-shadow:0 0 0 2px #000,0 3px 0 2px #000;border-radius:8px;min-width:24px;height:24px;padding:0 4px;font:900 13px/20px system-ui,sans-serif;color:#fff;text-shadow:1px 1px 0 #000;transform:rotate(8deg);text-align:center}
@@ -1832,6 +1968,18 @@ const MAXLV=5;
 const lvMult=lv=>1+(lv-1)*0.2;
 const upCost=(w,lv)=>Math.round([0,60,130,230,380][lv]*RAR[w.rar].up/10)*10;
 
+/* ---------- weapon modules (武器モジュール): 2 slots per weapon, loot from module chests dropped on wins ---------- */
+// item {u:unique id, t:'dmg'|'rate'|'mag'|'acc', r:rarity 0..5, sp:special id (mythic only) or null}; v = bonus by rarity as a fraction (acc = spread reduction)
+const MOD_T={dmg:{n:'ダメージ',nm:'ダメージモジュール',i:'💥',v:[.04,.06,.09,.12,.15,.20]},rate:{n:'連射速度',nm:'連射モジュール',i:'⚡',v:[.04,.06,.09,.12,.15,.20]},mag:{n:'マガジン',nm:'拡張マガジン',i:'🔋',v:[.10,.15,.25,.35,.50,.70]},acc:{n:'精度',nm:'精度モジュール',i:'🎯',v:[.10,.15,.25,.35,.45,.60]}};
+const MOD_TK=['dmg','rate','mag','acc'];
+const MOD_SP={burn:{n:'炎上弾',d:'命中した敵を燃やす'},slow:{n:'凍結弾',d:'命中した敵の動きを遅くする'},chain:{n:'連鎖雷',d:'近くの敵1体にダメージの30%が連鎖する'},vamp:{n:'吸血',d:'与えたダメージの8%だけHPが回復する'},pierce:{n:'貫通弾',d:'弾が敵をもう1体貫通する'}};
+const MOD_SPK=Object.keys(MOD_SP);
+const MOD_CHEST={n:{name:'モジュールチェスト',odds:[45,30,15,7,2.5,.5]},p:{name:'高級モジュールチェスト',odds:[0,0,40,35,19,6]}};
+const MOD_DROP={p:4,n:15};// % per win, one roll: premium below 4, normal in the next 15 (so 4% premium, 15% normal, 81% nothing)
+const MOD_SCRAP=[20,40,80,160,320,800];
+const MOD_SLOTS=2,MOD_VAMP=0.08;
+const MOD_MAXMUL=1+MOD_SLOTS*Math.max(MOD_T.dmg.v[5],MOD_T.rate.v[5]);// host validators: the most a legit 2-slot loadout boosts damage / fire rate (1.4)
+const MOD_NONE=Object.freeze({dmg:1,rate:1,mag:1,acc:1,sp:Object.freeze([])});
 /* ---------- save data ---------- */
 const DEF_SAVE={coins:400,gems:20,owned:{knife:1,pistol:1,ar:1},equipped:{primary:'ar',backup:'pistol',melee:'knife'},parts:{},xp:0,best:0,bestScore:0,pity:0,daily:'',fmDay:'',lastMode:'tdm',lastStage:'arena',pvp:{wins:0,losses:0,kills:0,deaths:0},v:1};
 let save;
@@ -1857,9 +2005,45 @@ function loadSave(){
     const o=s&&s.shop&&typeof s.shop==='object'&&!Array.isArray(s.shop)?s.shop:{},str=v=>typeof v==='string'&&v.length<=40?v:'';
     const ids=(Array.isArray(o.ids)?o.ids:[]).filter(id=>typeof id==='string'&&W(id)&&!W(id).part).slice(0,6);
     const sl=Math.floor(+o.sale);save.shop={day:ids.length?str(o.day):'',ids,sale:sl>=0&&sl<ids.length?sl:-1,seen:str(o.seen)};}
+  {// weapon modules: items, next id, slots {weaponId:[u|null,u|null]} (owned weapons only, each module in one slot), unopened chests {n,p}
+    const ob=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},has=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k),M=Array.isArray(s&&s.mods)?s.mods:[],seen=new Map();save.mods=[];let mu=1;
+    for(const m of M){if(!m||typeof m!=='object')continue;const u=Math.floor(+m.u),r=Math.floor(+m.r);if(!(u>=1&&u<1e9)||seen.has(u)||!has(MOD_T,m.t)||!(r>=0&&r<=5))continue;
+      const it={u,t:m.t,r,sp:r===5?(has(MOD_SP,m.sp)?m.sp:MOD_SPK[0]):null};seen.set(u,it);save.mods.push(it);mu=Math.max(mu,u+1);if(save.mods.length>=2000)break;}
+    const nu=Math.floor(+(s&&s.modU));save.modU=Math.max(mu,nu>=1&&nu<1e9?nu:1);
+    const wm=ob(s&&s.wmods),used=new Set();save.wmods={};
+    for(const id in wm){const w=W(id),a=wm[id];if(!w||!save.owned[id]||!Array.isArray(a))continue;const sl=[null,null];
+      for(let i=0;i<MOD_SLOTS;i++){const u=a[i],m=seen.get(u);if(m&&!used.has(u)&&modFits(w,m)){sl[i]=u;used.add(u);}}
+      if(sl[0]!=null||sl[1]!=null)save.wmods[id]=sl;}
+    const ch=ob(s&&s.mchest),cn=v=>{v=Math.floor(+v);return Number.isFinite(v)?Math.max(0,Math.min(9999,v)):0;};save.mchest={n:cn(ch.n),p:cn(ch.p)};
+    modDirty();}
 }
 const today=()=>new Date().toDateString();
 function persist(){try{localStorage.setItem('bb_save3',JSON.stringify(save));}catch(e){}}
+const modFits=(w,m)=>!!(w&&m&&MOD_T[m.t])&&(!w.melee||m.t==='dmg'||m.t==='rate');// melee: damage / swing-rate modules only
+const modById=u=>save.mods.find(m=>m.u===u)||null;
+function modLabel(m){if(!m||!MOD_T[m.t]||!RAR[m.r])return '';const T=MOD_T[m.t];return RAR[m.r].n+' '+T.n+'+'+Math.round(T.v[m.r]*100)+'%'+(m.sp&&MOD_SP[m.sp]?' ＋'+MOD_SP[m.sp].n:'');}
+let modCache={};
+function modDirty(){modCache={};}
+// summed module effects of a weapon (object or id): dmg / rate / mag multipliers (1+x), acc = spread multiplier (1-x, floor 1-mythic acc = .4), sp = unique specials; cached until modDirty()
+function wModStats(w){if(typeof w==='string')w=W(w);const id=w&&w.id;if(!id||!save||!save.wmods)return MOD_NONE;let r=modCache[id];if(r)return r;
+  const sl=save.wmods[id];if(!sl)return modCache[id]=MOD_NONE;r={dmg:1,rate:1,mag:1,acc:1,sp:[]};let a=0;
+  for(const u of sl){const m=u!=null?modById(u):null;if(!m||!modFits(w,m))continue;const v=MOD_T[m.t].v[m.r];if(m.t==='acc')a+=v;else r[m.t]+=v;if(m.sp&&!r.sp.includes(m.sp))r.sp.push(m.sp);}
+  r.acc=Math.max(1-MOD_T.acc.v[5],1-a);if(w.melee){r.mag=1;r.acc=1;}
+  return modCache[id]=r;}
+function modOwner(u){for(const id in save.wmods){const s=save.wmods[id];for(let i=0;i<MOD_SLOTS;i++)if(s[i]===u)return {wid:id,slot:i};}return null;}
+function modTidy(){for(const id in save.wmods){const s=save.wmods[id];if(s[0]==null&&s[1]==null)delete save.wmods[id];}}
+// a fresh module from a chest of `kind` ('n' | 'p'); takes the next unique id but is NOT added to save.mods
+function rollMod(kind){const C=MOD_CHEST[kind]||MOD_CHEST.n,tot=C.odds.reduce((a,b)=>a+b,0);let x=Math.random()*tot,r=0;
+  for(;r<5;r++){x-=C.odds[r];if(x<0)break;}
+  const t=MOD_TK[Math.floor(Math.random()*MOD_TK.length)%MOD_TK.length],u=save.modU;save.modU=u+1;
+  return {u,t,r,sp:r===5?MOD_SPK[Math.floor(Math.random()*MOD_SPK.length)%MOD_SPK.length]:null};}
+function openChest(kind){const c=save.mchest;if(!MOD_CHEST[kind]||!(c[kind]>0))return null;c[kind]--;const m=rollMod(kind);save.mods.push(m);persist();return m;}
+function equipMod(wid,slot,u){slot=+slot;const w=W(wid),m=modById(u);if(!w||!save.owned[wid]||!m||!modFits(w,m)||!(slot>=0&&slot<MOD_SLOTS&&slot%1===0))return false;
+  const o=modOwner(u);if(o)save.wmods[o.wid][o.slot]=null;
+  (save.wmods[wid]||(save.wmods[wid]=[null,null]))[slot]=u;modTidy();modDirty();persist();return true;}
+function unequipMod(wid,slot){const s=save.wmods[wid];if(!s||s[slot]==null)return false;s[slot]=null;modTidy();modDirty();persist();return true;}
+function scrapMod(u){const i=save.mods.findIndex(m=>m.u===u);if(i<0)return 0;const o=modOwner(u);if(o)save.wmods[o.wid][o.slot]=null;
+  const c=MOD_SCRAP[save.mods[i].r]||0;save.mods.splice(i,1);save.coins=Math.min(1e9,save.coins+c);modTidy();modDirty();persist();return c;}
 loadSave();
 const level=xp=>Math.floor(Math.sqrt(xp/60))+1;
 const lvXp=l=>(l-1)*(l-1)*60;
@@ -4932,8 +5116,9 @@ const keys={};let fireHeld=false;const moveTouch={x:0,y:0};let jumpHeld=false;
 let curW=WI('pistol');const runEq={};const runAmmo={};let runCoins=0,runGems=0;
 const curWeapon=()=>WEAPONS[curW];
 const wLv=w=>save.owned[w.id]||1;
-const wDmg=w=>w.dmg*lvMult(wLv(w));
-const wMag=w=>w.mag===Infinity?Infinity:Math.round(w.mag*(1+(wLv(w)-1)*0.15));
+const wDmg=w=>w.dmg*lvMult(wLv(w))*wModStats(w).dmg;// player only (bots use w.dmg x skill); includes damage modules
+const wMagLv=(w,lv)=>{if(w.mag===Infinity)return Infinity;const b=Math.round(w.mag*(1+(lv-1)*0.15)),m=wModStats(w).mag;return m>1?b+Math.max(1,Math.round(b*(m-1))):b;};// magazine modules: rounded, at least +1
+const wMag=w=>wMagLv(w,wLv(w));
 
 /* gun view models (lazy) */
 const gunRoot=new THREE.Group();gunCam.add(gunRoot);
@@ -5063,7 +5248,7 @@ function renderWbar(){
 function updSlotAmmo(){CAT_ORDER.forEach((c,k)=>{const id=runEq[c];if(!id||!$('ws'+k))return;const ww=W(id),o=runAmmo[ww.id];if(!o)return;
   setT('ws'+k,ww.melee?'∞':ww.nomag?''+o.mag:o.mag+'/'+(o.res===Infinity?'∞':o.res));setS('ws'+k,'color',!ww.melee&&o.mag<=Math.ceil(wMag(ww)*0.25)?'#ff5252':'');if(ww.nomag)nmSlot(k,ww,o);});}
 // no-magazine weapons (w.nomag): each has its own reload timer o.rt (s) that keeps running after a switch away; its slot strip fills light blue while it loads
-function nmSlot(k,w,o){const r=o.rt>0?Math.min(95,Math.round((1-o.rt/w.rel)*20)*5):100;setS('ws'+k,'background',r<100?'linear-gradient(90deg,rgba(111,216,255,.8) '+r+'%,rgba(30,0,6,.78) '+r+'%)':'');}
+function nmSlot(k,w,o){const r=o.rt>0?Math.min(95,Math.round((1-o.rt/(o.rl||w.rel))*20)*5):100;setS('ws'+k,'background',r<100?'linear-gradient(90deg,rgba(111,216,255,.8) '+r+'%,rgba(30,0,6,.78) '+r+'%)':'');}
 function nmTick(dt){const cw=curWeapon();
   for(const id in runAmmo){const o=runAmmo[id];if(!(o.rt>0))continue;o.rt-=dt;if(o.rt<=0){o.rt=0;if(id===cw.id&&!P.dead)beep('square',700,950,0.05,0.1);}
     const w=W(id),k=w?CAT_ORDER.indexOf(w.cat):-1;if(k>=0&&runEq[w.cat]===id&&$('ws'+k))nmSlot(k,w,o);}}
@@ -5357,7 +5542,7 @@ function bouncePath(o,d,maxD,nb){let n=0,left=maxD;BNS[0].copy(o);BND[0].copy(d)
 function bounceSpark(p,col){impactFx(p,col,0.26,0.12);if(particles.length<PMAX*0.6)burst(p,col,touchUI?1:2,3,0.05);}
 // player: one ricochet beam; returns bit 1 = hit something, bit 2 = killed. nf (online 'f' payload) gets every segment end point
 function fireBounce(w,d,nf){
-  const n=bouncePath(camO,d,110,w.bounce),col=w.tracer||0xffee88;hitSeen.clear();let left=w.pierce||1,r=0,stop=-1;
+  const n=bouncePath(camO,d,110,w.bounce),col=w.tracer||0xffee88;hitSeen.clear();let left=(w.pierce||1)+(wModStats(w).sp.includes('pierce')?1:0),r=0,stop=-1;
   for(let i=0;i<n&&stop<0;i++){const s=BNS[i],dd=BND[i];if(BNL[i]<=0)continue;ray.set(s,dd);ray.far=BNL[i];
     const hits=ray.intersectObjects(rayTargets(s,dd,BNL[i]),false);
     for(const h of hits){const en=h.object.userData.enemy;if(en.dead||en.decor||hitSeen.has(en))continue;hitSeen.add(en);r|=1;
@@ -5390,7 +5575,7 @@ function tryShoot(){
   if(w.melee){doMelee(w);return;}
   if(w.nomag&&o.rt>0)return;// no-magazine weapon still loading (its own timer keeps running after a switch away)
   if(o.mag<=0){sfx.empty();P.cool=0.25;startReload();return;}
-  P.cool=Math.max(P.cool,-0.1)+(w.nomag?0.3:w.rate);if(w.nomag)o.rt=w.rel;
+  const mr=wModStats(w).rate;P.cool=Math.max(P.cool,-0.1)+(w.nomag?0.3:w.rate/mr);if(w.nomag)o.rt=o.rl=w.rel/mr;
   if(w.burst){P.burstLeft=w.burst;P.burstT=0;fireOnce(w);return;}
   fireOnce(w);
 }
@@ -5442,18 +5627,18 @@ function fireOnce(w){
     for(let i=0;i<2;i++){const sp=8+Math.random()*4;spawnPart(tipV,Math.random()<.5?(w.tracer||0xff7b00):(w.tracer?0xffffff:0xffd23f),0.12,camD.x*sp+(Math.random()-.5)*2,camD.y*sp+(Math.random()-.5)*2+1,camD.z*sp+(Math.random()-.5)*2,0.35,true);}
     if(any){hitMark(killed);}
   } else {
-    P.shots++;let anyHit=false,killed=false;const spread=(w.spr||0)*(zoomed?0.15:1)*(P.onGround?1:1.7);
+    P.shots++;let anyHit=false,killed=false;const spread=(w.spr||0)*wModStats(w).acc*(zoomed?0.15:1)*(P.onGround?1:1.7);
     for(let p=0;p<w.pel;p++){
       const d=camD.clone();d.x+=(Math.random()-.5)*spread*2;d.y+=(Math.random()-.5)*spread*2;d.z+=(Math.random()-.5)*spread*2;d.normalize();
       if(w.bounce){const r=fireBounce(w,d,p===0?nf:null);if(r&1)anyHit=true;if(r&2)killed=true;continue;}
       const wallD=rayBlock(camO,d,110);ray.set(camO,d);ray.far=wallD;
       const hits=ray.intersectObjects(rayTargets(camO,d,wallD),false);
       let end=camO.clone().addScaledVector(d,wallD);
-      hitSeen.clear();let pierceLeft=w.pierce||1;let hitAny=false,lastHit=null;
+      hitSeen.clear();let pierceLeft=(w.pierce||1)+(wModStats(w).sp.includes('pierce')?1:0);let hitAny=false,lastHit=null;
       for(const h of hits){const en=h.object.userData.enemy;if(en.dead||en.decor||hitSeen.has(en))continue;hitSeen.add(en);hitAny=true;lastHit=h.point;
         const head=h.object.userData.head;const k=damageEnemy(en,wDmg(w)*(head?2:1),head,h.point,w.kb||0,w);anyHit=true;killed=killed||k;
         if(--pierceLeft<=0){end=h.point;break;}}
-      if(w.expl&&(hitAny||wallD<110))explode((lastHit||end).clone(),w.expl.d*lvMult(wLv(w)),w.expl.r,true,true,1,undefined,0,w.id);
+      if(w.expl&&(hitAny||wallD<110))explode((lastHit||end).clone(),w.expl.d*lvMult(wLv(w))*wModStats(w).dmg,w.expl.r,true,true,1,undefined,0,w.id);
       else if(!hitAny&&wallD<110){burst(end,0x9a9a9a,w.pel>1?1:3,2,0.07);if(w.pel<=1||Math.random()<.3){burst(end,fxc,w.pel>1?2:4,4,0.06);impactFx(end,fxc,w.pel>1?0.22:heavy?0.6:0.36);}}
       else if(hitAny&&(w.pel<=1||p===0))impactFx(end,0xffffff,heavy?0.5:0.3);
       if(nf&&p<3)nf.push(ngQ(end.x),ngQ(end.y),ngQ(end.z));
@@ -5471,19 +5656,19 @@ function applyFx(en,w,point,by){
   if(w.slow){en.slowT=2;burst(point,0xb8f0ff,3,2,0.07);}
   if(w.burn&&w.dmg){en.burnT=3;en.burnDps=Math.max(en.burnDps,dmgOf(w,by)*(w.cone?0.9:0.25));en.burnBy=by;en.burnRef={id:w.id};}
 }
-function chainFrom(en,w,dmg,by){if(by===undefined)by=0;
+function chainFrom(en,w,dmg,by,n,mul){if(by===undefined)by=0;if(n===undefined)n=w.chain;if(mul===undefined)mul=0.6;
   let from=en,hitList=[en];
-  for(let i=0;i<w.chain;i++){
+  for(let i=0;i<n;i++){
     let best=null,bd=5.5;for(const o of enemies){if(o.dead||o.decor||o.prot>0||hitList.includes(o)||o.sid===by||!hostileId(by,o.sid))continue;const d=o.g.position.distanceTo(from.g.position);if(d<bd){bd=d;best=o;}}
     if(!best)break;hitList.push(best);
     tmpA.set(from.g.position.x,from.y+1.2*from.t.size,from.g.position.z);tmpB.set(best.g.position.x,best.y+1.2*best.t.size,best.g.position.z);
-    tracer(tmpA,tmpB,0xfff27a,0.15);damageEnemy(best,dmg*0.6,false,tmpB.clone(),0,{id:w.id},false,by);from=best;
+    tracer(tmpA,tmpB,0xfff27a,0.15);damageEnemy(best,dmg*mul,false,tmpB.clone(),0,{id:w.id},false,by);from=best;
   }
 }
 // melee = overhead chop: wind-up, fast downward strike, recover. Damage lands at the strike frame (MEL_HIT of the swing).
 const MEL_HIT=0.46;
 function doMelee(w){
-  const M=melProf(w);P.spawnProt=0;P.cool=Math.max(P.cool,0)+w.rate;const T=M.T;P.swing=T;P.swingT=T;P.swingW=w;P.meleeHitT=T*M.hit;P.swooshT=T*M.sw;P.swingDir=-P.swingDir||1;P.melPause=0;if(ngOn())ngFire(ngMe(),w.id,{x:0,y:0,z:0},[]);
+  const M=melProf(w),mr=wModStats(w).rate;P.spawnProt=0;P.cool=Math.max(P.cool,0)+w.rate/mr;const T=M.T/mr;P.swing=T;P.swingT=T;P.swingW=w;P.meleeHitT=T*M.hit;P.swooshT=T*M.sw;P.swingDir=-P.swingDir||1;P.melPause=0;if(ngOn())ngFire(ngMe(),w.id,{x:0,y:0,z:0},[]);
 }
 function meleeHit(w){
   camera.getWorldPosition(camO);camera.getWorldDirection(camD);let hit=false,killed=false;const dotMin=w.wide?0.25:0.55;let healed=0;
@@ -5491,7 +5676,7 @@ function meleeHit(w){
     if(dist<w.range+0.3*en.t.size&&to.normalize().dot(camD)>dotMin&&lineOfSight(camO,tmpA)){const pt=tmpA.clone();const dm=wDmg(w);const k=damageEnemy(en,dm,false,pt,w.kb||0.6,w);hit=true;killed=killed||k;if(w.steal)healed+=dm*w.steal;}}
   if(healed>0&&!ngCli()){P.hp=Math.min(P.maxHp,P.hp+healed);updHUD();}// online client: the host applies the steal heal
   if(hit){hitMark(killed);sfx.hit();P.melPause=Math.max(P.melPause||0,(w.kb||w.wide)?0.06:0.04);}// viewmodel-only hit-pause (see updSwing)
-  if(w.wave&&!P.dead)phxLaunch(P.pos.x,P.pos.y,P.pos.z,-Math.sin(P.yaw),-Math.cos(P.yaw),0,null,true,PHX.d*lvMult(wLv(w)));// 不死鳥: fire shockwave along the ground
+  if(w.wave&&!P.dead)phxLaunch(P.pos.x,P.pos.y,P.pos.z,-Math.sin(P.yaw),-Math.cos(P.yaw),0,null,true,PHX.d*lvMult(wLv(w))*wModStats(w).dmg);// 不死鳥: fire shockwave along the ground
 }
 function startReload(){
   const w=curWeapon();const o=runAmmo[w.id];
@@ -5509,17 +5694,28 @@ function damageEnemy(en,dmg,head,point,kb,w,quiet,by){
   if(by===undefined)by=0;
   if(en.dead||en.prot>0||en.sid===by||!hostileId(by,en.sid))return false;
   const nx=ngNx(en);if(nx===1&&by!==0)return false;// online: 1 = client hit on a puppet (reported to the host), 2 = host hit on a remote human (netHurtHuman)
+  const msp=by===0?modSpOf(w):null,hp0=en.hp;
   if(!nx)en.hp-=dmg;en.flash=0.1;en.lastBy=by;en.lastW=w&&w.id?w.id:null;en.hurtBy=by;en.hurtT=0;
   if(!quiet){en.flinch=Math.min(0.18,Math.max(en.flinch,0.06+dmg/en.maxHp*0.4));if(head)en.headKick=0.18;}
   if(kb&&!nx){const s=by>0?mpSlot(by):null,a=by===0?P.pos:(s&&s.ent?s.ent.g.position:null);if(a)knock(en,en.g.position.x-a.x,en.g.position.z-a.z,kb);}
   if(!quiet||Math.random()<0.3){burst(point,head?0xffff66:en.bm.color.getHex(),head?6:3,3,0.08);if(by===0)dmgNum(point,dmg,head);}
   if(head&&by===0)sfx.head();
-  if(nx===1){ngReportHit(en,dmg,head,point,kb,w);if(w&&w.chain&&!quiet)chainFrom(en,w,dmg,by);return false;}
-  if(nx===2){if(w&&w.chain&&!quiet)chainFrom(en,w,dmg,by);return netHurtHuman(en,dmg,head,by,w&&w.id,null,null);}
+  if(nx===1){ngReportHit(en,dmg,head,point,kb,w,msp);if(w&&w.chain&&!quiet)chainFrom(en,w,dmg,by);if(msp)modAfterHit(en,dmg,msp,1,w,hp0,point);return false;}
+  if(nx===2){if(w&&w.chain&&!quiet)chainFrom(en,w,dmg,by);if(msp)modAfterHit(en,dmg,msp,2,w,hp0,point);return netHurtHuman(en,dmg,head,by,w&&w.id,null,null);}
   applyFx(en,w,point,by);
   if(w&&w.chain&&!quiet)chainFrom(en,w,dmg,by);
+  if(msp)modAfterHit(en,dmg,msp,0,w,hp0,point);
   if(en.hp<=0&&!en.dead){killEnemy(en,head,by,en.lastW);return true;}return false;
 }
+// mythic module specials of the local player's hit: w must be the weapon itself or one of its blasts ({id,bl:1}); arcs / burn ticks / hole ticks / phoenix wave don't qualify
+function modSpOf(w){if(!w||!w.id)return null;const ww=W(w.id);if(!ww||(w!==ww&&!w.bl))return null;const sp=wModStats(ww).sp;return sp.length?sp:null;}
+const modBurnDps=b=>Math.max(4,Math.min(15,b*0.2));// modest: 20% of one hit per second for 3 s, 4..15/s
+// nx: 0 offline / host on a bot, 1 client on a puppet (burn / slow / vamp go to the host as fx bits), 2 host on a remote human
+function modAfterHit(en,dmg,sp,nx,w,hp0,point){const ww=W(w.id);
+  if(!nx&&!en.human){if(sp.includes('burn')){en.burnT=3;en.burnDps=Math.max(en.burnDps||0,modBurnDps(wDmg(ww)));en.burnBy=0;en.burnRef={id:ww.id};}
+    if(sp.includes('slow')){en.slowT=2;if(point)burst(point,0xb8f0ff,3,2,0.07);}}
+  if(sp.includes('chain'))chainFrom(en,ww,dmg,0,1,0.3);
+  if(sp.includes('vamp')&&nx!==1&&!P.dead){const d=Math.min(dmg,Math.max(0,hp0+(nx===2?(en.armor||0):0)));if(d>0&&P.hp<P.maxHp){P.hp=Math.min(P.maxHp,P.hp+d*MOD_VAMP);updHUD();}}}
 // a bot died: death FX, player kill stats, then report to the match (MATCH sets slot.respawnT and calls spawnBot again later)
 function killEnemy(en,head,by,wid){
   if(en.dead)return;if(by===undefined)by=en.lastBy;if(wid===undefined)wid=en.lastW;
@@ -5541,7 +5737,7 @@ function blastLOS(p,x,y,z){_blO.set(p.x,p.y+0.2,p.z);_blD.set(x-_blO.x,y-_blO.y,
 function explode(pos,dmg,radius,fromPlayer,small,selfMul,col,by,wid,vis){if(selfMul===undefined)selfMul=1;if(by===undefined||by===null)by=fromPlayer?0:-1;
   if(small){const sc=col||(wid&&W(wid)&&W(wid).tracer)||0xc77dff;beep('',1400,0,0.18,0.18,true);burst(pos,sc,8,5,0.12);impactFx(pos,sc,radius*0.7,0.2);ringFx(pos,sc,radius,0.25);}else{sfx.boom();boomFx(pos,radius,col);}
   if(vis)return;// online: cosmetic copy of someone else's shot, effects only (the owner deals the damage)
-  let any=false;const wo=wid?{id:wid}:null;
+  let any=false;const wo=wid?{id:wid,bl:1}:null;
   for(const en of enemies){if(en.dead||en.decor||en.prot>0||en.sid===by||!hostileId(by,en.sid))continue;const c=tmpC.set(en.g.position.x,en.y+en.t.size,en.g.position.z);const d=c.distanceTo(pos);
     if(d<radius+0.3*en.t.size&&(blastLOS(pos,c.x,c.y,c.z)||blastLOS(pos,c.x,en.y+1.7*en.t.size,c.z)||blastLOS(pos,c.x,en.y+0.3,c.z))){const cc=c.clone();if(by>0&&en.human&&ngHost()){ngBlastHuman(en,pos,dmg,radius,small,selfMul,by,wid);continue;}damageEnemy(en,dmg*(1-Math.min(1,d/radius)*0.6),false,cc,0,wo,small,by);knock(en,cc.x-pos.x,cc.z-pos.z,small?0.15:0.7);any=true;}}
   if(any&&by===0)hitMark(false);
@@ -5770,7 +5966,7 @@ let lastLockFail=0;
 function onLockFail(){const t=performance.now();if(t-lastLockFail<300)return;lastLockFail=t;// promise reject + pointerlockerror fire for one failure
   if(!hadLock){if(++lockFails>=2)lockFailed=true;else if(state==='play')$('lockHint').style.display='block';}else if(state==='play'&&!document.pointerLockElement){pauseGame();}}
 document.addEventListener('pointerlockerror',()=>{lockPending=false;onLockFail();});
-function hideAllScreens(){['pause','over','mmScreen','armory','gacha','gRes','modeSel','mailBox','codeBox','wshop','wsDet','room','netJoin'].forEach(i=>$(i).classList.add('hidden'));$('lobby').classList.add('hidden');$('lockHint').style.display='none';}
+function hideAllScreens(){['pause','over','mmScreen','armory','gacha','gRes','modeSel','mailBox','codeBox','wshop','wsDet','room','netJoin','modScr','modDlg','modPick','modOpen'].forEach(i=>$(i).classList.add('hidden'));$('lobby').classList.add('hidden');$('lockHint').style.display='none';}
 function enterPlay(){
   audio();state='play';hideAllScreens();$('hud').classList.remove('hidden');$('wbar').classList.remove('hidden');
   resetTouch();mPos.pushX=0;
@@ -5846,6 +6042,7 @@ function endMatch(reason){
   const lv0=level(save.xp);save.coins+=coins;save.gems+=gems;save.xp+=xp;const lv1=level(save.xp);let lvG=0,lvC=0;for(let l=lv0+1;l<=lv1;l++){lvG+=5;if(l%5===0)lvC+=300;}save.gems+=lvG;save.coins+=lvC;
   const pv=save.pvp;if(win)pv.wins++;else if(res<0)pv.losses++;pv.kills+=k;pv.deaths+=me.deaths;
   let nb='';if(me.score>save.bestScore){save.bestScore=me.score;nb='ベストスコア更新！';}
+  let mch='';if(win){const x=Math.random()*100;mch=x<MOD_DROP.p?'p':x<MOD_DROP.p+MOD_DROP.n?'n':'';if(mch)save.mchest[mch]=Math.min(9999,save.mchest[mch]+1);}
   persist();
   $('over').classList.toggle('win',win);$('over').classList.toggle('lose',res<0);
   $('overTitle').textContent=quit?'途中退出':win?'勝利！':res<0?'敗北…':'引き分け';
@@ -5856,10 +6053,11 @@ function endMatch(reason){
   $('newBest').textContent=line+(nb?'　'+nb:'');$('finalStats').textContent='命中率 '+(P.shots?Math.round(P.hits/P.shots*100)+'%':'—')+'　ヘッドショット撃破 '+P.hsk+'　通算 '+pv.wins+'勝'+pv.losses+'敗';$('lowhp').style.opacity=0;
   renderBoard($('oBoard'));
   $('rCoins').textContent=0;$('rGems').textContent=0;$('rXp').textContent=0;
-  $('lvUp').textContent=lv1>lv0?'レベルアップ！ Lv'+lv1+'（💎+'+lvG+(lvC?' 🪙+'+lvC:'')+'）':'';$('fmBonus').textContent=fm?'本日初回マッチボーナス 🪙+100 EXP+50'+(win?' 💎+3':'')+'（上の報酬に含む）':'';
+  $('lvUp').textContent=lv1>lv0?'レベルアップ！ Lv'+lv1+'（💎+'+lvG+(lvC?' 🪙+'+lvC:'')+'）':'';$('fmBonus').textContent=fm?'本日初回マッチボーナス 🪙+100 EXP+50'+(win?' 💎+3':'')+'（上の報酬に含む）':'';$('mChest').textContent=mch?'🎁 '+MOD_CHEST[mch].name+'獲得！':'';
   {const fr=x=>{const l=level(x);return Math.min(100,(x-lvXp(l))/(lvXp(l+1)-lvXp(l))*100);};$('oLvN').textContent=lv1;$('oXpT').textContent=(save.xp-lvXp(lv1))+'/'+(lvXp(lv1+1)-lvXp(lv1))+' EXP';const of=$('oXpFill');of.style.transition='none';of.style.width=(lv1>lv0?0:fr(save.xp-xp))+'%';void of.offsetWidth;of.style.transition='';setTimeout(()=>{of.style.width=fr(save.xp)+'%';},50);}
   hideAllScreens();$('over').classList.remove('hidden');$('over').scrollTop=0;$('hud').classList.add('hidden');$('touch').style.display='none';$('wbar').classList.add('hidden');
   countUp('rCoins',coins);countUp('rGems',gems);countUp('rXp',xp);
+  if(mch)setTimeout(()=>{if(state==='over')sfx.chest();},700);
 }
 $('retryBtn').onclick=()=>openMatchmaking();
 /* ---- mode / stage select ---- */
@@ -6335,7 +6533,7 @@ function renderLobbyUI(){
   const upN=Object.keys(save.owned).filter(id=>W(id)&&save.owned[id]<MAXLV&&save.coins>=upCost(W(id),save.owned[id])).length+craftable().length;$('armDot').textContent=upN>9?'9+':upN;$('armDot').classList.toggle('hidden',!upN);
   const fr=save.daily!==today();$('bFree').disabled=!fr;$('freeDot').classList.toggle('hidden',!fr);$('freeSub').textContent=fr?'🪙150 💎3':'また明日';
   $('bBattle').querySelector('small').textContent=save.fmDay===today()?battleLabel():'初回 🪙100・勝利で💎3';
-  mailBadge();shopSync();$('shopDot').classList.toggle('hidden',save.shop.seen===today()||!save.shop.ids.some(id=>!save.owned[id]));
+  mailBadge();muBadge();shopSync();$('shopDot').classList.toggle('hidden',save.shop.seen===today()||!save.shop.ids.some(id=>!save.owned[id]));
   const lo=$('loadout');lo.innerHTML='';
   CAT_ORDER.forEach(c=>{const d=document.createElement('div');const w=W(save.equipped[c]);d.innerHTML='<b></b><small></small>';
     d.firstChild.textContent=w?w.short:'—';d.lastChild.textContent=CATS[c];if(w){d.style.setProperty('--rc',RAR[w.rar].css);d.firstChild.className='r'+w.rar;const cv=document.createElement('canvas');drawIcon(cv,w);d.insertBefore(cv,d.lastChild);d.classList.add('ic');d.title=w.name;}
@@ -6407,7 +6605,7 @@ const MAILS=[
   {id:'lv10',t:'レベル10達成ボーナス',b:'レベル10到達おめでとうございます！',r:{c:500,g:30},when:()=>level(save.xp)>=10},
 ];
 // serial codes: compared after normalising (NFKC, upper-case, no spaces/hyphens)
-const CODES={BLOCKSTART:{r:{c:500},t:'スタートダッシュ'},BLASTER2026:{r:{g:30},t:'2026記念'},NEONCITY:{r:{c:300,g:5},t:'ネオンシティ'},SNOWFORT:{r:{c:300,g:5},t:'雪の要塞'},ALLWEAPONS:{all:1,r:{},t:'全武器解放'}};
+const CODES={BLOCKSTART:{r:{c:500},t:'スタートダッシュ'},BLASTER2026:{r:{g:30},t:'2026記念'},NEONCITY:{r:{c:300,g:5},t:'ネオンシティ'},SNOWFORT:{r:{c:300,g:5},t:'雪の要塞'},ALLWEAPONS:{all:1,r:{},t:'全武器解放'},MODULES:{mch:{n:3,p:1},r:{},t:'モジュールチェスト'}};
 // ALLWEAPONS: every weapon (part weapons too) is owned at once at Lv1 or higher; empty slots get the best weapon of their category
 function unlockAllWeapons(){
   let n=0;WEAPONS.forEach(w=>{if(!save.owned[w.id]){save.owned[w.id]=1;n++;}});
@@ -6470,6 +6668,10 @@ function redeemCode(){
     save.mail.extra.push({id:'code_'+k,t:'シリアルコード「'+c.t+'」',b:'シリアルコード「'+k+'」で、すべての武器（'+WEAPONS.length+'種）が解放されました。\n格納庫で装備を変更できます。',r:{c:0,g:0},at:Date.now()});
     if(save.mail.extra.length>50)save.mail.extra.shift();
     persist();sfx.chest();say('成功！すべての武器を解放しました（新しく'+n+'種）',true);$('codeIn').value='';mailBadge();return;}
+  if(c.mch){save.codes[k]=1;save.mchest.n=Math.min(9999,save.mchest.n+c.mch.n);save.mchest.p=Math.min(9999,save.mchest.p+c.mch.p);
+    save.mail.extra.push({id:'code_'+k,t:'シリアルコード「'+c.t+'」',b:'シリアルコード「'+k+'」で、'+MOD_CHEST.n.name+'×'+c.mch.n+' と '+MOD_CHEST.p.name+'×'+c.mch.p+' を受け取りました。\nロビーの🧩ボタン（モジュール画面）で開けられます。',r:{c:0,g:0},at:Date.now()});
+    if(save.mail.extra.length>50)save.mail.extra.shift();
+    persist();sfx.chest();say('成功！'+MOD_CHEST.n.name+'×'+c.mch.n+'・'+MOD_CHEST.p.name+'×'+c.mch.p+'を獲得しました',true);$('codeIn').value='';mailBadge();return;}
   save.codes[k]=1;save.mail.extra.push({id:'code_'+k,t:'シリアルコード報酬「'+c.t+'」',b:'シリアルコード「'+k+'」の報酬です。',r:{c:c.r.c||0,g:c.r.g||0},at:Date.now()});
   if(save.mail.extra.length>50)save.mail.extra.shift();
   persist();sfx.chest();say('成功！報酬をメールボックスに送りました（'+rwTxt(c.r)+'）',true);$('codeIn').value='';mailBadge();
@@ -6542,10 +6744,10 @@ document.addEventListener('keydown',e=>{if(e.code!=='Escape'||state!=='wshop')re
 let arCat='primary',arSel=null;
 function openArmory(cat){audio();if(cat)arCat=cat;state='armory';$('lobby').classList.add('hidden');$('armory').classList.remove('hidden');arSel=save.equipped[arCat]||null;renderArmory();}
 $('arBack').onclick=()=>{$('armory').classList.add('hidden');toLobby();};
-function statRows(w){
+function statRows(w){const ms=wModStats(w),rt=w.rate/ms.rate;// 4th field: true when a module boosts that row
   const dps=w.dmg*((w.rocket&&w.rocket.multi)||w.pel)*(w.burst||1);
   const rg=w.melee?Math.min(1,w.range/4):w.cone?.3:w.kind==='sniper'||w.kind==='bow'?1:w.kind==='shotgun'&&w.pel>1?.35:.7;
-  return [['威力',Math.min(1,dps/220),Math.round(dps*wDmg(w)/w.dmg)],['連射',w.melee?Math.min(1,.3/w.rate):Math.min(1,.07/w.rate),Math.round(60/w.rate)+'/分'],['装弾',w.mag===Infinity?1:Math.min(1,w.mag/80),w.mag===Infinity?'∞':w.nomag?wMag(w)+'発':wMag(w)],['射程',rg,w.melee?w.range+'m':rg>=.9?'長':rg>=.6?'中':'短'],['機動',w.mob!=null?w.mob:MOB[w.cat],Math.round((w.mob!=null?w.mob:MOB[w.cat])*100)]];
+  return [['威力',Math.min(1,dps*ms.dmg/220),Math.round(dps*wDmg(w)/w.dmg),ms.dmg>1],['連射',w.melee?Math.min(1,.3/rt):Math.min(1,.07/rt),Math.round(60/rt)+'/分',ms.rate>1],['装弾',w.mag===Infinity?1:Math.min(1,w.mag*ms.mag/80),w.mag===Infinity?'∞':w.nomag?wMag(w)+'発':wMag(w),w.mag!==Infinity&&ms.mag>1],['射程',rg,w.melee?w.range+'m':rg>=.9?'長':rg>=.6?'中':'短'],['機動',w.mob!=null?w.mob:MOB[w.cat],Math.round((w.mob!=null?w.mob:MOB[w.cat])*100)]];
 }
 function renderArmory(){
   $('aCoins').textContent=save.coins;
@@ -6560,6 +6762,7 @@ function renderArmory(){
     c.appendChild(b);c.appendChild(rl);if(!own){const gt=document.createElement('div');gt.className='get';gt.textContent=w.part?'パーツ武器':'ガチャ・ショップで入手';c.appendChild(gt);}const cv=document.createElement('canvas');drawIcon(cv,w);if(!own)cv.style.filter=w.part?'brightness(.45) saturate(.6)':'brightness(0)';c.appendChild(cv);
     if(w.part&&!own){const have=save.parts[w.id]||0;const pg=document.createElement('div');pg.className='pbar';pg.innerHTML='<i></i><span></span>';pg.firstChild.style.width=Math.min(100,have/PART_NEED*100)+'%';pg.lastChild.textContent=have>=PART_NEED?'作成可能！':have+'/'+PART_NEED;if(have>=PART_NEED)pg.classList.add('full');c.appendChild(pg);}
     if(save.equipped[w.cat]===w.id){const bd=document.createElement('span');bd.className='badge';bd.textContent='装備中';c.appendChild(bd);}
+    if(own&&muHas(w.id)){const md=document.createElement('span');md.className='mdot';md.style.setProperty('--mc',RAR[muBest(w.id)].css);md.title='モジュール装備中';c.appendChild(md);}
     c.onclick=()=>{arSel=w.id;renderArmory();};grid.appendChild(c);});
   const det=$('detail');det.innerHTML='';
   const w=W(arSel);
@@ -6581,9 +6784,9 @@ function renderArmory(){
   det.appendChild(p);
   if(own){
     const st=document.createElement('div');st.className='stats';
-    statRows(w).forEach(([l,v,n])=>{const a=document.createElement('label');a.textContent=l;const sp=document.createElement('span');const ii=document.createElement('i');ii.style.width=Math.round(Math.max(.06,v)*100)+'%';sp.appendChild(ii);st.appendChild(a);st.appendChild(sp);const nv=document.createElement('b');nv.textContent=n;st.appendChild(nv);});
-    det.appendChild(st);
-    const info=document.createElement('p');const pm=(w.rocket&&w.rocket.multi)||w.pel;info.textContent='ダメージ '+Math.round(wDmg(w))+(pm>1?'×'+pm:'')+(w.burst?'×'+w.burst+'連':'')+(w.mag!==Infinity?(w.nomag?'　所持弾 ':'　装弾 ')+wMag(w):'')+(w.nomag?'　1発ごとに装填'+w.rel+'秒':'')+(own<MAXLV?'　→ 強化後 ダメージ '+Math.round(w.dmg*lvMult(own+1))+(w.mag!==Infinity?(w.nomag?'・所持弾 ':'・装弾 ')+Math.round(w.mag*(1+own*0.15)):''):'');det.appendChild(info);
+    statRows(w).forEach(([l,v,n,bo])=>{const a=document.createElement('label');a.textContent=l;const sp=document.createElement('span');const ii=document.createElement('i');ii.style.width=Math.round(Math.max(.06,v)*100)+'%';sp.appendChild(ii);st.appendChild(a);st.appendChild(sp);const nv=document.createElement('b');nv.textContent=n;if(bo){nv.style.color='#7dffb0';nv.title='モジュール効果込み';}st.appendChild(nv);});
+    det.appendChild(st);det.appendChild(muSlotsEl(w));
+    const info=document.createElement('p');const pm=(w.rocket&&w.rocket.multi)||w.pel;info.textContent='ダメージ '+Math.round(wDmg(w))+(pm>1?'×'+pm:'')+(w.burst?'×'+w.burst+'連':'')+(w.mag!==Infinity?(w.nomag?'　所持弾 ':'　装弾 ')+wMag(w):'')+(w.nomag?'　1発ごとに装填'+(Math.round(w.rel/wModStats(w).rate*10)/10)+'秒':'')+(own<MAXLV?'　→ 強化後 ダメージ '+Math.round(w.dmg*lvMult(own+1)*wModStats(w).dmg)+(w.mag!==Infinity?(w.nomag?'・所持弾 ':'・装弾 ')+wMagLv(w,own+1):''):'');det.appendChild(info);
     const eq=document.createElement('button');eq.className='btn';const isEq=save.equipped[w.cat]===w.id;eq.textContent=isEq?'装備中':'装備する';eq.disabled=isEq;
     eq.onclick=()=>{save.equipped[w.cat]=w.id;persist();sfx.buy();toast(w.name+' を'+CATS[w.cat]+'枠に装備');renderArmory();};det.__acts.appendChild(eq);
     if(isEq&&w.cat!=='backup'&&w.cat!=='melee'){const un=document.createElement('button');un.className='btn alt';un.textContent='外す';un.onclick=()=>{delete save.equipped[w.cat];persist();renderArmory();};det.__acts.appendChild(un);}
@@ -6593,6 +6796,115 @@ function renderArmory(){
     det.__acts.appendChild(up);
   }
 }
+
+/* ---------- weapon modules UI: 格納庫 slots + picker, モジュール screen (inventory, 分解, chests, odds, open animation), lobby badge. Data/rules live in the CORE module code (MOD_T, openChest, equipMod...) ---------- */
+const MU_ICO={dmg:'💥',rate:'⚡',mag:'🔋',acc:'🎯'},MU_NM={dmg:'ダメージモジュール',rate:'連射モジュール',mag:'拡張マガジン',acc:'精度モジュール'},MU_ORD=['dmg','rate','mag','acc'];
+function muIco(t){return (MOD_T[t]&&MOD_T[t].i)||MU_ICO[t];}
+function muNm(t){return (MOD_T[t]&&MOD_T[t].nm)||MU_NM[t];}
+function muEl(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function muMods(){return Array.isArray(save.mods)?save.mods:[];}
+function muByU(u){return muMods().find(m=>m.u===u)||null;}
+function muFits(w,m){return !!w&&(!w.melee||m.t==='dmg'||m.t==='rate');}
+function muSort(a,b){return (b.r-a.r)||(MU_ORD.indexOf(a.t)-MU_ORD.indexOf(b.t))||(a.u-b.u);}
+function muSlots(wid){const s=save.wmods&&save.wmods[wid];return Array.isArray(s)?s:[null,null];}
+function muHas(wid){const s=muSlots(wid);return s[0]!=null||s[1]!=null;}
+function muBest(wid){let r=0;muSlots(wid).forEach(u=>{const m=u!=null&&muByU(u);if(m&&m.r>r)r=m.r;});return r;}
+function muChests(){const c=save.mchest||{};return {n:Math.max(0,c.n|0),p:Math.max(0,c.p|0)};}
+function muBadge(){const c=muChests(),n=c.n+c.p;for(const id of ['modDot','arModDot']){const d=$(id);if(!d)continue;d.textContent=n>9?'9+':n;d.classList.toggle('hidden',!n);}}
+function muEff(m){const T=MOD_T[m.t],v=Math.abs(+T.v[m.r]||0);return T.n+'+'+(v<1?Math.round(v*100):Math.round(v))+'%';}
+// icon + effect/rarity/special text, shared by slots, picker rows, inventory cards
+function muBits(el,m,sh){el.style.setProperty('--rc',RAR[m.r].css);el.appendChild(muEl('span','mIco',muIco(m.t)));const t=muEl('span','mTx');t.appendChild(muEl('b',null,muEff(m)));t.appendChild(muEl('small','mRl',sh?RAR[m.r].n:RAR[m.r].n+'・'+muNm(m.t)));
+  if(m.sp&&MOD_SP[m.sp])t.appendChild(muEl('small','mSp','✦'+MOD_SP[m.sp].n));el.appendChild(t);return el;}
+function muWhere(u,wid){const o=modOwner(u),w=o&&W(o.wid);if(!w)return '';return o.wid===wid?'この武器・スロット'+(o.slot+1):'装備中：'+w.short;}
+function muSlotsEl(w){
+  const box=muEl('div','mSlots'),hd=muEl('div','mSlH');hd.append(muEl('span',null,'🧩 モジュール'),muEl('small',null,w.melee?'接近武器はダメージ・連射のみ':'タップで装備・変更'));box.appendChild(hd);
+  const s=muSlots(w.id);
+  for(let i=0;i<2;i++){const m=s[i]!=null?muByU(s[i]):null,b=muEl('button','mSlot'+(m?' on'+(m.r===5?' r5':''):''));
+    if(m)muBits(b,m);else{b.appendChild(muEl('span','mIco','＋'));const t=muEl('span','mTx');t.append(muEl('b',null,'スロット'+(i+1)+'：空き'),muEl('small',null,'タップでモジュールを装備'));b.appendChild(t);}
+    b.setAttribute('aria-label','モジュールスロット'+(i+1)+'：'+(m?modLabel(m):'空き'));
+    b.onclick=()=>{audio();muPick(w.id,i);};box.appendChild(b);}
+  return box;
+}
+let muPW=null,muPS=0;
+function muPick(wid,slot){muPW=wid;muPS=slot;muRenderPick();$('modPick').classList.remove('hidden');}
+function muClosePick(){$('modPick').classList.add('hidden');}
+function muRenderPick(){
+  const w=W(muPW),P2=$('mkP');if(!w)return;P2.innerHTML='';
+  const hd=muEl('div','mHead'),x=muEl('button','back','✕');x.setAttribute('aria-label','閉じる');x.onclick=muClosePick;hd.append(muEl('h2',null,'スロット'+(muPS+1)+'に装備'),x);P2.appendChild(hd);
+  const sub=muEl('div','mpSub',w.name+(w.melee?'（接近武器：ダメージ・連射のみ）':''));sub.style.color=RAR[w.rar].css;P2.appendChild(sub);
+  const cur=muSlots(w.id)[muPS],cm=cur!=null?muByU(cur):null;
+  if(cm){const r=muEl('div','mpCur');r.appendChild(muBits(muEl('div','mpRow cur'),cm));const ub=muEl('button','btn alt','外す');
+    ub.onclick=()=>{audio();unequipMod(w.id,muPS);sfx.buy();toast(modLabel(cm)+' を外しました');muClosePick();renderArmory();};r.appendChild(ub);P2.appendChild(r);}
+  const L=muEl('div','mpList'),list=muMods().filter(m=>m.u!==cur&&muFits(w,m)).sort(muSort);
+  list.forEach(m=>{const b=muBits(muEl('button','mpRow'+(m.r===5?' r5':'')),m),wh=muWhere(m.u,w.id);if(wh)b.appendChild(muEl('span','mpWh',wh));
+    b.setAttribute('aria-label',modLabel(m)+(wh?'（'+wh+'）':''));
+    b.onclick=()=>{audio();if(equipMod(w.id,muPS,m.u)){sfx.buy();toast(modLabel(m)+' を装備');}else toast('このモジュールは装備できません');muClosePick();renderArmory();};L.appendChild(b);});
+  if(!list.length)L.appendChild(muEl('div','mEmpty',muMods().length?(cm?'ほかに装備できるモジュールがありません':'この武器に装備できるモジュールがありません'):'モジュールがありません。\n試合に勝つと低確率でモジュールチェストが手に入ります。'));
+  P2.appendChild(L);
+  const ft=muEl('div','mFoot'),go=muEl('button','btn purple','🧩 モジュール画面へ');go.onclick=()=>{muClosePick();muOpenScr('armory');};ft.appendChild(go);P2.appendChild(ft);
+}
+let muFrom='lobby',muFil='all',muDU=null,muConf=false,muCur=null,muRv=false,muRvAt=0,muT=0;
+function muOpenScr(from){audio();muFrom=from==='armory'?'armory':'lobby';$('lobby').classList.add('hidden');$('armory').classList.add('hidden');state='mods';$('modScr').classList.remove('hidden');muRender();}
+function muCloseScr(){muCloseDlg();$('modScr').classList.add('hidden');if(muFrom==='armory'){state='armory';$('armory').classList.remove('hidden');renderArmory();muBadge();}else toLobby();}
+// odds tables read straight from MOD_CHEST (the same constant openChest rolls with); vertical for the side panel, horizontal for portrait
+function muOdds(){
+  const pc=v=>v>0?(+(+v).toFixed(2))+'%':'—',K=['n','p'],KN={n:'通常',p:'高級'};
+  const tv=muEl('table','mcOdds v'),hv=tv.createTHead().insertRow();['レア度','通常','高級'].forEach(s=>hv.appendChild(muEl('th',null,s)));
+  const bv=tv.createTBody();RAR.forEach((r,i)=>{const tr=bv.insertRow(),h=muEl('th',null,r.n);h.style.color=r.css;tr.appendChild(h);K.forEach(k=>{const v=MOD_CHEST[k].odds[i];tr.appendChild(muEl('td',v>0?'':'z',pc(v)));});});
+  const th=muEl('table','mcOdds h'),hh=th.createTHead().insertRow();hh.appendChild(muEl('th',null,''));RAR.forEach(r=>{const h=muEl('th',null,r.n);h.style.color=r.css;hh.appendChild(h);});
+  const bh=th.createTBody();K.forEach(k=>{const tr=bh.insertRow();tr.appendChild(muEl('th',null,KN[k]));RAR.forEach((r,i)=>{const v=MOD_CHEST[k].odds[i];tr.appendChild(muEl('td',v>0?'':'z',pc(v)));});});
+  return [tv,th];
+}
+function muRender(){
+  $('mdCoins').textContent=save.coins;const c=muChests();
+  ['n','p'].forEach(k=>{$('mcN'+k).textContent='×'+c[k];$('mcB'+k).disabled=!c[k];});
+  const od=$('mdOdds');if(!od.firstChild)muOdds().forEach(t=>od.appendChild(t));
+  const all=muMods(),F=$('mdFil');F.innerHTML='';
+  [['all','すべて']].concat(MU_ORD.map(t=>[t,muIco(t)+MOD_T[t].n])).forEach(([k,l])=>{const b=muEl('button','mfc'+(muFil===k?' on':''),l);b.appendChild(muEl('i',null,String(k==='all'?all.length:all.filter(m=>m.t===k).length)));
+    b.setAttribute('aria-pressed',muFil===k?'true':'false');b.onclick=()=>{audio();muFil=k;muRender();$('mdGrid').scrollTop=0;};F.appendChild(b);});
+  $('mdCnt').textContent='所持 '+all.length+'個';
+  const G=$('mdGrid');G.innerHTML='';const list=all.filter(m=>muFil==='all'||m.t===muFil).sort(muSort);
+  list.forEach(m=>{const b=muBits(muEl('button','mcard'+(m.r===5?' r5':'')),m,1),o=modOwner(m.u),w=o&&W(o.wid);if(w){b.classList.add('eq');b.querySelector('.mTx').appendChild(muEl('small','mcEq','🔧装備中：'+w.short));}
+    b.setAttribute('aria-label',modLabel(m)+(w?'（'+w.name+'に装備中）':''));b.onclick=()=>{audio();muDlg(m.u);};G.appendChild(b);});
+  if(!list.length)G.appendChild(muEl('div','mEmpty',all.length?'この種類のモジュールはありません':'モジュールはまだありません。\n試合に勝つと低確率でモジュールチェストが手に入ります。'));
+}
+function muDlg(u){muDU=u;muConf=false;muRenderDlg();$('modDlg').classList.remove('hidden');}
+function muCloseDlg(){$('modDlg').classList.add('hidden');muDU=null;muConf=false;}
+function muRenderDlg(){
+  const m=muByU(muDU),P2=$('mdP');if(!m){muCloseDlg();return;}P2.innerHTML='';
+  const hd=muEl('div','mHead'),h=muEl('h2',null,muNm(m.t)),x=muEl('button','back','✕');h.style.color=RAR[m.r].css;x.setAttribute('aria-label','閉じる');x.onclick=muCloseDlg;hd.append(h,x);P2.appendChild(hd);
+  const big=muEl('div','mdBig'+(m.r===5?' r5':''));big.style.setProperty('--rc',RAR[m.r].css);big.appendChild(muEl('span','mIco',muIco(m.t)));const t=muEl('div','mTx');t.append(muEl('b',null,muEff(m)),muEl('small','mRl',RAR[m.r].n));big.appendChild(t);P2.appendChild(big);
+  if(m.sp&&MOD_SP[m.sp]){const s=muEl('div','mdSp');s.append(muEl('b',null,'✦ 特殊効果：'+MOD_SP[m.sp].n),muEl('span',null,MOD_SP[m.sp].d));P2.appendChild(s);}
+  P2.appendChild(muEl('p','mNote',m.t==='dmg'||m.t==='rate'?'すべての武器に装備できます（接近武器もOK）':'接近武器以外の武器に装備できます'));
+  const o=modOwner(m.u),w=o&&W(o.wid),acts=muEl('div','mdActs'),val=MOD_SCRAP[m.r];
+  P2.appendChild(muEl('p','mNote',w?'装備中：'+w.name+'（スロット'+(o.slot+1)+'）':'格納庫の武器詳細からスロットに装備できます'));
+  if(w){const ub=muEl('button','btn alt','外す');ub.onclick=()=>{audio();unequipMod(o.wid,o.slot);sfx.buy();toast(modLabel(m)+' を外しました');muRenderDlg();muRender();};acts.appendChild(ub);}
+  if(muConf){const cf=muEl('div','mdConf');cf.appendChild(muEl('p',null,RAR[m.r].n+'のモジュールです。本当に分解しますか？（元に戻せません）'+(w?'\n装備は外れます。':'')));
+    const yes=muEl('button','btn red','分解する 🪙+'+val),no=muEl('button','btn alt','やめる');yes.onclick=()=>muScrap(m);no.onclick=()=>{audio();muConf=false;muRenderDlg();};cf.append(yes,no);P2.appendChild(cf);cf.scrollIntoView({block:'nearest'});}
+  else{const sb=muEl('button','btn gold','分解 🪙+'+val);sb.onclick=()=>{audio();if(m.r>=3){muConf=true;muRenderDlg();}else muScrap(m);};acts.appendChild(sb);}
+  if(acts.firstChild)P2.appendChild(acts);
+}
+function muScrap(m){if(!muByU(m.u))return;const v=MOD_SCRAP[m.r];scrapMod(m.u);sfx.coin();toast('🔧 '+modLabel(m)+' を分解 🪙+'+v);muCloseDlg();muRender();}
+function muOpenChest(k){
+  if(muCur)return;const m=openChest(k);if(!m){muRender();return;}audio();sfx.chest();muCur=m;muRv=false;
+  const o=$('modOpen');o.className='go'+(k==='p'?' prem':'');o.style.setProperty('--rc',RAR[m.r].css);
+  $('moChest').className='mcArt '+k;$('moTtl').textContent=MOD_CHEST[k].name;
+  const c=$('moCard');c.innerHTML='';c.appendChild(muEl('span','moNew','NEW'));const ic=muEl('span','mIco',muIco(m.t));c.appendChild(ic);
+  c.append(muEl('div','moRl',RAR[m.r].n),muEl('h3',null,muNm(m.t)),muEl('b',null,muEff(m)));
+  if(m.sp&&MOD_SP[m.sp]){const s=muEl('div','mdSp');s.append(muEl('b',null,'✦ '+MOD_SP[m.sp].n+' ✦'),muEl('span',null,MOD_SP[m.sp].d));c.appendChild(s);}
+  c.setAttribute('aria-label',modLabel(m));muRender();clearTimeout(muT);muT=setTimeout(muReveal,900);
+}
+function muReveal(){if(muRv||!muCur)return;muRv=true;muRvAt=performance.now();clearTimeout(muT);const o=$('modOpen'),m=muCur;o.classList.remove('go');o.classList.add('rv');if(m.r===5){o.classList.add('myth');setTimeout(()=>sfx.levelup(),320);}sfx.reveal(m.r);}
+function muOpenTap(){if(!muCur)return;if(!muRv){muReveal();return;}if(performance.now()-muRvAt<350)return;$('modOpen').className='hidden';muCur=null;muRender();}
+$('bMods').onclick=()=>muOpenScr('lobby');$('arMods').onclick=()=>muOpenScr('armory');$('mdBack').onclick=muCloseScr;
+$('mcBn').onclick=()=>muOpenChest('n');$('mcBp').onclick=()=>muOpenChest('p');
+$('modOpen').addEventListener('click',muOpenTap);
+$('modDlg').addEventListener('click',e=>{if(e.target===$('modDlg'))muCloseDlg();});
+$('modPick').addEventListener('click',e=>{if(e.target===$('modPick'))muClosePick();});
+document.addEventListener('keydown',e=>{if(e.code!=='Escape')return;
+  if(!$('modOpen').classList.contains('hidden')){e.preventDefault();e.stopImmediatePropagation();muOpenTap();return;}
+  if(!$('modPick').classList.contains('hidden')){e.preventDefault();e.stopImmediatePropagation();muClosePick();return;}
+  if(state!=='mods')return;e.preventDefault();e.stopImmediatePropagation();if(!$('modDlg').classList.contains('hidden'))muCloseDlg();else muCloseScr();});
 
 /* ---------- gacha (no duplicates) ---------- */
 const GACHA={
@@ -6873,7 +7185,7 @@ function movePlayer(dt){
   const cl=(v,m)=>Math.max(-m,Math.min(m,v)),idt=1/Math.max(hitStop>0?dt/0.12:dt,1e-3);
   const dYaw=P.yaw-lastYaw,dPit=P.pitch-lastPitch;lastYaw=P.yaw;lastPitch=P.pitch;
   swayX+=(cl(dYaw*idt*0.01,0.05)-swayX)*Math.min(1,10*dt);swayY+=(cl(-dPit*idt*0.01,0.04)-swayY)*Math.min(1,10*dt);
-  const cw=WEAPONS[curW],nmo=cw.nomag&&runAmmo[cw.id],rp=P.reloading>0&&cw.rel?Math.sin(Math.min(1,1-P.reloading/cw.rel)*Math.PI):nmo&&nmo.rt>0?Math.min(1,(cw.rel-nmo.rt)*4,nmo.rt*2.5)*0.15:0;
+  const cw=WEAPONS[curW],nmo=cw.nomag&&runAmmo[cw.id],rp=P.reloading>0&&cw.rel?Math.sin(Math.min(1,1-P.reloading/cw.rel)*Math.PI):nmo&&nmo.rt>0?Math.min(1,((nmo.rl||cw.rel)-nmo.rt)*4,nmo.rt*2.5)*0.15:0;
   gunRoot.position.x=Math.cos(P.bob)*0.012+swayX;
   gunRoot.position.y+=(Math.abs(Math.sin(P.bob))*-0.015+swayY-rp*0.12-P.land*0.6-gunRoot.position.y)*Math.min(1,10*dt);
   const twm=cw.twin?gunModels[cw.id]:null,twq=twm&&twm.tw;// twin: each gun kicks on its own (P.twK) and rolls mirrored on reload
@@ -7519,8 +7831,8 @@ const ngBp=new V3(),ngBa=new V3();
 function ngBlastHuman(en,pos,dmg,radius,small,selfMul,by,wid){const pc=ngBp.set(en.g.position.x,en.y+0.9,en.g.position.z),pd=pc.distanceTo(pos);if(pd>=radius)return;
   let pv=null;if(!small){const aw=ngBa.copy(pc).sub(pos);aw.y=0;if(aw.lengthSq()<1e-4)aw.set(1,0,0);aw.normalize();const k=9*(1-pd/radius)*Math.max(selfMul,0.35);pv={x:aw.x*k,y:6*(1-pd/radius*0.5),z:aw.z*k};}
   netHurtHuman(en,dmg*(small?0.7:0.6)*(1-pd/radius)*selfMul,false,by,wid,pos,pv);}
-// client: own hit on a puppet → 'h' (fx bits: 1 slow, 2 burn, 4 steal)
-function ngReportHit(en,dmg,head,point,kb,w){const fx=(w&&w.slow?1:0)|(w&&w.burn&&w.dmg?2:0)|(w&&w.steal?4:0)|(w&&w.wv?8:0);
+// client: own hit on a puppet → 'h' (fx bits: 1 slow, 2 burn, 4 steal, 8 wave; modules: 16 burn, 32 slow, 64 vamp)
+function ngReportHit(en,dmg,head,point,kb,w,msp){const fx=(w&&w.slow?1:0)|(w&&w.burn&&w.dmg?2:0)|(w&&w.steal?4:0)|(w&&w.wv?8:0)|(msp?(msp.includes('burn')?16:0)|(msp.includes('slow')?32:0)|(msp.includes('vamp')?64:0):0);
   ngE(['h',ngL(en.sid),Math.round(dmg*10)/10,head?1:0,(w&&w.id)||'',Math.round((kb||0)*100)/100,point?ngQ(point.x):0,point?ngQ(point.y):0,point?ngQ(point.z):0,fx]);}
 // host validation of a guest's hit report (deliberately loose; failures are dropped with a console warning)
 function ngDpsCap(s){if(s._dps)return s._dps;let m=0;
@@ -7528,7 +7840,7 @@ function ngDpsCap(s){if(s._dps)return s._dps;let m=0;
     const multi=(w.cone||w.expl||w.rocket||w.lob||w.hole||w.chain||w.pierce>1||w.wide||w.pel>1)?3:1;
     const shot=(w.dmg*lm*(w.pel||1)*((w.rocket&&w.rocket.multi)||1)+(w.expl?w.expl.d*lm*(w.pel||1):0))*(1+0.6*(w.chain||0))*2;
     m=Math.max(m,shot*(w.burst||1)*multi/Math.max(0.05,w.rate||0.1));}
-  return s._dps=3*m+400;}
+  return s._dps=3*m*MOD_MAXMUL*MOD_MAXMUL*1.3+400;}
 function netValidateHit(g,ev){const bad=r=>{console.warn('[net] hit from '+g+' rejected: '+r,ev);return false;};
   const s=MP.slots[g];if(!s||s.isBot||g===0)return bad('slot');
   const vn=ev[1],dmg=ev[2],wid=ev[4];
@@ -7540,17 +7852,19 @@ function netValidateHit(g,ev){const bad=r=>{console.warn('[net] hit from '+g+' r
   let vp,vy;if(vn===0){if(P.dead||P.spawnProt>0)return false;vp=P.pos;vy=P.pos.y;}else{const ve=MP.slots[vn].ent;if(!ve||ve.dead||ve.prot>0)return false;vp=ve.g.position;vy=ve.y;}
   if(!hostileId(g,vn))return bad('friendly');
   if(Math.hypot(vp.x-a.g.position.x,vp.z-a.g.position.z,vy-a.y)>125)return bad('range');
-  const lm=lvMult((s.lv&&s.lv[wid])||1),base=w?Math.max(w.dmg*lm,w.expl?w.expl.d*lm:0):150;if(dmg>2.2*base+5)return bad('damage');
-  if(w&&w.nomag){const T=s._nmH||(s._nmH={}),q=T[wid]||(T[wid]={t:-1e9,n:0}),tn=performance.now();if(tn-q.t>=w.rel*750){q.t=tn;q.n=0;}else if(tn-q.t>500||q.n>=w.pel)return bad('nomag rate');q.n++;}
+  const lm=lvMult((s.lv&&s.lv[wid])||1),base=w?Math.max(w.dmg*lm,w.expl?w.expl.d*lm:0):150;if(dmg>2.2*base*MOD_MAXMUL+5)return bad('damage');
+  if(w&&w.nomag){const T=s._nmH||(s._nmH={}),q=T[wid]||(T[wid]={t:-1e9,n:0}),tn=performance.now();if(tn-q.t>=w.rel*750/MOD_MAXMUL){q.t=tn;q.n=0;}else if(tn-q.t>500||q.n>=w.pel*4)return bad('nomag rate');q.n++;}
   const now=performance.now(),win=a.nWin||(a.nWin=[]);while(win.length&&now-win[0][0]>1000)win.shift();let sum=dmg;for(const q of win)sum+=q[1];
   if(sum>ngDpsCap(s))return bad('dps');win.push([now,dmg]);return true;}
 function ngApplyHit(g,ev){if(!netValidateHit(g,ev))return;
-  const a=MP.slots[g].ent,vn=ev[1],dmg=ev[2],head=!!ev[3],wid=ev[4],W0=wid==='grenade'?null:W(wid),fx=ev[9]|0;
+  const a=MP.slots[g].ent,vn=ev[1],dmg=ev[2],head=!!ev[3],wid=ev[4],W0=wid==='grenade'?null:W(wid),fx=ev[9]|0,vt=vn===0?P:MP.slots[vn].ent,vh=Math.max(0,(vt.hp||0)+(vt.armor||0));
   if(vn===0)hurtPlayer(dmg,a.g.position,g,wid,head);
   else{const ve=MP.slots[vn].ent;
     if(ve.human)netHurtHuman(ve,dmg,head,g,wid,a.g.position,null);
-    else damageEnemy(ve,dmg,head,new V3(ev[6]/100,ev[7]/100,ev[8]/100),Math.max(0,Math.min(3,ev[5])),W0?{id:wid,dmg:fx&8&&W0.wave?PHX_W.dmg:W0.dmg,cone:W0.cone,slow:!!(fx&1&&W0.slow),burn:!!(fx&2&&W0.burn)}:{id:wid},false,g);}
-  if(fx&4&&W0&&W0.steal&&!a.dead)a.hp=Math.min(a.maxHp,a.hp+dmg*W0.steal);}
+    else{damageEnemy(ve,dmg,head,new V3(ev[6]/100,ev[7]/100,ev[8]/100),Math.max(0,Math.min(3,ev[5])),W0?{id:wid,dmg:fx&8&&W0.wave?PHX_W.dmg:W0.dmg,cone:W0.cone,slow:!!(fx&1&&W0.slow),burn:!!(fx&2&&W0.burn)}:{id:wid},false,g);
+      if(W0&&(fx&48)&&!ve.dead&&!(ve.prot>0)){if(fx&16){const s=MP.slots[g];ve.burnT=3;ve.burnDps=Math.max(ve.burnDps||0,modBurnDps(W0.dmg*lvMult((s.lv&&s.lv[wid])||1)));ve.burnBy=g;ve.burnRef={id:wid};}if(fx&32)ve.slowT=2;}}}
+  if(fx&4&&W0&&W0.steal&&!a.dead)a.hp=Math.min(a.maxHp,a.hp+dmg*W0.steal);
+  if(fx&64&&W0&&!a.dead)a.hp=Math.min(a.maxHp,a.hp+Math.min(dmg,vh)*MOD_VAMP);}
 // client: the host says we were hurt (HP / armor are the host's numbers; the push comes from blasts)
 function netOnHurt(ev){if(state!=='play'||P.dead)return;
   const d=+ev[1]||0,fx=ev[2],fz=ev[3],src=(+ev[4])|0,wid=typeof ev[5]==='string'&&ev[5]?ev[5]:null,hp=+ev[6],ar=+ev[7],pa=P.armor;
@@ -7794,7 +8108,7 @@ function netAccept(c,gen){const now=performance.now();
 function netOkFire(g,ev,now){ev[1]=g.nid;const s=MP.slots[g.nid],id=ev[2],w=id==='grenade'?null:W(id);
   if(id!=='grenade'&&(!w||!s||!s.loadout||!CAT_ORDER.some(c=>s.loadout[c]===id)))return false;
   if(Array.isArray(ev[6]))ev[6]=ev[6].slice(0,w&&w.rocket?3*Math.min(6,w.rocket.multi||1):w&&w.bounce?3*Math.min(BN_MAX,w.bounce+1):9);
-  const k=w?'ft':'gt',cost=w?Math.min(500,Math.max(15,500*(w.rate||0.1)/(w.burst||1))):300,nf=Math.max(g[k]||0,now-600)+cost;if(nf>now)return false;if(w&&w.nomag){const m=g.nmF||(g.nmF={});if(now-(m[id]||-1e9)<w.rel*750)return false;m[id]=now;}g[k]=nf;return true;}// guns capped at 500 so slow weapons (blackhole, doom, amrifle) still fit the reserve; grenades have their own bucket
+  const k=w?'ft':'gt',cost=w?Math.min(500,Math.max(15,500*(w.rate||0.1)/((w.burst||1)*MOD_MAXMUL))):300,nf=Math.max(g[k]||0,now-600)+cost;if(nf>now)return false;if(w&&w.nomag){const m=g.nmF||(g.nmF={});if(now-(m[id]||-1e9)<w.rel*750/MOD_MAXMUL)return false;m[id]=now;}g[k]=nf;return true;}// guns capped at 500 so slow weapons (blackhole, doom, amrifle) still fit the reserve; grenades have their own bucket
 function netByeClose(g,r){netSend(g.conn,{t:'bye',r});setTimeout(()=>netDropGuest(g,r),400);}
 function netDropGuest(g,why){if(!g||g.gone)return;g.gone=true;clearTimeout(g.helloT);
   NET.pend=NET.pend.filter(x=>x!==g);const had=NET.guests.includes(g);NET.guests=NET.guests.filter(x=>x!==g);try{g.conn.close();}catch(e){}
@@ -7952,11 +8266,11 @@ function simStep(dt,rdt,now){
     if(P.reloading>0){P.reloading-=dt;if(P.reloading<=0){P.reloading=0;finishReload();}}
     nmTick(dt);
     const w=curWeapon(),o=runAmmo[w.id];if(P.reloading>0&&w.rel)setS('reload','--rp',Math.max(0,Math.min(100,Math.round((1-P.reloading/w.rel)*100)))+'%');
-    if(w.nomag&&P.reloading<=0){const e=$('reload');if(o.rt>0&&!P.dead){if(e.style.display!=='block')e.style.display='block';const s='装填中 '+o.rt.toFixed(1)+'s';if(e.firstChild.textContent!==s)e.firstChild.textContent=s;setS('reload','--rp',Math.round((1-o.rt/w.rel)*100)+'%');}else if(e.style.display==='block')e.style.display='none';}
+    if(w.nomag&&P.reloading<=0){const e=$('reload');if(o.rt>0&&!P.dead){if(e.style.display!=='block')e.style.display='block';const s='装填中 '+o.rt.toFixed(1)+'s';if(e.firstChild.textContent!==s)e.firstChild.textContent=s;setS('reload','--rp',Math.round((1-o.rt/(o.rl||w.rel))*100)+'%');}else if(e.style.display==='block')e.style.display='none';}
     if(P.burstLeft>0){P.burstT-=dt;if(P.burstT<=0){P.burstT=0.065;fireOnce(w);}}
     if(!w.melee&&o.mag===0&&o.res>0&&P.reloading<=0&&P.cool<=0&&P.burstLeft<=0)startReload();
     if(fireHeld&&(w.auto||touchUI||w.melee))tryShoot();
-    setS('cross','--sp',Math.round(3+(w.melee?3:(w.spr||0.004)*(P.onGround||w.spr===0?1:1.7)*260))+'px');setS('cross','opacity',P.reloading>0||(w.nomag&&o.rt>0)?'0.35':'1');
+    setS('cross','--sp',Math.round(3+(w.melee?3:(w.spr||0.004)*wModStats(w).acc*(P.onGround||w.spr===0?1:1.7)*260))+'px');setS('cross','opacity',P.reloading>0||(w.nomag&&o.rt>0)?'0.35':'1');
     tickMatch(dt);
     if(state==='play')(typeof updBots==='function'?updBots:updEnemies)(dt);
     updProjectiles(dt);updShocks(dt);phxUpd(dt);updPickups(dt);
@@ -7974,7 +8288,7 @@ function simStep(dt,rdt,now){
   }
 }
 function loopDraw(now,dt){
-  if(state==='lobby'||state==='armory'||state==='gacha'||state==='wshop'){
+  if(state==='lobby'||state==='armory'||state==='gacha'||state==='wshop'||state==='mods'){
     const t=now/1000;
     if(!avDrag)avYaw+=dt*0.25;avatar.rotation.y=avYaw;avatar.position.y=Math.sin(t*1.6)*0.02;
     for(const d of lobbyDeco){d.m.rotation.x+=dt*d.sp;d.m.rotation.y+=dt*d.sp*0.7;d.m.position.y=d.y+Math.sin(t*d.sp+d.ph)*0.3;}

@@ -1945,7 +1945,7 @@ const WEAPONS=[
  {id:'ricosnipe',cat:'sniper',rar:2,name:'跳弾スナイパー',kind:'sniper',dmg:84,rate:1.05,mag:5,res:25,rel:2.1,spr:.002,bounce:2,zoom:1,color:0x2f7f8a,snd:240,snd2:7000,len:.82,tracer:0x7fe8ff,desc:'弾が壁や床で2回まで跳ね返る。物陰の敵を跳弾で狙い撃て。'},
  {id:'hawkauto',cat:'sniper',rar:3,name:'鷹の目オートスナイパー',kind:'sniper',dmg:36,rate:.22,mag:15,res:75,rel:2.4,spr:.007,auto:1,zoom:1,color:0x6b6250,snd:360,snd2:3400,len:.8,tracer:0xffd890,desc:'フルオートで撃てる狙撃銃。スコープ越しの連射で仕留める。'},
  {id:'sougetsu',cat:'sniper',rar:4,name:'双月スナイパー',kind:'sniper',dmg:72,burst:2,rate:1.2,mag:10,res:40,rel:2.3,spr:.001,pierce:2,kb:.25,zoom:1,color:0x1e2240,snd:200,snd2:7500,len:.9,tracer:0xd8c8ff,desc:'上下2本の銃身から月光弾を2連射。2発とも当てれば一撃。'},
- {id:'solarlance',cat:'sniper',rar:5,name:'サンバーストランス',kind:'sniper',dmg:170,rate:.25,mag:1,res:20,rel:5,spr:0,zoom:1,bounce:10,beamW:5.2,beamHit:2,mob:.25,color:0xfff3c4,snd:200,snd2:5200,len:.95,tracer:0xffe11a,desc:'極太の黄色い光線が壁や床で10回まで跳ね返る。1発ごとに5秒のリロード。'},
+ {id:'solarlance',cat:'sniper',rar:5,name:'サンバーストランス',kind:'sniper',dmg:170,rate:.25,mag:1,res:20,rel:5,spr:0,zoom:1,bounce:10,beamW:7.8,beamHit:3,bspd:110,mob:.25,color:0xfff3c4,snd:200,snd2:5200,len:.95,tracer:0xffe11a,desc:'極太の黄色い光弾が壁や床で10回まで跳ね返りながら飛んでいく。1発ごとに5秒のリロード。'},
  /*NEWW:sniper*/
  {id:'drumsg',cat:'heavy',rar:0,name:'ドラムショットガン',kind:'shotgun',dmg:8,pel:6,rate:.3,mag:16,res:64,rel:2.6,spr:.09,auto:1,kb:.04,color:0x5a5f4a,snd:170,snd2:1000,len:.62,desc:'ドラム給弾のフルオート散弾銃。近距離で撃ちまくれ。'},
  {id:'minibaz',cat:'heavy',rar:0,name:'ミニバズーカ',kind:'rocket',dmg:85,rate:.75,mag:3,res:15,rel:2.6,rocket:{r:3,spd:30},color:0x7a8a4a,snd:130,snd2:850,len:.6,desc:'3連装の小型バズーカ。弾が速く、爆風は小さめ。'},
@@ -5518,7 +5518,7 @@ const holes=[],lobs=[];
 function clearWorld(){
   enemies.slice().forEach(removeEnemy);enemies.length=0;hitTargets.length=0;aliveCount=0;
   for(const arr of [eBullets,rockets,grenades,lobs,holes]){arr.forEach(b=>scene.remove(b.m));arr.length=0;}
-  shocks.forEach(s=>{scene.remove(s.m);s.m.material.dispose();});shocks.length=0;hitStop=0;phxClear();
+  shocks.forEach(s=>{scene.remove(s.m);s.m.material.dispose();});shocks.length=0;hitStop=0;phxClear();boltClear();
   for(const s of MP.slots){s.ent=null;s.respawnT=0;}
   $('deathOv').classList.add('hidden');showBoard(false);gunRoot.visible=true;
   pickups.forEach(p=>scene.remove(p.m));pickups.length=0;particles.forEach(p=>partFree.push(p));particles.length=0;partIM.count=0;tracerPool.forEach(t=>{t.life=0;t.l.visible=false;});impPool.forEach(f=>{f.life=0;f.m.visible=false;});ringPool.forEach(f=>{f.life=0;f.m.visible=false;});boomT=0;boomLight.intensity=0;
@@ -5604,12 +5604,73 @@ function botBounce(en,w,o,d,dmg,nf,tr){
   for(let i=0;i<=last;i++){if(tr)tracer(i?BNE[i-1]:o,BNE[i],col,lf,th,!!w.beamW);if(nf)nf.push(ngQ(BNE[i].x),ngQ(BNE[i].y),ngQ(BNE[i].z));
     if(tr&&(i<last||(stop<0&&BNW[i])))bounceSpark(BNE[i],col,bs);}}
 /* fat beam (w.beamHit = hit-width multiplier): an enemy is hit when the segment passes within 0.25*beamHit of its body axis (bot body half-width ~0.25), head when the closest point is at head height */
-function fatHits(o,d,L,m){const out=[],R=0.25*m;
+function fatHits(o,d,L,m,out){out=out||[];out.length=0;const R=0.25*m;
   for(const en of enemies){if(!foe(en)||en.dead||en.decor)continue;const s=en.t.size*(en.elite?1.15:1),ex=en.g.position.x,ez=en.g.position.z,y0=en.y+0.05*s,y1=en.y+2.05*s,rr=R*s;
     const h2=d.x*d.x+d.z*d.z;let t=h2>1e-6?((ex-o.x)*d.x+(ez-o.z)*d.z)/h2:((y0+y1)/2-o.y)/(d.y||1e-6);t=Math.max(0,Math.min(L,t));
     const px=o.x+d.x*t,py=o.y+d.y*t,pz=o.z+d.z*t,cy=Math.max(y0,Math.min(y1,py)),dx=px-ex,dz=pz-ez,dy=py-cy;if(dx*dx+dz*dz+dy*dy>rr*rr)continue;
     const head=cy>=en.y+1.5*s;out.push({t,object:{userData:{enemy:en,head}},point:new V3(px,cy,pz)});}
   out.sort((a,b)=>a.t-b.t);return out;}
+/* travelling ricochet bolt (w.bspd = world units / s): the bouncePath is copied into a pooled bolt that flies along it. Player bolts sweep [d0,d1] each sim step with the fat test (damage / pierce / kill flags as fireBounce); remote bolts (netOnFire) only animate */
+const BOLT_MAX=6,BOLT_TRL=0.06,BOLT_TS=1.5,BOLT_HL=1.8,BOLT_NEAR=1.3,bolts=[],boltHits=[],boltO=new V3(),boltP=new V3(),boltQ=new V3(),boltI=new V3();
+function boltMake(){const mk=(c,o,add)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending});
+  const m=new THREE.Mesh(trGeo,mk(0xffe11a,0.95,false));m.visible=false;m.frustumCulled=false;scene.add(m);
+  const halo=new THREE.Mesh(trGeo,mk(0xffe11a,0.22,true));halo.scale.set(2.8,2.8,1.2);halo.position.z=-0.1;halo.frustumCulled=false;m.add(halo);
+  const core=new THREE.Mesh(trGeo,mk(0xffffff,0.95,false));core.scale.set(0.5,0.5,0.9);core.position.z=0.06;core.frustumCulled=false;core.renderOrder=1;m.add(core);
+  const b={on:false,m,halo,w:null,cos:false,n:0,S:[],D:[],E:[],L:new Float32Array(BN_MAX),C:new Float32Array(BN_MAX+1),Wf:new Uint8Array(BN_MAX),v0:new V3(),d:0,T:0,k:0,left:1,hit:false,seen:new Set(),col:0xffe11a,th:0.1,bs:1};
+  for(let i=0;i<BN_MAX;i++){b.S.push(new V3());b.D.push(new V3());b.E.push(new V3());}
+  bolts.push(b);return b;}
+function boltEnd(b){b.on=false;b.m.visible=false;b.w=null;b.seen.clear();}
+function boltClear(){for(const b of bolts)boltEnd(b);}
+function boltGet(){for(const b of bolts)if(!b.on)return b;if(bolts.length<BOLT_MAX)return boltMake();
+  let o=bolts[0];for(const b of bolts)if(b.d/Math.max(b.T,1e-3)>o.d/Math.max(o.T,1e-3))o=b;boltEnd(o);return o;}
+function boltInit(b,w,n,v0,cos){b.w=w;b.cos=cos;b.n=n;b.C[0]=0;for(let i=0;i<n;i++)b.C[i+1]=b.C[i]+Math.max(0,b.L[i]);b.T=b.C[n];b.d=0;b.tr=0;b.k=0;b.left=1;b.hit=false;b.seen.clear();b.v0.copy(v0);
+  b.col=w.tracer||0xffee88;b.th=bnTh(w);b.bs=bnSp(w);b.m.material.color.setHex(b.col);b.halo.material.color.setHex(b.col);b.m.visible=false;b.on=true;}
+// player: launch a bolt along the ricochet path from the camera; nf (online 'f' payload) gets every segment end point, as fireBounce does
+function boltFire(w,d,nf){const n=bouncePath(camO,d,bnLen(w),w.bounce),b=boltGet();
+  for(let i=0;i<n;i++){b.S[i].copy(BNS[i]);b.D[i].copy(BND[i]);b.E[i].copy(BNE[i]);b.L[i]=BNL[i];b.Wf[i]=BNW[i];if(nf)nf.push(ngQ(BNE[i].x),ngQ(BNE[i].y),ngQ(BNE[i].z));}
+  boltInit(b,w,n,tipV,false);b.left=(w.pierce||1)+(wModStats(w).sp.includes('pierce')?1:0);}
+// remote shooter: cosmetic bolt from its muzzle o through the received end points a (x100 ints)
+function boltRemote(w,o,a,lid){const n=Math.min(BN_MAX,Math.floor(a.length/3));if(n<1)return;const b=boltGet();b.S[0].copy(o);
+  for(let i=0;i<n;i++){const e=b.E[i].set(a[3*i]/100,a[3*i+1]/100,a[3*i+2]/100),L=e.distanceTo(b.S[i]);b.L[i]=L;b.Wf[i]=1;if(L>1e-6)b.D[i].copy(e).sub(b.S[i]).multiplyScalar(1/L);else b.D[i].set(0,0,1);if(i+1<n)b.S[i+1].copy(e);}
+  boltInit(b,w,n,o,true);b.lid=lid;}
+function boltSeg(b,s){let i=0;while(i<b.n-1&&b.C[i+1]<s)i++;return i;}
+// drawn position at path distance s (segment 0 is drawn from the muzzle v0; the hit test uses the camera ray)
+function boltAt(b,s,out){const i=boltSeg(b,s);if(i===0){const L=b.L[0];return out.lerpVectors(b.v0,b.E[0],L>1e-6?Math.min(1,s/L):1);}return out.copy(b.S[i]).addScaledVector(b.D[i],s-b.C[i]);}
+const boltFade=(b,s)=>b.cos?1:Math.max(0.2,Math.min(1,(s-BOLT_NEAR)/5+0.2));
+// player bolt: hit test of the swept part [d0,d1] (split at the corners); returns the path distance where it stopped, or -1
+function boltSweep(b,d0,d1){const w=b.w;
+  for(let i=0;i<b.n;i++){const c0=b.C[i],c1=b.C[i+1];if(c1<d0||c0>d1||b.L[i]<=0)continue;const a=Math.max(d0,c0)-c0,e=Math.min(d1,c1)-c0;if(e<a)continue;
+    boltO.copy(b.S[i]).addScaledVector(b.D[i],a);const hits=fatHits(boltO,b.D[i],e-a,w.beamHit||1,boltHits);
+    for(const h of hits){const en=h.object.userData.enemy;if(en.dead||en.decor||b.seen.has(en))continue;b.seen.add(en);const head=h.object.userData.head;
+      const k=damageEnemy(en,wDmg(w)*(head?2:1),head,h.point,w.kb||0,w);if(!b.hit){b.hit=true;P.hits++;}hitMark(k);sfx.hit();if(!b.on)return -1;
+      if(--b.left<=0){boltI.copy(h.point);return c0+a+h.t;}}}
+  return -1;}
+// trail: short solid streaks from the last laid point b.tr to d1, laid every BOLT_TS units (or forced at stop / end) so the pool use doesn't grow with the frame rate; one per sub-segment (corners drawn right); they thin out over BOLT_TRL
+function boltTrail(b,d1,force){if(!force&&d1-b.tr<BOLT_TS)return;const s0=b.cos?b.tr:Math.max(b.tr,BOLT_NEAR);b.tr=d1;if(d1-s0<0.05)return;
+  for(let i=0;i<b.n;i++){const c0=b.C[i],c1=b.C[i+1];if(c1<=s0||c0>=d1)continue;const a=Math.max(s0,c0),e=Math.min(d1,c1);if(e-a<0.05)continue;
+    boltAt(b,a,boltP);boltAt(b,e,boltQ);tracer(boltP,boltQ,b.col,BOLT_TRL,b.th*0.75*boltFade(b,e),true);}}
+// head: bright streak (yellow, white-hot core, soft halo) over the last BOLT_HL of the current segment
+function boltHead(b){const s=b.d;if(!b.cos&&s<BOLT_NEAR+0.4){b.m.visible=false;return;}const i=boltSeg(b,s),s0=Math.max(b.C[i],s-BOLT_HL,b.cos?0:BOLT_NEAR);
+  boltAt(b,s0,boltP);boltAt(b,s,boltQ);const L=boltP.distanceTo(boltQ);if(L<0.05){b.m.visible=false;return;}
+  const t=b.th*1.3*boltFade(b,s)*(0.92+0.08*Math.sin(s*1.7));b.m.position.copy(boltP);b.m.lookAt(boltQ);b.m.scale.set(t,t,L);b.m.visible=true;}
+// remote bolt (cosmetic): t along o+d*[0,L] where it passes within R*s of a body standing at (ex,ey,ez) of size s, or -1
+function boltCosT(o,d,L,R,ex,ey,ez,s){const y0=ey+0.05*s,y1=ey+2.05*s,rr=R*s,h2=d.x*d.x+d.z*d.z;let t=h2>1e-6?((ex-o.x)*d.x+(ez-o.z)*d.z)/h2:((y0+y1)/2-o.y)/(d.y||1e-6);t=Math.max(0,Math.min(L,t));
+  const px=o.x+d.x*t,py=o.y+d.y*t,pz=o.z+d.z*t,cy=Math.max(y0,Math.min(y1,py)),dx=px-ex,dz=pz-ez,dy=py-cy;return dx*dx+dz*dz+dy*dy<=rr*rr?t:-1;}
+// remote bolt: stops at the first body hostile to its shooter b.lid (bot / puppet / the local player), so it doesn't fly on through the target it hit; returns the stop distance or -1
+function boltCosSweep(b,d0,d1){const R=0.25*(b.w.beamHit||1),lid=b.lid;if(lid==null)return -1;
+  for(let i=0;i<b.n;i++){const c0=b.C[i],c1=b.C[i+1];if(c1<d0||c0>d1||b.L[i]<=0)continue;const a=Math.max(d0,c0)-c0,L=Math.min(d1,c1)-c0-a;if(L<0)continue;
+    boltO.copy(b.S[i]).addScaledVector(b.D[i],a);let best=-1;
+    for(const en of enemies){if(en.dead||en.decor||en.prot>0||en.sid===lid||!hostileId(lid,en.sid))continue;const t=boltCosT(boltO,b.D[i],L,R,en.g.position.x,en.y,en.g.position.z,en.t.size*(en.elite?1.15:1));if(t>=0&&(best<0||t<best))best=t;}
+    if(!P.dead&&!(P.spawnProt>0)&&hostileId(lid,0)){const t=boltCosT(boltO,b.D[i],L,R,P.pos.x,P.pos.y,P.pos.z,1);if(t>=0&&(best<0||t<best))best=t;}
+    if(best>=0){boltI.copy(boltO).addScaledVector(b.D[i],best);return c0+a+best;}}
+  return -1;}
+function boltUpd(dt){for(const b of bolts){if(!b.on)continue;const d0=b.d;let d1=Math.min(b.T,d0+b.w.bspd*dt);
+  const stop=b.cos?boltCosSweep(b,d0,d1):boltSweep(b,d0,d1);if(!b.on)continue;if(stop>=0)d1=Math.max(d0,Math.min(d1,stop));b.d=d1;
+  while(b.k<b.n-1&&b.C[b.k+1]<=d1){bounceSpark(b.E[b.k],b.col,b.bs);b.k++;}
+  boltTrail(b,d1,stop>=0||d1>=b.T-1e-4);
+  if(stop>=0){impactFx(boltI,0xffffff,0.3*b.bs);boltEnd(b);continue;}
+  if(d1>=b.T-1e-4){const e=b.E[b.n-1];if(b.Wf[b.n-1])bounceSpark(e,b.col,b.bs);else impactFx(e,b.col,0.3,0.14);boltEnd(b);continue;}
+  boltHead(b);}}
 const rayCand=[];
 function rayTargets(o,d,far){rayCand.length=0;
   for(const en of enemies){if(!foe(en))continue;const s=en.t.size*(en.elite?1.15:1),R=1.5*s;
@@ -5678,6 +5739,7 @@ function fireOnce(w){
     P.shots++;let anyHit=false,killed=false;const spread=(w.spr||0)*wModStats(w).acc*(zoomed?0.15:1)*(P.onGround?1:1.7);
     for(let p=0;p<w.pel;p++){
       const d=camD.clone();d.x+=(Math.random()-.5)*spread*2;d.y+=(Math.random()-.5)*spread*2;d.z+=(Math.random()-.5)*spread*2;d.normalize();
+      if(w.bounce&&w.bspd){boltFire(w,d,p===0?nf:null);continue;}
       if(w.bounce){const r=fireBounce(w,d,p===0?nf:null);if(r&1)anyHit=true;if(r&2)killed=true;continue;}
       const wallD=rayBlock(camO,d,110);ray.set(camO,d);ray.far=wallD;
       const hits=ray.intersectObjects(rayTargets(camO,d,wallD),false);
@@ -6080,7 +6142,7 @@ function endMatch(reason){
     if(NET.host&&reason!=='quit')ngE(['end',reason,MP.teamK[0],MP.teamK[1],ngScores()]);// CORE flushes it before netEndCheck
     if(reason==='quit'&&!NET.applying&&typeof netLeave==='function'){try{netLeave();}catch(e){console.error(e);}}// quitting leaves the room: host → bye host_left (guests' matches end), guest → its slot becomes a bot
     if(typeof NET!=='undefined'&&NET)NET.menu=false;}
-  MP.over=true;state='over';fireHeld=false;resetTouch();if(document.pointerLockElement)document.exitPointerLock();setZoom(false);showBoard(false);$('deathOv').classList.add('hidden');gunRoot.visible=true;
+  MP.over=true;state='over';boltClear();fireHeld=false;resetTouch();if(document.pointerLockElement)document.exitPointerLock();setZoom(false);showBoard(false);$('deathOv').classList.add('hidden');gunRoot.visible=true;
   const me=MP.me(),M=modeById(MP.mode),quit=reason==='quit';
   const res=quit?-1:matchResult(),st=standings(),rank=st.indexOf(me)+1,k=me.kills,win=res===1,place=quit?0:Math.max(0,5-rank);
   const fm=!quit&&save.fmDay!==today();if(fm)save.fmDay=today();
@@ -7943,7 +8005,8 @@ function netValidateHit(g,ev){const bad=r=>{console.warn('[net] hit from '+g+' r
   if(typeof dmg!=='number'||!Number.isFinite(dmg)||dmg<=0)return bad('dmg');
   if(!ngNums(ev,5,9))return bad('fields');
   if(typeof wid!=='string')return bad('wid');const w=wid==='grenade'?null:W(wid);if(wid!=='grenade'&&(!w||!ngHasW(s,wid)))return bad('weapon');
-  const a=s.ent;if(!a||a.dead)return false;// shot from just before death: dropped quietly
+  if(w&&w.bspd&&!(performance.now()-(s._bsT||-1e9)<6000))return bad('bolt time');
+  const a=s.ent;if(!a||(a.dead&&!(w&&w.bspd)))return false;// shot from just before death: dropped quietly (a travelling bolt may land after its shooter died)
   let vp,vy;if(vn===0){if(P.dead||P.spawnProt>0)return false;vp=P.pos;vy=P.pos.y;}else{const ve=MP.slots[vn].ent;if(!ve||ve.dead||ve.prot>0)return false;vp=ve.g.position;vy=ve.y;}
   if(!hostileId(g,vn))return bad('friendly');
   if(Math.hypot(vp.x-a.g.position.x,vp.z-a.g.position.z,vy-a.y)>125)return bad('range');
@@ -8004,6 +8067,7 @@ function netOnFire(ev){const lid=ngL(ev[1]|0);if(lid===0)return;const s=MP.slots
     lobs.push({m,v,life:4,dmg:0,r:w.lob?w.lob.r:4.5,by:lid,wid:w.id,cos:true});return;}
   if(w.cone){const ya=en.g.rotation.y,pc=Math.cos(en.pitch),dx=Math.sin(ya)*pc,dy=Math.sin(en.pitch),dz=Math.cos(ya)*pc;
     for(let i=0;i<2;i++){const sp=8+Math.random()*4;spawnPart(mz,Math.random()<.5?(w.tracer||0xff7b00):(w.tracer?0xffffff:0xffd23f),0.12,dx*sp+(Math.random()-.5)*2,dy*sp+(Math.random()-.5)*2+1,dz*sp+(Math.random()-.5)*2,0.35,true);}return;}
+  if(w.bounce&&w.bspd){boltRemote(w,mz,a,lid);return;}
   if(w.bounce){let pv=mz;const nm=3*Math.min(BN_MAX,w.bounce+1);for(let i=0;i+2<a.length&&i<nm;i+=3){const e=BNR[i/3].set(a[i]/100,a[i+1]/100,a[i+2]/100);tracer(pv,e,col,bnLife(w),bnTh(w),!!w.beamW);impactFx(e,col,w.beamW?0.33:0.22,0.12);pv=e;}return;}
   for(let i=0;i+2<a.length&&i<9;i+=3){const end=new V3(a[i]/100,a[i+1]/100,a[i+2]/100);tracer(mz,end,col,w.kind==='sniper'?0.18:0,(w.kind==='sniper'||w.pierce>=99)?0.05:0);if(i===0)impactFx(end,col,0.25);}}
 // ---- pickups ----
@@ -8203,7 +8267,7 @@ function netAccept(c,gen){const now=performance.now();
 function netOkFire(g,ev,now){ev[1]=g.nid;const s=MP.slots[g.nid],id=ev[2],w=id==='grenade'?null:W(id);
   if(id!=='grenade'&&(!w||!s||!s.loadout||!CAT_ORDER.some(c=>s.loadout[c]===id)))return false;
   if(Array.isArray(ev[6]))ev[6]=ev[6].slice(0,w&&w.rocket?3*Math.min(6,w.rocket.multi||1):w&&w.bounce?3*Math.min(BN_MAX,w.bounce+1):9);
-  const k=w?'ft':'gt',cost=w?Math.min(500,Math.max(15,500*(w.rate||0.1)/((w.burst||1)*MOD_MAXMUL))):300,nf=Math.max(g[k]||0,now-600)+cost;if(nf>now)return false;if(w&&w.nomag){const m=g.nmF||(g.nmF={});if(now-(m[id]||-1e9)<w.rel*750/MOD_MAXMUL)return false;m[id]=now;}g[k]=nf;return true;}// guns capped at 500 so slow weapons (blackhole, doom, amrifle) still fit the reserve; grenades have their own bucket
+  const k=w?'ft':'gt',cost=w?Math.min(500,Math.max(15,500*(w.rate||0.1)/((w.burst||1)*MOD_MAXMUL))):300,nf=Math.max(g[k]||0,now-600)+cost;if(nf>now)return false;if(w&&w.nomag){const m=g.nmF||(g.nmF={});if(now-(m[id]||-1e9)<w.rel*750/MOD_MAXMUL)return false;m[id]=now;}if(w&&w.bspd)s._bsT=now;g[k]=nf;return true;}// guns capped at 500 so slow weapons (blackhole, doom, amrifle) still fit the reserve; grenades have their own bucket
 function netByeClose(g,r){netSend(g.conn,{t:'bye',r});setTimeout(()=>netDropGuest(g,r),400);}
 function netDropGuest(g,why){if(!g||g.gone)return;g.gone=true;clearTimeout(g.helloT);
   NET.pend=NET.pend.filter(x=>x!==g);const had=NET.guests.includes(g);NET.guests=NET.guests.filter(x=>x!==g);try{g.conn.close();}catch(e){}
@@ -8368,7 +8432,7 @@ function simStep(dt,rdt,now){
     setS('cross','--sp',Math.round(3+(w.melee?3:(w.spr||0.004)*wModStats(w).acc*(P.onGround||w.spr===0?1:1.7)*260))+'px');setS('cross','opacity',P.reloading>0||(w.nomag&&o.rt>0)?'0.35':'1');
     tickMatch(dt);
     if(state==='play')(typeof updBots==='function'?updBots:updEnemies)(dt);
-    updProjectiles(dt);updShocks(dt);phxUpd(dt);updPickups(dt);
+    updProjectiles(dt);updShocks(dt);phxUpd(dt);updPickups(dt);boltUpd(dt);
     P.regenT-=dt;if(!P.dead&&P.regenT<=0&&P.hp<P.maxHp*0.5){P.hp=Math.min(P.maxHp*0.5,P.hp+dt*3);updHUD();}
     if(P.hurtT>0){P.hurtT-=dt;if(P.hurtT<=0)$('dmg').style.opacity=0;}
     {const f=P.hp/P.maxHp,low=P.hp>0&&f<0.3;

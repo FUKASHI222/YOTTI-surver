@@ -1762,6 +1762,13 @@ const WEAPONS=[
  {id:'dmr',cat:'primary',rar:2,name:'ボクセルDMR',kind:'rifle',dmg:50,rate:.34,mag:10,res:60,rel:1.9,spr:.004,color:0x4a5a78,snd:300,snd2:3000,len:.62,kb:.1,desc:'高威力の単発マークスマンライフル。胴2発、頭なら1発。'},
  {id:'blazesg',cat:'primary',rar:3,name:'ブレイズショットガン',kind:'shotgun',dmg:9,pel:8,rate:.3,mag:10,res:50,rel:2.3,spr:.095,auto:1,burn:1,color:0xd9541e,snd:170,snd2:1300,len:.55,kb:.05,tracer:0xff8a3a,desc:'フルオートの火炎散弾。当てた敵を燃やす。'},
  {id:'vortexsmg',cat:'primary',rar:4,name:'ボルテックスSMG',kind:'smg',dmg:13,rate:.065,mag:45,res:225,rel:1.5,spr:.035,auto:1,chain:2,color:0x6a3cff,snd:760,snd2:4500,len:.45,tracer:0xb48cff,desc:'渦巻く電撃弾。命中すると近くの敵2体に連鎖する。'},
+ {id:'nebula',cat:'primary',rar:5,name:'ネビュラブレイカー',kind:'shotgun',dmg:97,pel:11,rate:4,mag:1,res:20,rel:4,spr:.035,nomag:1,mob:.4,color:0x5a3fc0,snd:150,snd2:900,len:.62,tracer:0x6fd8ff,desc:'11発の水色の散弾を放つ超重量ショットガン。装弾数はなく、所持弾を1発ずつ撃つ。撃つたびに4秒の装填が入り、持ち替えても裏で進む。'},
+ {id:'slugsg',cat:'primary',rar:1,name:'スラッグショットガン',kind:'shotgun',dmg:58,rate:.7,mag:6,res:36,rel:2,spr:.007,color:0x5e6b3a,snd:140,snd2:900,len:.6,kb:.2,desc:'散弾ではなく重いスラッグ弾を1発撃つ。遠くまで真っすぐ届き、胴2発・頭なら1発。'},
+ {id:'hvyar',cat:'primary',rar:1,name:'ヘビーバトルライフル',kind:'rifle',dmg:24,rate:.15,mag:20,res:140,rel:1.8,spr:.018,auto:1,color:0x8a6a42,snd:380,snd2:2600,len:.6,kb:.03,desc:'重い弾を撃つ中速フルオート。連射は遅めだが集弾が良く中距離に強い。'},
+ {id:'frostbr',cat:'primary',rar:2,name:'フロストバースト',kind:'rifle',dmg:24,burst:2,rate:.3,mag:24,res:144,rel:1.6,spr:.015,slow:1,color:0x5fb8e8,snd:640,snd2:5200,len:.55,tracer:0xb8f0ff,desc:'2点バーストのブルパップ。当てた敵を2秒間スロウにする。'},
+ {id:'crackr',cat:'primary',rar:2,name:'クラッカーライフル',kind:'rifle',dmg:32,rate:.36,mag:10,res:60,rel:1.9,spr:.006,expl:{r:1.5,d:16},color:0xb8402a,snd:340,snd2:3600,len:.6,tracer:0xffb347,desc:'着弾点で小さく炸裂する単発ライフル。壁際の敵にも爆風が届く。'},
+ {id:'railcb',cat:'primary',rar:3,name:'イオンレールカービン',kind:'laser',dmg:42,rate:.3,mag:12,res:72,rel:1.8,spr:.003,pierce:99,kb:.08,color:0x2b2f45,snd:240,snd2:7000,len:.62,tracer:0xffc24a,desc:'一直線上の敵を全て貫く単発レールカービン。頭なら2発で倒せる。'},
+ {id:'ricostorm',cat:'primary',rar:4,name:'リコシェストーム',kind:'rifle',dmg:22,rate:.1,mag:36,res:216,rel:1.6,spr:.016,auto:1,bounce:2,color:0x3a5fa0,snd:600,snd2:4200,len:.6,tracer:0xffd06a,desc:'弾が壁や床で2回まで跳ね返るフルオート。物陰の敵も跳弾で狙える。'},
  /*NEWW:primary*/
  {id:'pocketsg',cat:'backup',rar:0,name:'ポケットショットガン',kind:'shotgun',dmg:13,pel:6,rate:.5,mag:2,res:Infinity,rel:1.5,spr:.085,color:0x6e4a2e,snd:190,snd2:1300,len:.36,kb:.05,desc:'2連装の超短銃身。至近距離なら2発で倒せる。弾数無限。'},
  {id:'tripist',cat:'backup',rar:0,name:'トリプルピストル',kind:'pistol',dmg:14,burst:3,rate:.42,mag:18,res:Infinity,rel:1.2,spr:.014,color:0x5d6b7e,snd:480,len:.34,desc:'1回で3点バースト。頭に当て続ければ2回で倒せる。弾数無限。'},
@@ -1769,6 +1776,12 @@ const WEAPONS=[
  {id:'pocketgl',cat:'backup',rar:2,name:'ポケットランチャー',kind:'gl',dmg:56,rate:.75,mag:3,res:Infinity,rel:2,lob:{r:2.4},color:0x6b5a2f,snd:170,snd2:1000,len:.36,desc:'小型の榴弾を山なりに撃つ。物陰の敵も狙える。弾数無限。'},
  {id:'heatlaser',cat:'backup',rar:3,name:'ヒートレーザー',kind:'laser',dmg:11,rate:.08,mag:30,res:Infinity,rel:1.6,spr:.006,auto:1,burn:1,color:0xff6a3d,snd:1250,snd2:5200,len:.4,tracer:0xff9a5a,desc:'高精度の熱線を連射し、当てた敵を燃やす。弾数無限。'},
  {id:'plasmatwin',cat:'backup',rar:4,name:'ツインプラズマ',kind:'laser',dmg:21,rate:.1,mag:48,res:Infinity,rel:1.5,spr:.01,auto:1,twin:1,expl:{r:1.3,d:9},color:0x7a4dff,snd:980,snd2:6200,len:.34,tracer:0xc28bff,desc:'2丁のプラズマ弾をフルオートで撃ち続け、着弾点で小さく弾ける。弾数無限。'},
+ {id:'derringer',cat:'backup',rar:1,name:'ボクセルデリンジャー',kind:'pistol',dmg:50,rate:.3,mag:2,res:Infinity,rel:1.6,spr:.022,color:0x8a8d96,snd:230,snd2:1600,len:.3,kb:.12,desc:'上下2連の隠し銃。胴に2発当てれば倒せるが、装弾は2発だけ。弾数無限。'},
+ {id:'handbow',cat:'backup',rar:1,name:'ハンドボウガン',kind:'bow',dmg:55,rate:.35,mag:1,res:Infinity,rel:.6,spr:.003,kb:.1,color:0x5a6b3e,snd:0,snd2:2600,len:.36,tracer:0xe6f2d0,desc:'片手で撃てる小型ボウガン。1発ずつ装填するが、頭に当てれば一撃。弾数無限。'},
+ {id:'pyrotorch',cat:'backup',rar:2,name:'ポケットトーチ',kind:'flamer',dmg:8,rate:.08,mag:40,res:Infinity,rel:1.8,cone:{range:4.5,dot:.86},burn:1,auto:1,color:0xc8502a,snd:0,len:.36,desc:'手のひらサイズの火炎放射器。至近距離の敵をまとめて燃やす。弾数無限。'},
+ {id:'apistol',cat:'backup',rar:2,name:'徹甲ピストル',kind:'pistol',dmg:45,rate:.38,mag:7,res:Infinity,rel:1.7,spr:.004,pierce:99,kb:.15,color:0x3d4450,snd:300,snd2:2800,len:.44,tracer:0xffd27a,desc:'徹甲弾が一直線上の敵を全て貫く高精度ピストル。弾数無限。'},
+ {id:'ricopist',cat:'backup',rar:3,name:'リコシェピストル',kind:'pistol',dmg:32,rate:.25,mag:10,res:Infinity,rel:1.5,spr:.006,bounce:2,color:0x2f3a4f,snd:520,snd2:3600,len:.38,tracer:0xffc23a,desc:'弾が床や壁で2回まで跳ね返り、物陰の敵も狙える。弾数無限。'},
+ {id:'solarcan',cat:'backup',rar:4,name:'ソーラーハンドキャノン',kind:'pistol',dmg:46,rate:.55,mag:6,res:Infinity,rel:1.9,spr:.005,expl:{r:2.2,d:26},burn:1,kb:.2,color:0xe8e2d0,snd:170,snd2:1400,len:.4,tracer:0xffb030,desc:'太陽の弾を撃つ大型拳銃。着弾点で炸裂し、当てた敵を燃やす。弾数無限。'},
  /*NEWW:backup*/
  {id:'rivet',cat:'special',rar:0,name:'リベットシューター',kind:'pistol',dmg:30,rate:.28,mag:12,res:72,rel:1.4,spr:.008,pierce:3,kb:.12,color:0x4f7ca8,snd:780,snd2:2200,len:.44,desc:'重いリベットを単発で撃ち、敵を3体まで貫く。'},
  {id:'popgl',cat:'special',rar:0,name:'ポップランチャー',kind:'gl',dmg:42,rate:.5,mag:8,res:40,rel:1.9,lob:{r:2.6},color:0xf08a24,snd:190,snd2:1100,len:.42,desc:'小型の榴弾を素早く連射する。爆発は小さめ。'},
@@ -1777,6 +1790,12 @@ const WEAPONS=[
  {id:'plasmasplit',cat:'special',rar:3,name:'プラズマスプリッター',kind:'shotgun',dmg:20,pel:6,rate:.75,mag:6,res:36,rel:1.9,spr:.06,pierce:2,color:0x7a3cff,snd:420,snd2:5200,len:.5,tracer:0xd59bff,desc:'6発のプラズマ散弾が、それぞれ敵を2体まで貫く。'},
  {id:'novaplasma',cat:'special',rar:4,name:'ノヴァプラズマ砲',kind:'laser',dmg:38,rate:.6,mag:8,res:40,rel:1.8,spr:.004,expl:{r:2.2,d:24},slow:1,color:0x1f3b8f,snd:260,snd2:6000,len:.55,tracer:0xaef4ff,desc:'凍てつく光弾が着弾点で爆発。直撃した敵をスロウにする。'},
  {id:'astro',cat:'special',rar:5,name:'アストロリフレクター',kind:'laser',dmg:23,rate:.075,mag:80,res:240,rel:1.6,spr:0,auto:1,bounce:4,mob:.9,color:0xeaf6ff,snd:1150,snd2:5600,len:.5,tracer:0x39ff6a,desc:'緑の光線が床や壁で4回まで反射する。地上でも空中でも弾がぶれない。'},
+ {id:'pulsecarb',cat:'special',rar:1,name:'パルスバースター',kind:'laser',dmg:17,burst:3,rate:.5,mag:24,res:144,rel:1.6,spr:.012,color:0x3aa6a0,snd:880,snd2:4800,len:.46,tracer:0x7affd0,desc:'3点バーストのパルス光弾。胴なら2回、頭に3発当てれば1回で倒せる。'},
+ {id:'harpoongun',cat:'special',rar:1,name:'ハープーンガン',kind:'bow',dmg:60,rate:.6,mag:1,res:30,rel:.8,spr:.003,pierce:2,kb:.5,color:0x2f5f7a,snd:260,snd2:1600,len:.55,tracer:0xd8f0ff,desc:'重い銛を撃ち出し、敵を2体まで貫いて吹き飛ばす。頭に当てれば一撃。'},
+ {id:'ricomag',cat:'special',rar:2,name:'跳弾マグナム',kind:'pistol',dmg:36,rate:.34,mag:8,res:48,rel:1.7,spr:.006,bounce:2,kb:.1,color:0x8a6a3a,snd:240,snd2:2600,len:.44,tracer:0xffc04a,desc:'重いマグナム弾が床や壁で2回まで跳ね返る。物陰の敵も狙える。'},
+ {id:'sonicsg',cat:'special',rar:2,name:'ソニックブラスター',kind:'shotgun',dmg:17,pel:5,rate:.7,mag:8,res:40,rel:1.9,spr:.075,kb:.3,color:0x4a4e9a,snd:110,snd2:3200,len:.5,tracer:0xb8fff0,desc:'音波の散弾で敵を大きく吹き飛ばす。近距離なら2発で倒せる。'},
+ {id:'sunlaser',cat:'special',rar:3,name:'ソーラーランス',kind:'laser',dmg:48,rate:.7,mag:6,res:30,rel:1.9,spr:.003,pierce:99,burn:1,kb:.15,color:0xe0a020,snd:300,snd2:6400,len:.6,tracer:0xffb030,desc:'太陽の熱線が壁まで敵を全て貫き、燃やす。重い単発ビーム。'},
+ {id:'stormlob',cat:'special',rar:4,name:'ストームグレネーダー',kind:'gl',dmg:46,rate:.32,mag:12,res:48,rel:2.6,auto:1,lob:{r:2.6},color:0x3a5580,snd:170,snd2:1200,len:.55,desc:'回転ドラムから榴弾をフルオートで撒き散らし、一帯を制圧する。近すぎると自分も巻き込む。'},
  /*NEWW:special*/
  {id:'sdmr',cat:'sniper',rar:0,name:'ブロックマークスマン',kind:'sniper',dmg:42,rate:.42,mag:8,res:40,rel:1.9,spr:.004,zoom:1,color:0x5d6b4a,snd:380,snd2:2800,len:.66,desc:'セミオートの選抜射手ライフル。手数で削る。'},
  {id:'firebow',cat:'sniper',rar:0,name:'フレイムロングボウ',kind:'bow',dmg:56,rate:.8,mag:1,res:30,rel:.8,spr:.003,burn:1,zoom:1,color:0x8a2f1e,snd:0,snd2:1800,len:.45,tracer:0xff8a3a,desc:'火矢で当てた敵を燃やすロングボウ。'},
@@ -1784,6 +1803,12 @@ const WEAPONS=[
  {id:'frostsnipe',cat:'sniper',rar:2,name:'フロストスナイパー',kind:'sniper',dmg:90,rate:.9,mag:5,res:25,rel:2,spr:.002,pierce:2,slow:1,zoom:1,color:0xcfe8f5,snd:900,snd2:6500,len:.8,tracer:0xb8f0ff,desc:'氷の弾丸が当てた敵を2秒間スロウにする。'},
  {id:'amrifle',cat:'sniper',rar:3,name:'鋼鉄アンチマテリアル',kind:'sniper',dmg:135,rate:1.3,mag:4,res:16,rel:2.6,spr:.002,pierce:3,kb:1.2,expl:{r:1.5,d:25},zoom:1,color:0x3a3f47,snd:90,snd2:1500,len:.95,tracer:0xffb070,desc:'超重量の対物ライフル。敵を吹き飛ばし、着弾点で炸裂する。'},
  {id:'raitei',cat:'sniper',rar:4,name:'雷霆スナイパー',kind:'sniper',dmg:150,rate:.9,mag:5,res:25,rel:2,spr:.001,pierce:2,chain:2,kb:.3,zoom:1,color:0x2b2f6b,snd:1300,snd2:8000,len:.86,tracer:0xfff27a,desc:'着弾した敵から近くの敵2体へ雷撃が連鎖する。'},
+ {id:'leversnipe',cat:'sniper',rar:1,name:'レバーアクション狙撃銃',kind:'sniper',dmg:58,rate:.65,mag:6,res:36,rel:2.4,spr:.003,kb:.15,zoom:1,color:0x8a5a32,snd:340,snd2:3200,len:.76,desc:'レバーで素早く次弾を送る狙撃銃。胴2発、頭なら1発。'},
+ {id:'repxbow',cat:'sniper',rar:1,name:'連射クロスボウ',kind:'bow',dmg:46,rate:.42,mag:5,res:30,rel:2.2,spr:.004,pierce:2,zoom:1,color:0x4a5a3a,snd:0,snd2:2800,len:.55,tracer:0xd8f0c0,desc:'上部の矢倉から5本まで連続で放つ。矢は2体まで貫通する。'},
+ {id:'blastdmr',cat:'sniper',rar:2,name:'炸裂弾マークスマン',kind:'sniper',dmg:44,rate:.6,mag:6,res:36,rel:2.1,spr:.003,expl:{r:1.8,d:18},zoom:1,color:0x4a3a32,snd:260,snd2:2200,len:.72,tracer:0xff9a4a,desc:'着弾点で小さく炸裂するセミオート。壁際に隠れた敵も削れる。'},
+ {id:'ricosnipe',cat:'sniper',rar:2,name:'跳弾スナイパー',kind:'sniper',dmg:84,rate:1.05,mag:5,res:25,rel:2.1,spr:.002,bounce:2,zoom:1,color:0x2f7f8a,snd:240,snd2:7000,len:.82,tracer:0x7fe8ff,desc:'弾が壁や床で2回まで跳ね返る。物陰の敵を跳弾で狙い撃て。'},
+ {id:'hawkauto',cat:'sniper',rar:3,name:'鷹の目オートスナイパー',kind:'sniper',dmg:36,rate:.22,mag:15,res:75,rel:2.4,spr:.007,auto:1,zoom:1,color:0x6b6250,snd:360,snd2:3400,len:.8,tracer:0xffd890,desc:'フルオートで撃てる狙撃銃。スコープ越しの連射で仕留める。'},
+ {id:'sougetsu',cat:'sniper',rar:4,name:'双月スナイパー',kind:'sniper',dmg:72,burst:2,rate:1.2,mag:10,res:40,rel:2.3,spr:.001,pierce:2,kb:.25,zoom:1,color:0x1e2240,snd:200,snd2:7500,len:.9,tracer:0xd8c8ff,desc:'上下2本の銃身から月光弾を2連射。2発とも当てれば一撃。'},
  /*NEWW:sniper*/
  {id:'drumsg',cat:'heavy',rar:0,name:'ドラムショットガン',kind:'shotgun',dmg:8,pel:6,rate:.3,mag:16,res:64,rel:2.6,spr:.09,auto:1,kb:.04,color:0x5a5f4a,snd:170,snd2:1000,len:.62,desc:'ドラム給弾のフルオート散弾銃。近距離で撃ちまくれ。'},
  {id:'minibaz',cat:'heavy',rar:0,name:'ミニバズーカ',kind:'rocket',dmg:85,rate:.75,mag:3,res:15,rel:2.6,rocket:{r:3,spd:30},color:0x7a8a4a,snd:130,snd2:850,len:.6,desc:'3連装の小型バズーカ。弾が速く、爆風は小さめ。'},
@@ -1791,10 +1816,16 @@ const WEAPONS=[
  {id:'heatgat',cat:'heavy',rar:2,name:'ヒートガトリング',kind:'minigun',dmg:10,rate:.06,mag:90,res:270,rel:2.6,spr:.05,auto:1,burn:1,color:0x8a3a1e,snd:360,len:.68,tracer:0xff8a3a,desc:'焼夷弾の連射。当てた敵を燃やして逃がさない。'},
  {id:'twinrkt',cat:'heavy',rar:3,name:'ツインロケット',kind:'rocket',dmg:75,rate:.8,mag:2,res:12,rel:2.4,rocket:{r:3.2,spd:26,multi:2},color:0x3a4a6a,snd:125,snd2:820,len:.72,desc:'2発のロケットを同時発射。直撃すれば一撃。'},
  {id:'voltrail',cat:'heavy',rar:4,name:'雷電キャノン',kind:'laser',dmg:65,rate:.45,mag:8,res:32,rel:2.4,spr:.006,pierce:99,chain:2,kb:.3,color:0x1e3a6e,snd:180,snd2:7000,len:.8,tracer:0x9fe8ff,desc:'一直線を貫く雷撃砲。近くの敵2体に電撃が連鎖する。'},
+ {id:'hvturret',cat:'heavy',rar:1,name:'タレットガン',kind:'minigun',dmg:21,rate:.14,mag:45,res:180,rel:2.8,spr:.022,auto:1,kb:.03,color:0x5e6b4e,snd:260,snd2:1600,len:.7,desc:'据え置き機銃を担いだ重機関銃。重い弾のばらつきが少なく、中距離でもよく当たる。'},
+ {id:'hvclust',cat:'heavy',rar:1,name:'クラスターランチャー',kind:'gl',dmg:38,rate:1.25,burst:3,mag:9,res:36,rel:2.5,lob:{r:2.5},color:0x7a5a2e,snd:160,snd2:950,len:.6,desc:'3発の榴弾を一気に連射し、着弾点を続けざまに爆破する。'},
+ {id:'hvnapalm',cat:'heavy',rar:2,name:'ナパームスロワー',kind:'flamer',dmg:7,rate:.07,mag:120,res:360,rel:2.6,cone:{range:8.5,dot:.9},burn:1,auto:1,color:0x9a3a1a,snd:0,len:.66,desc:'遠くまで伸びる炎を噴射する重火炎放射器。当てた敵を燃やす。'},
+ {id:'hvacan',cat:'heavy',rar:2,name:'オートキャノン',kind:'cannon',dmg:28,rate:.3,mag:12,res:48,rel:2.6,spr:.02,auto:1,expl:{r:1.5,d:12},kb:.08,color:0x4a5560,snd:150,snd2:1500,len:.74,tracer:0xff9a3a,desc:'炸裂する大口径弾をフルオートで撃つ機関砲。着弾点で小さく爆ぜる。'},
+ {id:'hvballi',cat:'heavy',rar:3,name:'攻城バリスタ',kind:'bow',dmg:88,rate:.95,mag:4,res:24,rel:2.6,spr:.004,pierce:3,kb:.7,color:0x6b4a2a,snd:140,snd2:600,len:.72,tracer:0xffd9a0,desc:'巨大な鉄の矢を放つ攻城兵器。敵を3体まで貫いて吹き飛ばす。頭に当てれば一撃。'},
+ {id:'hvrail',cat:'heavy',rar:4,name:'リバウンドレール',kind:'laser',dmg:58,rate:.7,mag:6,res:30,rel:2.5,spr:.003,bounce:2,pierce:2,kb:.2,color:0x2a2f4a,snd:220,snd2:6500,len:.8,tracer:0xffb02e,desc:'琥珀色のレール弾が壁や床で2回まで跳ね返り、敵を2体まで貫く。物陰の敵も狙える。'},
  /*NEWW:heavy*/
 ];
 const PART_NEED=250;// parts needed to craft one part weapon
-WEAPONS.forEach(w=>{w.pel=w.pel||1;w.short=w.name.length>6?w.name.replace(/^(ブロック|ボクセル|キューブ|ドット)/,'').slice(0,6):w.name;w.melee=w.cat==='melee';if(w.melee){w.mag=Infinity;w.res=Infinity;}});
+WEAPONS.forEach(w=>{w.pel=w.pel||1;w.short=w.name.length>6?w.name.replace(/^(ブロック|ボクセル|キューブ|ドット)/,'').slice(0,6):w.name;w.melee=w.cat==='melee';if(w.melee){w.mag=Infinity;w.res=Infinity;}if(w.nomag){w.mag=w.res;w.res=0;}});
 const W=id=>WEAPONS.find(w=>w.id===id);
 const WI=id=>WEAPONS.findIndex(w=>w.id===id);
 const MAXLV=5;
@@ -3245,6 +3276,200 @@ WM.vortexsmg=function(g,c){
   box(.06,.08,.025,dark,0,-.01,.18,g);          // butt pad
   return -.55;
 };
+WM.nebula=function(g,c){
+  const {box,m,lamb,basic}=c;
+  const P=lamb(0x8a3dff),I=lamb(0x3b2a8f),N=lamb(0x1c2a6b),dk=lamb(0x120c2a),cy=basic(0x6fd8ff),hot=basic(0xe6faff),cyL=lamb(0x6fd8ff);
+  box(.12,.12,.3,I,0,0,-.08,g);                 // indigo armoured receiver
+  box(.124,.035,.26,P,0,.075,-.08,g);           // purple top armour
+  box(.122,.03,.26,N,0,-.07,-.08,g);            // navy lower plate
+  for(const s of [1,-1])box(.008,.014,.26,cy,s*.062,.035,-.08,g); // light-blue energy lines (both sides)
+  box(.01,.05,.09,cy,-.062,-.018,-.11,g);       // nebula core window (left, the side seen in first person)
+  box(.012,.02,.035,hot,-.064,-.018,-.11,g);    // core hot centre
+  box(.008,.04,.06,P,.062,-.018,-.11,g);        // right-side armour inset
+  box(.04,.04,.04,cy,0,.115,-.15,g).rotation.set(.6,.785,0); // star crystal on the receiver
+  box(.02,.02,.02,hot,0,.115,-.15,g);
+  box(.04,.014,.2,N,0,.098,-.03,g);             // top rail
+  box(.03,.03,.03,dk,0,.118,.05,g);             // rear sight
+  box(.15,.1,.36,m,0,.015,-.42,g);              // wide heavy shroud
+  box(.13,.025,.34,P,0,.075,-.42,g);            // purple shroud top plate
+  for(let i=0;i<3;i++)box(.1,.012,.035,cy,0,.089,-.32-i*.1,g); // glowing top vents
+  for(const s of [1,-1])box(.006,.022,.3,cy,s*.077,.015,-.42,g); // shroud side energy lines
+  for(const z of [-.3,-.54]){box(.164,.114,.026,P,0,.015,z,g);box(.168,.016,.03,cy,0,.015,z,g);} // ring clamps with light-blue band
+  box(.1,.07,.18,N,0,-.07,-.4,g);               // navy pump forend
+  for(let i=0;i<3;i++)box(.104,.014,.02,I,0,-.07,-.34-i*.055,g); // pump grooves
+  box(.19,.15,.08,I,0,.015,-.63,g);             // big muzzle block
+  box(.2,.16,.02,P,0,.015,-.665,g);             // purple muzzle face ring
+  box(.13,.09,.012,cy,0,.015,-.678,g);          // glowing light-blue bore (11 pellets)
+  box(.06,.036,.008,hot,0,.015,-.686,g);        // bore core
+  for(const s of [1,-1])box(.006,.05,.05,cy,s*.096,.015,-.63,g); // muzzle side ports
+  box(.022,.022,.022,cy,0,.1,-.6,g);            // light-blue bead sight
+  box(.06,.14,.07,N,0,-.12,0,g).rotation.x=.25; // navy grip
+  box(.02,.03,.05,N,0,-.075,-.05,g);            // trigger guard
+  box(.09,.1,.2,N,0,-.015,.16,g);               // navy stock
+  box(.092,.025,.16,P,0,.045,.15,g);            // purple cheek plate
+  box(.094,.012,.14,cy,0,.012,.16,g);           // stock energy line
+  box(.1,.13,.035,I,0,-.025,.275,g);            // indigo butt pad
+  box(.012,.05,.11,I,-.05,-.03,.16,g);          // shell holder (left)
+  for(let i=0;i<3;i++){box(.014,.024,.024,P,-.058,-.03,.125+i*.035,g);box(.016,.026,.008,cyL,-.059,-.03,.14+i*.035,g);} // purple shells, light-blue caps
+  return -.69;
+};
+WM.slugsg=function(g,c){
+  const {box,m,acc,dark,lamb,w,shade}=c;
+  const d1=lamb(shade(w.color,.7)),steel=lamb(0x3c4046),steel2=lamb(0x2a2d32),wood=lamb(0x7a4a26),shell=lamb(0x2e7d32);
+  box(.09,.1,.26,steel,0,0,-.06,g);             // receiver
+  box(.092,.02,.22,m,0,.055,-.06,g);            // olive top cover
+  box(.05,.05,.52,steel2,0,.025,-.44,g);        // rifled slug barrel
+  box(.04,.04,.4,steel,0,-.035,-.38,g);         // under-barrel magazine tube
+  box(.08,.07,.18,wood,0,-.02,-.34,g);          // pump forend
+  for(let i=0;i<3;i++)box(.084,.012,.02,d1,0,-.02,-.28-i*.05,g); // forend grip ribs
+  box(.06,.06,.04,steel,0,.025,-.7,g);          // muzzle collar
+  box(.03,.03,.01,dark,0,.025,-.722,g);         // bore
+  box(.02,.035,.02,acc,0,.065,-.66,g);          // front blade sight (rarity)
+  box(.012,.04,.02,dark,-.02,.08,.03,g);box(.012,.04,.02,dark,.02,.08,.03,g); // ghost-ring rear sight posts
+  box(.052,.012,.02,dark,0,.104,.03,g);         // ghost-ring top
+  box(.012,.05,.11,dark,-.051,0,-.07,g);        // side saddle (left)
+  for(let i=0;i<3;i++)box(.016,.03,.022,shell,-.061,0,-.105+i*.035,g); // spare slugs
+  box(.02,.03,.05,dark,0,-.065,-.03,g);         // trigger guard
+  box(.055,.13,.065,wood,0,-.1,.03,g).rotation.x=.3; // wrist grip
+  box(.075,.09,.22,wood,0,-.03,.17,g);          // stock
+  box(.077,.016,.12,acc,0,.016,.16,g);          // rarity inlay
+  box(.08,.11,.03,dark,0,-.04,.29,g);           // butt pad
+  box(.02,.02,.02,steel,0,-.065,-.5,g);         // sling swivel
+  return -.73;
+};
+WM.hvyar=function(g,c){
+  const {box,m,acc,dark,lamb,w,shade}=c;
+  const d1=lamb(shade(w.color,.65)),d2=lamb(shade(w.color,.82)),metal=lamb(0x4b5058),blk=lamb(0x2a2c30);
+  box(.1,.12,.3,m,0,0,-.1,g);                   // chunky receiver
+  box(.09,.03,.28,d1,0,.072,-.1,g);             // upper
+  box(.035,.016,.34,dark,0,.095,-.2,g);         // long top rail
+  box(.06,.055,.08,blk,0,.13,-.09,g);           // square 1x optic housing
+  box(.05,.04,.012,acc,0,.135,-.135,g);         // optic lens (rarity)
+  box(.095,.095,.26,d2,0,-.005,-.39,g);         // square handguard
+  box(.012,.03,.22,dark,-.054,-.005,-.39,g);box(.012,.03,.22,dark,.054,-.005,-.39,g); // side rails
+  for(let i=0;i<3;i++)box(.1,.018,.03,blk,0,-.005,-.31-i*.08,g); // vent rings
+  box(.045,.045,.16,blk,0,.01,-.6,g);           // barrel
+  box(.075,.06,.09,metal,0,.01,-.72,g);         // big muzzle brake
+  box(.08,.016,.02,dark,0,.01,-.7,g);box(.08,.016,.02,dark,0,.01,-.74,g); // brake ports
+  box(.03,.1,.045,dark,0,-.09,-.44,g).rotation.x=.5; // angled foregrip
+  box(.06,.17,.075,d1,0,-.14,-.17,g).rotation.x=-.15; // big 20-round box magazine
+  box(.064,.02,.08,acc,0,-.075,-.17,g);         // magazine-well band (rarity)
+  box(.03,.02,.03,metal,.055,.035,-.03,g);      // charging handle
+  box(.055,.14,.065,dark,0,-.11,.02,g).rotation.x=.25; // grip
+  box(.02,.03,.05,dark,0,-.065,-.05,g);         // trigger guard
+  box(.04,.06,.14,blk,0,-.01,.13,g);            // skeleton stock arm
+  box(.065,.1,.1,m,0,-.02,.22,g);               // stock block
+  box(.067,.02,.08,d1,0,.04,.2,g);              // cheek rest
+  box(.07,.12,.03,dark,0,-.03,.285,g);          // butt pad
+  return -.77;
+};
+WM.frostbr=function(g,c){
+  const {box,m,acc,glow,dark,lamb,basic,w,shade}=c;
+  const wh=lamb(0xeef8ff),d1=lamb(shade(w.color,.6)),ice=basic(0xb8f0ff),metal=lamb(0x4a5866);
+  box(.1,.12,.5,m,0,0,0,g);                     // long bullpup shell (action behind the grip)
+  box(.085,.03,.46,wh,0,.075,-.01,g);           // white top shell
+  box(.105,.04,.2,wh,0,-.035,-.15,g);           // white front lower shell
+  box(.07,.05,.07,d1,0,.135,-.08,g);            // optic body
+  box(.016,.04,.016,dark,0,.1,-.08,g);          // optic mount
+  box(.05,.035,.012,ice,0,.14,-.117,g);         // optic lens
+  box(.045,.045,.18,metal,0,.02,-.33,g);        // barrel
+  box(.07,.07,.06,d1,0,.02,-.43,g);             // muzzle shroud
+  box(.12,.014,.03,ice,0,.02,-.42,g);box(.014,.12,.03,ice,0,.02,-.42,g); // cross frost fins
+  box(.05,.05,.03,metal,0,.02,-.475,g);         // muzzle
+  box(.03,.03,.01,ice,0,.02,-.492,g);           // cold glowing bore
+  box(.03,.05,.16,d1,-.065,.01,.05,g);          // coolant canister (left)
+  box(.012,.03,.12,ice,-.081,.01,.05,g);        // canister window
+  for(let i=0;i<3;i++)box(.104,.012,.025,ice,0,.035,.12+i*.045,g); // rear frost vents
+  box(.055,.15,.065,dark,0,-.13,.14,g).rotation.x=-.1; // magazine behind the grip (bullpup)
+  box(.057,.025,.04,glow,0,-.1,.14,g);          // magazine charge light (rarity glow)
+  box(.05,.13,.06,dark,0,-.11,0,g).rotation.x=.2; // pistol grip
+  box(.02,.025,.12,dark,0,-.07,-.04,g);         // long bullpup trigger guard
+  box(.1,.13,.03,dark,0,-.005,.265,g);          // butt pad
+  box(.06,.02,.14,d1,0,.095,.17,g);             // cheek rest
+  box(.106,.014,.1,acc,0,.005,.05,g);           // rarity stripe
+  box(.02,.02,.05,metal,.06,.04,-.2,g);         // forward charging handle
+  box(.035,.035,.035,ice,0,.11,.08,g).rotation.set(.6,.785,0); // ice crystal rear sight
+  return -.5;
+};
+WM.crackr=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),gold=lamb(0xf2c230),blk=lamb(0x2b2b30),metal=lamb(0x55585f),hot=basic(0xffb347);
+  box(.09,.1,.2,blk,0,0,0,g);                   // rear receiver
+  box(.13,.13,.14,m,0,0,-.17,g);                // revolving shell cylinder (red)
+  box(.135,.135,.02,gold,0,0,-.12,g);box(.135,.135,.02,gold,0,0,-.22,g); // cylinder bands
+  box(.06,.05,.05,metal,0,.01,-.26,g);          // cylinder front plate
+  box(.05,.05,.34,blk,0,.02,-.45,g);            // barrel
+  for(let i=0;i<3;i++)box(.054,.054,.03,gold,0,.02,-.36-i*.1,g); // firecracker bands
+  box(.08,.08,.08,m,0,.02,-.66,g);              // red blast-cap muzzle
+  box(.045,.045,.01,hot,0,.02,-.702,g);         // glowing bore
+  box(.012,.06,.012,dark,0,.085,-.66,g);        // fuse post front sight
+  box(.022,.022,.022,hot,0,.122,-.66,g);        // fuse spark
+  box(.045,.07,.2,d1,0,-.035,-.42,g);           // under-barrel forend
+  box(.03,.025,.14,dark,0,.06,0,g);             // top rail
+  box(.05,.045,.07,blk,0,.095,0,g);             // reflex sight
+  box(.04,.03,.01,acc,0,.1,-.036,g);            // sight lens (rarity)
+  box(.012,.04,.08,hot,-.067,0,-.17,g);         // warning stripe on the cylinder (left)
+  box(.03,.03,.03,metal,.065,0,-.08,g);         // cylinder latch
+  box(.055,.14,.065,dark,0,-.11,.03,g).rotation.x=.25; // grip
+  box(.02,.03,.05,dark,0,-.065,-.03,g);         // trigger guard
+  box(.065,.09,.2,m,0,-.02,.18,g);              // stock
+  box(.067,.02,.14,acc,0,.028,.18,g);           // rarity inlay
+  box(.07,.11,.03,dark,0,-.03,.29,g);           // butt pad
+  return -.71;
+};
+WM.railcb=function(g,c){
+  const {box,m,acc,glow,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.7)),metal=lamb(0x6a7080),amber=basic(0xffc24a),hot=basic(0xfff1c2),coil=lamb(0xb87333);
+  box(.1,.12,.32,m,0,0,-.08,g);                 // receiver
+  box(.09,.03,.3,d1,0,.075,-.08,g);             // upper
+  box(.06,.025,.46,metal,0,.065,-.47,g);        // upper rail prong
+  box(.06,.025,.46,metal,0,-.035,-.47,g);       // lower rail prong
+  box(.016,.03,.42,amber,0,.015,-.47,g);        // ion arc between the rails
+  for(let i=0;i<3;i++)box(.085,.11,.025,coil,0,.015,-.3-i*.13,g); // copper coil clamps
+  box(.07,.04,.04,metal,0,.075,-.72,g);box(.07,.04,.04,metal,0,-.045,-.72,g); // forked rail tips
+  box(.03,.03,.03,hot,0,.015,-.71,g);           // focus spark
+  box(.045,.045,.18,dark,0,.13,-.1,g);          // scope tube
+  box(.05,.05,.012,amber,0,.13,-.195,g);        // scope lens
+  box(.02,.03,.02,dark,0,.1,-.1,g);             // scope mount
+  box(.07,.08,.1,d1,0,.02,.13,g);               // capacitor pack
+  box(.072,.02,.07,amber,0,.02,.13,g);          // charge band
+  box(.012,.05,.2,amber,-.052,0,-.08,g);        // side charge window (left)
+  box(.055,.14,.065,dark,0,-.11,.02,g).rotation.x=.25; // grip
+  box(.02,.03,.05,dark,0,-.065,-.04,g);         // trigger guard
+  box(.045,.1,.06,dark,0,-.1,-.17,g);           // power cell magazine
+  box(.047,.02,.04,glow,0,-.13,-.17,g);         // cell light (rarity glow)
+  box(.06,.08,.12,m,0,-.03,.24,g);              // stock
+  box(.065,.11,.03,dark,0,-.03,.31,g);          // butt pad
+  box(.102,.016,.1,acc,0,.03,-.16,g);           // rarity stripe
+  return -.74;
+};
+WM.ricostorm=function(g,c){
+  const {box,m,acc,glow,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),gold=lamb(0xe8b84a),wh=lamb(0xe6ecf5),metal=lamb(0x4d5566),spk=basic(0xffd06a);
+  box(.1,.11,.32,m,0,0,-.1,g);                  // receiver
+  box(.085,.03,.3,wh,0,.07,-.1,g);              // white top armour
+  box(.03,.014,.26,gold,0,.092,-.12,g);         // gold rail
+  box(.02,.03,.02,dark,0,.11,-.08,g);           // prism mount
+  box(.05,.05,.05,spk,0,.14,-.08,g).rotation.set(.6,.785,0); // deflector prism sight
+  box(.085,.085,.24,d1,0,-.005,-.38,g);         // handguard
+  for(let i=0;i<2;i++)box(.1,.012,.06,gold,0,-.005,-.32-i*.12,g).rotation.z=.6; // slanted ricochet strakes
+  box(.104,.02,.03,glow,0,-.005,-.26,g);        // handguard glow ring (rarity glow)
+  box(.012,.04,.1,spk,-.048,0,-.38,g);          // side glow slit (left)
+  box(.04,.04,.16,dark,0,.01,-.58,g);           // barrel
+  box(.09,.014,.08,metal,0,.055,-.68,g).rotation.x=-.45; // upper deflector plate
+  box(.09,.014,.08,metal,0,-.035,-.68,g).rotation.x=.45; // lower deflector plate
+  box(.06,.06,.05,metal,0,.01,-.68,g);          // muzzle core
+  box(.035,.035,.012,spk,0,.01,-.711,g);        // bore
+  box(.11,.11,.11,d1,0,-.11,-.17,g);            // drum magazine
+  box(.116,.04,.04,gold,0,-.11,-.17,g);         // drum hub
+  box(.055,.14,.065,dark,0,-.11,.02,g).rotation.x=.25; // grip
+  box(.02,.03,.05,dark,0,-.065,-.05,g);         // trigger guard
+  box(.065,.09,.2,m,0,-.01,.15,g);              // stock
+  box(.067,.02,.14,wh,0,.04,.14,g);             // stock cap
+  box(.07,.12,.03,dark,0,-.02,.26,g);           // butt pad
+  box(.102,.018,.1,acc,0,.025,-.17,g);          // rarity stripe
+  return -.72;
+};
 /*NEWWM:primary*/
 WM.pocketsg=function(g,c){
   const {box,m,acc,dark,lamb,w,shade}=c;
@@ -3389,6 +3614,161 @@ WM.plasmatwin=function(g,c){
   box(.012,.08,.04,m,-.032,-.1,-.01,g).rotation.x=.25;    // grip inlay
   box(.06,.02,.07,glow,0,-.18,.01,g).rotation.x=.25;      // cell base
   return -.39;
+};
+WM.derringer=function(g,c){
+  const {box,m,acc,dark,lamb,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),hi=lamb(shade(w.color,1.3)),pearl=lamb(0xf1e6d2),pd=lamb(0xc9b898),brass=lamb(0xd4a43a);
+  box(.05,.042,.24,m,0,.076,-.14,g);            // upper barrel
+  box(.05,.042,.24,m,0,.03,-.14,g);             // lower barrel (over-under)
+  box(.054,.008,.24,d1,0,.053,-.14,g);          // barrel seam
+  box(.02,.01,.22,hi,0,.102,-.14,g);            // top rib
+  box(.014,.018,.016,acc,0,.114,-.245,g);       // front sight (rarity)
+  box(.058,.094,.02,d1,0,.053,-.25,g);          // muzzle band
+  box(.03,.03,.008,dark,0,.076,-.263,g);        // upper bore
+  box(.03,.03,.008,dark,0,.03,-.263,g);         // lower bore
+  box(.058,.094,.024,acc,0,.053,-.13,g);        // rarity band
+  box(.012,.012,.08,brass,-.026,.076,-.07,g);   // engraving (upper)
+  box(.012,.012,.06,brass,-.026,.03,-.06,g);    // engraving (lower)
+  box(.064,.1,.07,d1,0,.045,.005,g);            // standing breech / frame
+  box(.068,.022,.022,dark,0,.01,-.025,g);       // hinge pin
+  box(.012,.04,.03,dark,-.035,.075,.01,g);      // barrel latch lever
+  box(.022,.04,.025,dark,0,.1,.035,g).rotation.x=-.5;     // spur hammer
+  box(.016,.04,.014,brass,0,-.02,-.035,g);      // spur trigger (no guard)
+  box(.066,.016,.075,d1,0,-.007,.03,g);         // grip strap
+  box(.06,.15,.07,pearl,0,-.075,.02,g).rotation.x=.45;    // bird's-head pearl grip
+  box(.012,.06,.035,brass,-.033,-.07,.02,g).rotation.x=.45; // grip escutcheon
+  box(.064,.04,.06,pd,0,-.148,.055,g).rotation.x=.6;      // grip hook
+  return -.27;
+};
+WM.handbow=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),wood=lamb(0x6b4a2a),wd=lamb(0x4a3018),metal=lamb(0x3c4048),str=lamb(0xeeeeee),bolt=lamb(0xd8cfa8),tip=basic(0xe6f2d0);
+  box(.05,.05,.34,m,0,.03,-.13,g);              // tiller (body)
+  box(.052,.016,.3,d1,0,-.003,-.14,g);          // tiller underside
+  box(.03,.012,.3,dark,0,.06,-.14,g);           // bolt rail
+  box(.012,.012,.28,bolt,0,.072,-.16,g);        // loaded bolt
+  box(.02,.02,.04,metal,0,.072,-.31,g);         // bolt head
+  box(.01,.01,.016,tip,0,.072,-.335,g);         // glinting tip
+  box(.004,.03,.04,acc,0,.087,-.03,g);          // fletching (rarity)
+  box(.07,.05,.05,metal,0,.04,-.28,g);          // prod block
+  const l1=box(.2,.022,.03,wood,.1,.055,-.27,g);l1.rotation.y=-.35;  // right limb (tips swept back)
+  const l2=box(.2,.022,.03,wood,-.1,.055,-.27,g);l2.rotation.y=.35;  // left limb
+  box(.02,.03,.024,acc,.19,.055,-.236,g);       // limb tip caps (rarity)
+  box(.02,.03,.024,acc,-.19,.055,-.236,g);
+  box(.004,.004,.26,str,.095,.06,-.148,g).rotation.y=-.82; // drawn string
+  box(.004,.004,.26,str,-.095,.06,-.148,g).rotation.y=.82;
+  box(.04,.03,.04,metal,0,.06,-.05,g);          // latch / nut
+  box(.012,.03,.012,dark,0,.095,-.02,g);        // rear peep sight
+  box(.06,.04,.012,metal,0,.02,-.34,g);         // cocking stirrup
+  box(.012,.035,.014,metal,0,-.025,-.07,g);     // trigger lever
+  box(.05,.012,.05,dark,0,-.045,-.08,g);        // trigger guard
+  box(.058,.15,.072,wood,0,-.09,0,g).rotation.x=.3;       // wood grip
+  box(.012,.08,.04,d1,-.032,-.09,0,g).rotation.x=.3;      // grip panel
+  box(.062,.025,.08,wd,0,-.165,.025,g).rotation.x=.3;     // grip butt
+  return -.35;
+};
+WM.pyrotorch=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),metal=lamb(0x3a3d44),brass=lamb(0xc9922e),tank=lamb(0xd23a1e),hot=basic(0xffa040),pilot=basic(0x5ab0ff),dial=lamb(0xeeeeee);
+  box(.07,.075,.22,metal,0,.03,-.08,g);         // body
+  box(.074,.02,.2,m,0,.076,-.08,g);             // top cover
+  for(let i=0;i<3;i++)box(.078,.012,.016,dark,0,.03,-.13-i*.026,g); // heat fins
+  box(.05,.05,.1,brass,0,.03,-.24,g);           // feed pipe
+  box(.08,.08,.05,d1,0,.03,-.31,g);             // nozzle bell
+  box(.084,.012,.05,acc,0,.072,-.31,g);         // rarity band on the bell
+  box(.06,.06,.008,dark,0,.03,-.337,g);         // nozzle bore
+  box(.036,.036,.006,hot,0,.03,-.342,g);        // glow inside the nozzle
+  box(.012,.012,.08,metal,0,-.018,-.29,g);      // pilot line
+  box(.018,.018,.018,pilot,0,-.018,-.335,g);    // blue pilot flame
+  box(.06,.06,.16,tank,0,-.045,-.2,g);          // fuel canister under the pipe
+  box(.064,.064,.02,acc,0,-.045,-.17,g);        // canister band (rarity)
+  box(.04,.04,.02,brass,0,-.045,-.29,g);        // canister cap
+  box(.03,.03,.02,brass,-.045,.03,-.2,g);       // valve knob
+  box(.03,.03,.012,dial,-.041,.06,-.02,g);      // pressure gauge
+  box(.004,.016,.004,dark,-.048,.062,-.02,g);   // gauge needle
+  box(.07,.05,.03,d1,0,.03,.045,g);             // rear cap
+  box(.05,.014,.055,dark,0,-.065,-.06,g);       // trigger guard
+  box(.05,.032,.014,dark,0,-.05,-.088,g);
+  box(.016,.03,.014,metal,0,-.042,-.04,g);      // trigger
+  box(.058,.15,.072,dark,0,-.088,.01,g).rotation.x=.25;   // grip
+  box(.012,.08,.04,m,-.032,-.088,.01,g).rotation.x=.25;   // grip panel
+  return -.35;
+};
+WM.apistol=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),lite=lamb(shade(w.color,1.4)),metal=lamb(0x2a2d33),core=basic(0xffd27a);
+  box(.07,.06,.36,m,0,.035,-.15,g);             // long slide
+  box(.072,.014,.3,lite,0,.07,-.16,g);          // top flat
+  for(let i=0;i<4;i++)box(.074,.034,.01,dark,0,.04,.01-i*.02,g); // rear serrations
+  for(let i=0;i<3;i++)box(.074,.012,.02,dark,0,.05,-.24-i*.03,g); // slide ports
+  box(.066,.045,.28,d1,0,-.015,-.12,g);         // frame
+  box(.04,.04,.06,metal,0,.035,-.36,g);         // barrel past the slide
+  box(.03,.03,.01,dark,0,.035,-.393,g);         // bore
+  box(.014,.014,.01,core,0,.035,-.4,g);         // glowing AP core
+  box(.04,.035,.06,metal,0,.095,-.06,g);        // mini optic
+  box(.03,.022,.006,acc,0,.098,-.093,g);        // optic lens (rarity)
+  box(.012,.02,.016,acc,0,.082,-.3,g);          // front sight
+  box(.012,.02,.2,acc,-.037,.02,-.15,g);        // rarity line (left)
+  box(.03,.022,.12,dark,0,-.048,-.22,g);        // under rail
+  box(.05,.014,.06,dark,0,-.07,-.09,g);         // trigger guard
+  box(.05,.035,.014,dark,0,-.055,-.12,g);
+  box(.02,.03,.014,metal,0,-.045,-.07,g);       // trigger
+  box(.06,.02,.04,d1,0,-.002,.05,g);            // beavertail
+  box(.06,.15,.075,dark,0,-.1,-.01,g).rotation.x=.25;     // grip
+  box(.012,.1,.05,d1,-.034,-.1,-.01,g).rotation.x=.25;    // grip panel
+  box(.066,.03,.082,acc,0,-.185,.014,g).rotation.x=.25;   // mag base (rarity)
+  return -.41;
+};
+WM.ricopist=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),lite=lamb(shade(w.color,1.5)),metal=lamb(0x2a2c33),gold=basic(0xffc23a),wood=lamb(0x5a3a22);
+  box(.06,.06,.26,m,0,.045,-.2,g);              // barrel (top-break)
+  box(.064,.016,.26,lite,0,.08,-.2,g);          // vent rib
+  box(.08,.08,.1,d1,0,.035,-.05,g);             // cylinder
+  box(.084,.012,.1,dark,0,.057,-.05,g);         // cylinder flutes
+  box(.084,.012,.1,dark,0,.013,-.05,g);
+  box(.066,.05,.12,metal,0,-.005,-.04,g);       // frame
+  const v1=box(.012,.05,.06,lite,.034,.045,-.32,g);v1.rotation.y=.5;   // deflector vanes
+  const v2=box(.012,.05,.06,lite,-.034,.045,-.32,g);v2.rotation.y=-.5;
+  box(.07,.07,.02,acc,0,.045,-.33,g);           // muzzle ring (rarity)
+  box(.03,.03,.01,dark,0,.045,-.342,g);         // bore
+  box(.016,.016,.008,gold,0,.045,-.348,g);      // gold core
+  box(.008,.012,.05,gold,-.032,.045,-.13,g).rotation.x=.6;  // zigzag "bounce" marks
+  box(.008,.012,.05,gold,-.032,.045,-.17,g).rotation.x=-.6;
+  box(.008,.012,.05,gold,-.032,.045,-.21,g).rotation.x=.6;
+  box(.008,.012,.05,gold,-.032,.045,-.25,g).rotation.x=-.6;
+  box(.012,.022,.014,gold,0,.098,-.31,g);       // front sight
+  box(.022,.04,.025,dark,0,.085,.02,g).rotation.x=-.4;    // hammer
+  box(.05,.014,.06,dark,0,-.07,-.06,g);         // trigger guard
+  box(.05,.035,.014,dark,0,-.055,-.09,g);
+  box(.016,.03,.014,metal,0,-.045,-.04,g);      // trigger
+  box(.06,.15,.075,wood,0,-.1,.02,g).rotation.x=.35;      // wood grip
+  box(.012,.06,.04,acc,-.034,-.1,.02,g).rotation.x=.35;   // grip inlay (rarity)
+  box(.064,.025,.08,d1,0,-.175,.045,g).rotation.x=.35;    // grip butt
+  return -.35;
+};
+WM.solarcan=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.65)),dk=lamb(0x3a2a20),metal=lamb(0x33302c),sun=basic(0xffb030),core=basic(0xfff0b0),ray=lamb(0xff8a1e);
+  box(.09,.085,.3,m,0,.04,-.15,g);              // heavy barrel housing (ivory)
+  box(.094,.02,.28,d1,0,.09,-.15,g);            // top plate
+  box(.096,.04,.06,sun,0,.04,-.1,g);            // glowing sun chamber band
+  const o=box(.04,.04,.04,core,0,.125,-.2,g);o.rotation.set(.6,0,.785); // floating sun core (forward of the sight)
+  box(.11,.11,.025,acc,0,.04,-.31,g);           // muzzle sun disc (rarity)
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;box(.02,.05,.02,ray,Math.cos(a)*.075,.04+Math.sin(a)*.075,-.31,g).rotation.z=a-Math.PI/2;} // 8 sun rays
+  box(.05,.05,.01,dark,0,.04,-.326,g);          // bore
+  box(.03,.03,.008,sun,0,.04,-.332,g);          // bore glow
+  for(let i=0;i<3;i++)box(.012,.03,.035,dark,-.046,.04,-.18-i*.04,g); // heat vents (left)
+  box(.02,.04,.18,d1,0,-.02,-.2,g);             // under-barrel fin
+  box(.08,.07,.03,d1,0,.045,.015,g);            // rear cap
+  box(.025,.045,.03,metal,0,.1,.035,g).rotation.x=-.4;    // hammer
+  box(.05,.014,.06,dark,0,-.07,-.06,g);         // trigger guard
+  box(.05,.035,.014,dark,0,-.055,-.09,g);
+  box(.016,.03,.014,metal,0,-.045,-.04,g);      // trigger
+  box(.064,.15,.078,dk,0,-.084,.02,g).rotation.x=.3;      // dark grip
+  box(.012,.05,.05,sun,-.036,-.084,.02,g).rotation.x=.3;  // sun medallion
+  box(.068,.03,.085,acc,0,-.164,.045,g).rotation.x=.3;    // grip butt (rarity)
+  return -.34;
 };
 /*NEWWM:backup*/
 WM.rivet=function(g,c){
@@ -3586,6 +3966,162 @@ WM.astro=function(g,c){
   for(const p of st)box(.012,.012,.012,lime,p[0],p[1],p[2],g); // constellation dots on both sides
   return -.58;
 };
+WM.pulsecarb=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.62)),wh=lamb(0xe6f2f0),metal=lamb(0x30363f),mint=basic(0x7affd0),core=basic(0xeafff6);
+  box(.09,.11,.3,m,0,0,-.08,g);                 // teal main body
+  box(.092,.035,.28,wh,0,.065,-.08,g);          // white upper shell
+  box(.094,.02,.26,d1,0,-.05,-.08,g);           // lower band
+  box(.02,.04,.02,metal,0,.1,-.02,g);           // carry handle posts
+  box(.02,.04,.02,metal,0,.1,-.17,g);
+  box(.026,.022,.19,d1,0,.13,-.095,g);          // carry handle bar
+  box(.02,.03,.02,dark,0,.155,-.17,g);          // front sight on the handle
+  box(.04,.04,.2,metal,0,.01,-.32,g);           // barrel
+  for(let i=0;i<3;i++)box(.085,.085,.02,i===1?acc:m,0,.01,-.27-i*.06,g); // three pulse rings (one per burst shot), the middle one in the rarity colour
+  for(let i=0;i<2;i++)box(.05,.05,.03,mint,0,.01,-.3-i*.06,g); // glowing coil between the rings
+  box(.07,.07,.03,wh,0,.01,-.43,g);             // emitter collar
+  box(.04,.04,.012,mint,0,.01,-.448,g);         // emitter glow
+  box(.018,.018,.01,core,0,.01,-.456,g);        // emitter core
+  box(.05,.12,.07,metal,0,-.1,-.16,g).rotation.x=.15; // battery magazine
+  box(.054,.04,.03,mint,0,-.09,-.16,g).rotation.x=.15; // charge window
+  box(.058,.15,.072,dark,0,-.11,.01,g).rotation.x=.25; // grip
+  box(.02,.03,.05,dark,0,-.065,-.06,g);         // trigger guard
+  box(.075,.09,.14,d1,0,-.01,.12,g);            // stock
+  box(.08,.1,.025,wh,0,-.01,.2,g);              // butt pad
+  box(.012,.04,.12,acc,-.047,0,-.08,g);         // rarity side stripe (left)
+  box(.012,.012,.12,mint,.047,.02,-.08,g);      // pulse indicator (right)
+  return -.46;
+};
+WM.harpoongun=function(g,c){
+  const {box,m,acc,dark,lamb,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),steel=lamb(0xc8d0d8),metal=lamb(0x343a44),rope=lamb(0xd8c08a),brass=lamb(0xc9a227),red=lamb(0xd94a3a);
+  box(.08,.08,.36,m,0,.02,-.16,g);              // launch tube
+  box(.082,.024,.34,d1,0,-.02,-.16,g);          // tube underside
+  box(.084,.016,.1,acc,0,.064,-.2,g);           // rarity band on top of the tube
+  box(.1,.1,.04,metal,0,.02,-.35,g);            // muzzle band
+  box(.026,.026,.12,steel,0,.02,-.42,g);        // harpoon shaft sticking out
+  box(.032,.032,.014,red,0,.02,-.385,g);        // red marker ring on the shaft
+  box(.05,.05,.06,steel,0,.02,-.5,g).rotation.z=.785; // harpoon head (diamond)
+  box(.018,.018,.04,steel,0,.02,-.54,g);        // point
+  box(.016,.05,.016,steel,0,.05,-.465,g).rotation.x=-.6; // barbs
+  box(.016,.05,.016,steel,0,-.01,-.465,g).rotation.x=.6;
+  box(.05,.05,.24,metal,0,-.06,-.2,g);          // compressed-air tank below
+  box(.054,.054,.02,brass,0,-.06,-.32,g);       // tank valve cap
+  box(.03,.1,.1,metal,-.062,0,-.08,g);          // line reel hub (left)
+  box(.036,.08,.08,rope,-.068,0,-.08,g);        // rope coil
+  box(.012,.012,.06,metal,-.09,.035,-.08,g);    // reel crank
+  box(.008,.008,.3,rope,-.03,.05,-.26,g).rotation.y=.1; // line running to the harpoon
+  box(.016,.04,.016,metal,0,.08,-.3,g);         // front sight
+  box(.03,.025,.02,metal,0,.075,-.02,g);        // rear sight
+  box(.06,.15,.075,dark,0,-.1,.01,g).rotation.x=.25; // grip
+  box(.02,.03,.05,dark,0,-.065,-.06,g);         // trigger guard
+  box(.07,.08,.16,d1,0,0,.12,g);                // stock
+  box(.075,.09,.025,metal,0,0,.21,g);           // butt plate
+  return -.56;
+};
+WM.ricomag=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),gun=lamb(0x2e3036),steel=lamb(0xb8bec8),gold=lamb(0xffc04a),hot=basic(0xffd27a),wood=lamb(0x5a3a22);
+  box(.08,.1,.18,gun,0,.01,-.04,g);             // frame
+  box(.11,.11,.12,m,0,.01,-.1,g);               // bronze cylinder
+  for(let i=0;i<3;i++)box(.114,.014,.016,d1,0,.01+(i-1)*.035,-.1,g); // cylinder flutes
+  box(.012,.03,.03,gold,.057,.01,-.1,g).rotation.x=.785; // chevron on the cylinder
+  box(.06,.06,.22,gun,0,.025,-.28,g);           // heavy barrel
+  box(.07,.026,.22,m,0,.068,-.28,g);            // vent rib
+  for(let i=0;i<3;i++)box(.072,.012,.03,dark,0,.083,-.2-i*.06,g); // rib vents
+  box(.075,.075,.03,gun,0,.025,-.4,g);          // muzzle block
+  box(.035,.035,.012,hot,0,.025,-.418,g);       // bore glow
+  box(.016,.08,.06,steel,.05,.025,-.385,g).rotation.y=-.5; // ricochet deflector fins (angled out)
+  box(.016,.08,.06,steel,-.05,.025,-.385,g).rotation.y=.5;
+  box(.016,.03,.016,gold,0,.095,-.37,g);        // front sight
+  box(.02,.025,.02,dark,0,.075,-.01,g);         // rear sight
+  box(.025,.04,.03,gun,0,.07,.04,g).rotation.x=-.4; // hammer
+  box(.012,.04,.1,acc,-.036,.02,-.26,g);        // rarity side plate
+  box(.06,.16,.08,wood,0,-.1,.03,g).rotation.x=.3; // wooden grip
+  box(.064,.03,.03,gold,0,-.09,.03,g).rotation.x=.3; // grip medallion
+  box(.02,.03,.05,dark,0,-.06,-.05,g);          // trigger guard
+  return -.42;
+};
+WM.sonicsg=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),metal=lamb(0x2c2f3a),wh=lamb(0xdfe6f0),wave=basic(0xb8fff0),dk=lamb(0x14161e);
+  box(.1,.1,.26,m,0,.01,-.1,g);                 // indigo body
+  box(.102,.03,.24,d1,0,-.045,-.1,g);           // lower band
+  box(.06,.06,.1,metal,0,.01,-.28,g);           // horn neck
+  for(let i=0;i<4;i++){const s=.1+i*.03;box(s,s,.04,i%2?m:wh,0,.01,-.33-i*.04,g);} // stepped bell horn (speaker cone)
+  box(.16,.16,.012,dk,0,.01,-.473,g);           // dark speaker face
+  box(.07,.07,.012,metal,0,.01,-.478,g);        // dust cap
+  box(.03,.03,.01,wave,0,.01,-.485,g);          // sound core glow
+  box(.19,.012,.012,wave,0,.105,-.47,g);        // glowing horn rim
+  box(.19,.012,.012,wave,0,-.085,-.47,g);
+  box(.012,.19,.012,wave,.095,.01,-.47,g);
+  box(.012,.19,.012,wave,-.095,.01,-.47,g);
+  box(.04,.12,.12,metal,.07,.01,-.12,g);        // side subwoofer (right)
+  box(.012,.08,.08,wave,.092,.01,-.12,g);       // woofer glow cone
+  box(.012,.05,.12,acc,-.052,.02,-.1,g);        // rarity stripe (left)
+  box(.03,.02,.03,wave,0,.07,-.05,g);           // frequency dial
+  box(.08,.06,.12,metal,0,-.07,-.24,g);         // pump foregrip
+  box(.084,.012,.1,dark,0,-.05,-.24,g);         // pump ridges
+  box(.06,.15,.075,dark,0,-.1,0,g).rotation.x=.25; // grip
+  box(.02,.03,.05,dark,0,-.065,-.07,g);         // trigger guard
+  box(.08,.09,.14,d1,0,-.01,.1,g);              // stock
+  box(.085,.1,.025,dark,0,-.01,.18,g);          // butt pad
+  return -.49;
+};
+WM.sunlaser=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),ivory=lamb(0xfff6e0),gold=lamb(0xffc93a),metal=lamb(0x3a2e24),mir=lamb(0xe8f4ff),sun=basic(0xffb030),hot=basic(0xfff2c0);
+  box(.09,.1,.28,ivory,0,0,-.04,g);             // ivory body
+  box(.092,.03,.26,m,0,.06,-.04,g);             // gold top panel
+  box(.094,.02,.24,d1,0,-.05,-.04,g);           // lower band
+  box(.012,.05,.1,acc,0,.1,-.08,g);             // rarity fin
+  box(.035,.035,.1,metal,0,.092,.06,g);         // short scope (sits on the top panel)
+  box(.026,.026,.012,sun,0,.092,.004,g);        // scope lens
+  box(.06,.06,.06,metal,0,.01,-.2,g);           // neck joining the body to the sun disc
+  box(.14,.14,.03,gold,0,.01,-.24,g);           // sun disc: two squares = 8-point sun
+  box(.14,.14,.03,gold,0,.01,-.24,g).rotation.z=.785;
+  box(.08,.08,.034,sun,0,.01,-.24,g);           // glowing sun core
+  box(.04,.04,.3,ivory,0,.01,-.4,g);            // long lance barrel
+  for(let i=0;i<3;i++)box(.05,.05,.02,gold,0,.01,-.3-i*.08,g); // gold collars
+  box(.008,.06,.16,mir,.035,.01,-.42,g).rotation.y=.12; // focusing mirror vanes
+  box(.008,.06,.16,mir,-.035,.01,-.42,g).rotation.y=-.12;
+  box(.03,.03,.06,sun,0,.01,-.57,g).rotation.z=.785; // focus crystal tip
+  box(.016,.016,.02,hot,0,.01,-.605,g);         // white-hot point
+  box(.05,.11,.06,metal,0,-.1,-.13,g).rotation.x=.12; // solar cell
+  box(.054,.03,.03,sun,0,-.1,-.13,g).rotation.x=.12;  // cell glow window
+  box(.06,.15,.075,dark,0,-.1,.02,g).rotation.x=.25; // grip
+  box(.02,.03,.05,dark,0,-.065,-.04,g);         // trigger guard
+  box(.075,.085,.15,ivory,0,-.01,.16,g);        // stock
+  box(.077,.014,.13,sun,0,.02,.16,g);           // stock glow line
+  box(.08,.095,.025,gold,0,-.01,.245,g);        // gold butt plate
+  return -.615;
+};
+WM.stormlob=function(g,c){
+  const {box,m,acc,glow,dark,lamb,basic,w,shade}=c;
+  const d1=lamb(shade(w.color,.6)),metal=lamb(0x262b36),steel=lamb(0x9aa4b4),slate=lamb(0x7088b0),bolt=basic(0xffe14d),cyan=basic(0x7fd0ff);
+  box(.1,.1,.16,m,0,.03,.02,g);                 // receiver
+  box(.2,.2,.14,slate,0,-.01,-.13,g);           // revolving drum: two squares = octagon
+  box(.2,.2,.14,m,0,-.01,-.13,g).rotation.z=.785;
+  box(.05,.05,.16,steel,0,-.01,-.13,g);         // drum hub
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;box(.04,.04,.012,dark,Math.cos(a)*.065,-.01+Math.sin(a)*.065,-.206,g);} // six chamber mouths
+  box(.012,.11,.022,bolt,.104,-.01,-.13,g).rotation.x=.5; // lightning decals on the drum sides
+  box(.012,.11,.022,bolt,-.104,-.01,-.13,g).rotation.x=-.5;
+  box(.1,.1,.24,m,0,.05,-.32,g);                // short fat barrel (in line with the top chamber)
+  box(.104,.016,.1,acc,0,.103,-.32,g);          // rarity band
+  box(.012,.03,.12,glow,.052,.05,-.32,g);       // rarity glow strip (right)
+  box(.12,.12,.04,metal,0,.05,-.45,g);          // muzzle ring
+  box(.07,.07,.012,dark,0,.05,-.472,g);         // bore
+  box(.04,.04,.01,cyan,0,.05,-.48,g);           // storm glow in the bore
+  box(.04,.02,.12,metal,0,.12,-.2,g);           // top rail
+  box(.04,.05,.05,metal,0,.14,-.06,g);          // reflex sight
+  box(.03,.03,.012,cyan,0,.145,-.088,g);        // sight lens
+  box(.05,.11,.05,metal,0,-.04,-.36,g);         // front grip
+  box(.06,.15,.075,dark,0,-.1,.07,g).rotation.x=.25; // grip
+  box(.02,.03,.05,dark,0,-.06,.01,g);           // trigger guard
+  box(.08,.09,.16,d1,0,0,.18,g);                // stock
+  box(.085,.1,.025,metal,0,0,.27,g);            // butt pad
+  return -.485;
+};
 /*NEWWM:special*/
 WM.sdmr=function(g,c){
   const {box,m,acc,dark,lamb,basic,w,shade}=c;
@@ -3762,6 +4298,187 @@ WM.raitei=function(g,c){
   box(.03,.04,.03,metal,0,.065,-.04,g);
   return -.95;
 };
+WM.leversnipe=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const D=lamb(shade(w.color,.65)),brass=lamb(0xc9a24a),steel=lamb(0x3a3d45);
+  box(.08,.1,.24,brass,0,0,-.06,g);                   // brass receiver
+  box(.082,.02,.06,acc,0,.045,-.02,g);                // rarity band
+  box(.012,.05,.1,D,-.042,.005,-.07,g);               // engraved side plate
+  box(.02,.04,.03,dark,0,.065,.07,g);                 // hammer
+  box(.07,.09,.2,m,0,-.02,.16,g);                     // walnut stock wrist
+  box(.075,.12,.12,m,0,-.05,.3,g).rotation.x=-.12;    // stock heel
+  box(.078,.13,.025,dark,0,-.06,.37,g);               // butt plate
+  box(.06,.13,.07,m,0,-.1,.05,g).rotation.x=.3;       // wooden grip
+  box(.018,.018,.15,dark,0,-.175,.02,g);              // lever loop (bottom)
+  box(.018,.09,.018,dark,0,-.125,-.055,g);            // lever loop (front)
+  box(.018,.07,.018,dark,0,-.14,.095,g);              // lever loop (rear)
+  box(.01,.035,.01,dark,0,-.07,-.01,g);               // trigger
+  box(.07,.06,.24,m,0,-.02,-.3,g);                    // wooden forend
+  box(.045,.045,.5,steel,0,.02,-.42,g);               // long octagonal barrel
+  box(.03,.03,.42,steel,0,-.035,-.38,g);              // tube magazine
+  box(.06,.09,.03,brass,0,-.005,-.6,g);               // barrel band
+  box(.02,.03,.02,dark,0,.055,-.64,g);                // front sight
+  box(.052,.052,.03,dark,0,.02,-.68,g);               // muzzle crown
+  box(.045,.045,.22,dark,0,.1,-.08,g);                // short scope
+  box(.06,.06,.05,dark,0,.1,-.21,g);                  // objective
+  box(.048,.048,.012,basic(0xffd890),0,.1,-.236,g);   // lens
+  box(.055,.055,.04,dark,0,.1,.04,g);                 // eyepiece
+  box(.03,.035,.03,brass,0,.062,-.14,g);              // brass mounts
+  box(.03,.035,.03,brass,0,.062,-.02,g);
+  return -.7;
+};
+WM.repxbow=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const D=lamb(shade(w.color,.65)),wood=lamb(0x6b4a2a),metal=lamb(0x5a606b),str=lamb(0xeeeeee),shaft=lamb(0x8a6a3a);
+  box(.065,.065,.5,m,0,0,-.17,g);                     // tiller
+  box(.07,.1,.14,wood,0,-.02,.14,g);                  // butt
+  box(.072,.11,.025,dark,0,-.02,.22,g);               // butt pad
+  box(.05,.12,.06,dark,0,-.09,0,g).rotation.x=.25;    // grip
+  box(.012,.04,.012,dark,0,-.05,-.05,g);              // trigger
+  box(.075,.09,.24,D,0,.075,-.16,g);                  // bolt magazine on top
+  box(.077,.02,.06,acc,0,.115,-.16,g);                // rarity band
+  box(.012,.05,.18,lamb(0x2a1e12),-.039,.075,-.16,g); // magazine window
+  box(.012,.012,.16,shaft,-.046,.09,-.16,g);          // stacked bolts in the window
+  box(.012,.012,.16,shaft,-.046,.065,-.16,g);
+  box(.02,.02,.26,metal,.045,.05,-.06,g).rotation.x=-.3; // cocking lever (right side)
+  box(.035,.035,.035,dark,.045,.09,.06,g);            // lever knob
+  box(.09,.045,.045,metal,0,0,-.43,g);                // prod centre
+  box(.22,.03,.03,D,-.14,0,-.41,g).rotation.y=.25;    // left limb (swept back)
+  box(.22,.03,.03,D,.14,0,-.41,g).rotation.y=-.25;    // right limb
+  box(.03,.045,.03,acc,-.245,0,-.37,g);               // limb tips
+  box(.03,.045,.03,acc,.245,0,-.37,g);
+  box(.27,.012,.012,str,-.112,.025,-.3,g).rotation.y=-.6; // drawn string (left)
+  box(.27,.012,.012,str,.112,.025,-.3,g).rotation.y=.6;   // drawn string (right)
+  box(.016,.016,.26,shaft,0,.04,-.43,g);              // loaded bolt
+  box(.03,.03,.05,metal,0,.04,-.58,g);                // bolt head
+  box(.04,.04,.16,dark,0,.145,-.12,g);                // scope on the magazine
+  box(.032,.032,.012,basic(0xb8ffb0),0,.145,-.205,g); // lens
+  return -.62;
+};
+WM.blastdmr=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const D=lamb(shade(w.color,.6)),metal=lamb(0x5a5e66),org=lamb(0xff8a2a),hot=basic(0xff9a4a);
+  box(.095,.1,.3,m,0,0,-.08,g);                       // receiver
+  box(.09,.04,.28,D,0,-.065,-.08,g);                  // lower receiver
+  box(.097,.02,.06,acc,0,.035,-.02,g);                // rarity band
+  box(.012,.03,.1,org,-.049,0,-.13,g);                // hazard stripe
+  box(.07,.09,.2,m,0,-.01,.17,g);                     // stock
+  box(.08,.13,.04,dark,0,-.02,.29,g);                 // butt pad
+  box(.05,.035,.08,D,0,.05,.18,g);                    // cheek riser
+  box(.09,.085,.24,D,0,0,-.35,g);                     // handguard
+  box(.012,.025,.05,dark,-.046,0,-.3,g);              // vents
+  box(.012,.025,.05,dark,-.046,0,-.4,g);
+  box(.04,.04,.24,metal,0,.01,-.58,g);                // barrel
+  box(.08,.08,.1,dark,0,.01,-.74,g);                  // fat blast muzzle
+  box(.086,.086,.02,org,0,.01,-.71,g);                // orange rings
+  box(.086,.086,.02,org,0,.01,-.77,g);
+  box(.05,.05,.012,hot,0,.01,-.792,g);                // glowing bore
+  box(.06,.14,.07,dark,0,-.11,0,g).rotation.x=.25;    // grip
+  box(.06,.12,.09,dark,0,-.11,-.18,g);                // magazine of blast rounds
+  box(.062,.025,.092,org,0,-.165,-.18,g);             // orange base plate
+  box(.014,.04,.08,dark,0,-.07,-.07,g);               // trigger guard
+  box(.05,.05,.26,dark,0,.11,-.12,g);                 // scope
+  box(.07,.07,.06,dark,0,.11,-.27,g);                 // objective
+  box(.056,.056,.012,hot,0,.11,-.306,g);              // lens
+  box(.06,.06,.04,dark,0,.11,.03,g);                  // eyepiece
+  box(.03,.035,.03,metal,0,.065,-.18,g);              // mounts
+  box(.03,.035,.03,metal,0,.065,-.04,g);
+  return -.8;
+};
+WM.ricosnipe=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const D=lamb(shade(w.color,.6)),sil=lamb(0xc8d0d8),cry=basic(0x7fe8ff);
+  box(.09,.1,.3,m,0,0,-.1,g);                         // teal receiver
+  box(.085,.04,.28,D,0,-.065,-.1,g);                  // lower
+  box(.092,.02,.06,acc,0,.035,-.03,g);                // rarity band
+  box(.015,.03,.04,cry,-.047,0,-.13,g);               // 2 ricochet pips
+  box(.015,.03,.04,cry,-.047,0,-.2,g);
+  box(.06,.03,.24,D,0,.03,.17,g);                     // skeleton stock (top strut)
+  box(.06,.03,.2,D,0,-.07,.16,g);                     // skeleton stock (bottom strut)
+  box(.07,.14,.04,sil,0,-.02,.29,g);                  // silver butt
+  box(.085,.08,.28,D,0,0,-.4,g);                      // handguard
+  box(.012,.05,.22,sil,-.047,.005,-.4,g);             // silver side plate
+  box(.034,.034,.3,sil,0,.01,-.68,g);                 // barrel
+  box(.012,.09,.05,cry,-.05,.01,-.78,g).rotation.z=.6;  // deflector fins
+  box(.012,.09,.05,cry,.05,.01,-.78,g).rotation.z=-.6;
+  box(.012,.06,.05,sil,0,.06,-.78,g);                 // top fin
+  box(.06,.06,.08,D,0,.01,-.84,g).rotation.z=Math.PI/4; // diamond prism muzzle
+  box(.04,.04,.012,cry,0,.01,-.885,g).rotation.z=Math.PI/4; // prism glow
+  box(.06,.14,.07,D,0,-.11,0,g).rotation.x=.25;       // grip
+  box(.06,.11,.08,D,0,-.1,-.21,g);                    // magazine
+  box(.055,.055,.3,m,0,.115,-.13,g);                  // scope
+  box(.075,.075,.07,D,0,.115,-.3,g);                  // objective
+  box(.06,.06,.012,cry,0,.115,-.341,g);               // lens
+  box(.065,.065,.05,D,0,.115,.04,g);                  // eyepiece
+  box(.03,.04,.03,sil,0,.065,-.2,g);                  // mounts
+  box(.03,.04,.03,sil,0,.065,-.04,g);
+  return -.9;
+};
+WM.hawkauto=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const D=lamb(shade(w.color,.6)),metal=lamb(0x4a4f58),fea=lamb(0x8a5a2a),gold=lamb(0xe0b040),eye=basic(0xffd890);
+  box(.095,.105,.34,m,0,0,-.08,g);                    // receiver
+  box(.09,.04,.32,D,0,-.07,-.08,g);                   // lower receiver
+  box(.097,.02,.06,acc,0,.035,-.02,g);                // rarity band
+  box(.02,.02,.02,gold,-.05,-.02,-.02,g);             // auto selector
+  box(.07,.1,.22,m,0,-.01,.19,g);                     // stock
+  box(.08,.14,.04,dark,0,-.02,.31,g);                 // butt pad
+  box(.05,.035,.1,fea,0,.055,.2,g);                   // leather cheek pad
+  box(.09,.09,.3,D,0,0,-.4,g);                        // barrel shroud
+  box(.012,.025,.05,dark,-.046,0,-.33,g);             // vents
+  box(.012,.025,.05,dark,-.046,0,-.43,g);
+  box(.036,.036,.26,metal,0,.01,-.68,g);              // barrel
+  box(.06,.06,.08,dark,0,.01,-.84,g);                 // muzzle brake
+  box(.064,.02,.02,gold,0,.01,-.81,g);                // gold brake ring
+  box(.01,.035,.18,fea,-.048,.02,-.42,g).rotation.x=.1; // feather-stripe wings on the shroud
+  box(.01,.035,.18,fea,.048,.02,-.42,g).rotation.x=.1;
+  box(.06,.14,.07,dark,0,-.12,0,g).rotation.x=.25;    // grip
+  box(.014,.04,.08,dark,0,-.08,-.08,g);               // trigger guard
+  box(.06,.11,.09,dark,0,-.12,-.2,g);                 // long curved magazine
+  box(.06,.09,.09,dark,0,-.2,-.24,g).rotation.x=-.3;
+  box(.06,.06,.3,dark,0,.12,-.14,g);                  // scope
+  box(.02,.02,.08,gold,0,.155,-.14,g);                // gold hawk crest
+  box(.08,.08,.07,dark,0,.12,-.31,g);                 // objective
+  box(.064,.064,.012,eye,0,.12,-.351,g);              // hawk-eye lens
+  box(.07,.07,.05,dark,0,.12,.03,g);                  // eyepiece
+  box(.03,.045,.03,metal,0,.07,-.22,g);               // mounts
+  box(.03,.045,.03,metal,0,.07,-.04,g);
+  return -.89;
+};
+WM.sougetsu=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const D=lamb(shade(w.color,.7)),sil=lamb(0xd0d6e0),gold=lamb(0xf2d27a),moon=basic(0xd8c8ff),star=basic(0xfff6c8);
+  box(.1,.12,.34,m,0,0,-.1,g);                        // tall navy receiver
+  box(.095,.04,.32,D,0,-.075,-.1,g);                  // lower
+  box(.102,.02,.06,acc,0,.045,-.03,g);                // rarity band
+  box(.075,.1,.22,m,0,-.01,.18,g);                    // stock
+  box(.085,.14,.04,sil,0,-.02,.3,g);                  // silver butt
+  box(.05,.035,.1,sil,0,.055,.2,g);                   // cheek rest
+  box(.09,.12,.26,D,0,0,-.39,g);                      // tall handguard
+  box(.034,.034,.38,sil,0,.035,-.7,g);                // upper barrel
+  box(.034,.034,.38,sil,0,-.025,-.7,g);               // lower barrel
+  box(.06,.1,.05,D,0,.005,-.58,g);                    // barrel band
+  box(.06,.11,.06,D,0,.005,-.9,g);                    // twin muzzle block
+  box(.024,.024,.012,moon,0,.035,-.932,g);            // twin moonlight bores
+  box(.024,.024,.012,moon,0,-.025,-.932,g);
+  box(.012,.06,.02,gold,-.05,.04,-.79,g).rotation.x=.6;  // gold crescent (left)
+  box(.012,.05,.02,gold,-.05,.005,-.77,g);
+  box(.012,.06,.02,gold,-.05,-.03,-.79,g).rotation.x=-.6;
+  box(.012,.06,.02,sil,.05,.04,-.79,g).rotation.x=.6;    // silver crescent (right)
+  box(.012,.05,.02,sil,.05,.005,-.77,g);
+  box(.012,.06,.02,sil,.05,-.03,-.79,g).rotation.x=-.6;
+  box(.018,.018,.018,star,-.05,.005,-.82,g);          // star between the horns
+  box(.1,.03,.016,D,0,.005,-.77,g);                   // horn yoke (ties both crescents to the barrels)
+  box(.06,.14,.07,D,0,-.12,0,g).rotation.x=.25;       // grip
+  box(.06,.12,.09,D,0,-.12,-.2,g);                    // magazine
+  box(.055,.055,.32,m,0,.14,-.13,g);                  // scope
+  box(.08,.08,.07,sil,0,.14,-.31,g);                  // silver objective
+  box(.064,.064,.012,moon,0,.14,-.351,g);             // moon lens
+  box(.065,.065,.05,sil,0,.14,.05,g);                 // eyepiece
+  box(.03,.055,.03,sil,0,.085,-.2,g);                 // mounts
+  box(.03,.055,.03,sil,0,.085,-.04,g);
+  return -.94;
+};
 /*NEWWM:sniper*/
 WM.drumsg=function(g,c){
   const {box,m,acc,dark,lamb,basic,w,shade}=c;
@@ -3904,6 +4621,161 @@ WM.voltrail=function(g,c){
   box(.06,.14,.07,dark,0,-.11,0,g).rotation.x=.25; // grip
   box(.05,.12,.06,dark,0,-.08,-.3,g);           // front handle
   return -.86;
+};
+WM.hvturret=function(g,c){
+  const {box,m,acc,dark,lamb,w,shade}=c;
+  const D=lamb(shade(w.color,.6)),metal=lamb(0x7a7f88),brass=lamb(0xc9a227),plate=lamb(shade(w.color,1.25));
+  box(.14,.13,.34,m,0,.02,-.06,g);              // receiver
+  box(.12,.11,.04,dark,0,.02,.13,g);            // back plate
+  for(const x of [-.035,.035])box(.03,.07,.05,dark,x,.0,.17,g); // spade grips
+  box(.1,.03,.28,D,0,.1,-.06,g);                // top cover
+  box(.03,.04,.02,dark,0,.13,.04,g);            // rear sight
+  box(.03,.03,.14,dark,0,.13,-.14,g);           // carry handle
+  box(.06,.06,.52,metal,0,.03,-.48,g);          // heavy barrel
+  for(let i=0;i<4;i++)box(.085,.085,.035,D,0,.03,-.3-i*.085,g); // perforated cooling jacket rings
+  box(.09,.08,.09,dark,0,.03,-.75,g);           // muzzle brake
+  box(.11,.025,.04,metal,0,.03,-.75,g);         // brake side ports
+  box(.015,.05,.015,dark,0,.085,-.68,g);        // front sight post
+  box(.22,.16,.02,plate,.01,.07,-.25,g);        // gun shield
+  box(.23,.02,.03,dark,.01,.155,-.25,g);        // shield top rim
+  box(.06,.015,.022,dark,-.03,.11,-.25,g);      // shield vision slit
+  box(.08,.12,.15,D,-.11,-.03,-.05,g);          // ammo can (player-facing side)
+  box(.082,.02,.152,acc,-.11,.025,-.05,g);      // ammo can lid (rarity)
+  box(.05,.02,.09,brass,-.075,.045,-.05,g);     // belt feed
+  box(.07,.03,.03,dark,0,-.01,-.38,g);          // bipod hinge
+  for(const x of [-.025,.025])box(.015,.015,.22,dark,x,-.03,-.5,g); // folded bipod legs
+  box(.06,.14,.07,dark,0,-.11,.04,g).rotation.x=.25; // grip
+  return -.8;
+};
+WM.hvclust=function(g,c){
+  const {box,m,acc,dark,lamb,w,shade}=c;
+  const D=lamb(shade(w.color,.6)),yel=lamb(0xffd23f),brass=lamb(0xc9a227),tip=lamb(0xd04a1e);
+  for(const [x,y] of [[0,.1],[-.048,.015],[.048,.015]]){
+    box(.09,.09,.42,m,x,y,-.3,g);              // 3 bundled tubes (triangle)
+    box(.11,.11,.04,dark,x,y,-.52,g);           // muzzle rings
+    box(.06,.06,.012,yel,x,y,-.545,g);}         // loaded shells
+  box(.22,.2,.1,D,0,.04,-.04,g);                // breech block
+  box(.2,.18,.03,dark,0,.04,.025,g);            // breech plate
+  box(.2,.19,.04,dark,0,.05,-.3,g);             // mid clamp
+  box(.1,.02,.045,acc,0,.155,-.3,g);            // rarity band
+  for(const x of [-.04,.04])box(.015,.07,.015,dark,x,.18,-.1,g); // ladder sight rails
+  box(.08,.012,.012,dark,0,.205,-.1,g);         // ladder rungs
+  box(.08,.012,.012,dark,0,.17,-.1,g);
+  box(.02,.08,.2,D,-.115,-.02,-.12,g);          // bandolier strap (player-facing side)
+  for(let i=0;i<3;i++){const z=-.05-i*.07;
+    box(.03,.05,.04,brass,-.13,-.02,z,g);       // spare shells
+    box(.032,.02,.042,tip,-.13,.015,z,g);}      // shell tips
+  box(.08,.1,.14,m,0,.0,.12,g);                 // shoulder stock
+  box(.06,.14,.07,dark,0,-.12,0,g).rotation.x=.25; // grip
+  box(.05,.12,.06,dark,0,-.1,-.3,g);            // front grip
+  return -.56;
+};
+WM.hvnapalm=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const D=lamb(shade(w.color,.6)),metal=lamb(0x5a5e66),tank=lamb(0xc0281e),yel=lamb(0xffd23f),brass=lamb(0xc9a227);
+  box(.13,.12,.34,m,0,.02,-.12,g);              // body
+  box(.132,.03,.34,D,0,-.035,-.12,g);           // lower stripe
+  box(.1,.1,.06,dark,0,.02,.08,g);              // rear cap
+  box(.134,.016,.2,acc,0,.085,-.14,g);          // rarity stripe
+  box(.06,.06,.36,metal,0,.03,-.46,g);          // long barrel
+  for(let i=0;i<4;i++)box(.1,.1,.02,dark,0,.03,-.34-i*.07,g); // heat shroud fins
+  box(.12,.12,.06,metal,0,.03,-.67,g);          // nozzle bell
+  box(.14,.14,.03,dark,0,.03,-.71,g);           // bell lip
+  box(.08,.08,.012,basic(0xff6a1a),0,.03,-.727,g); // glowing throat
+  box(.02,.02,.1,brass,0,-.03,-.64,g);          // pilot light arm
+  box(.025,.025,.025,basic(0x5ab4ff),0,-.03,-.7,g); // blue pilot flame
+  for(const z of [-.1,-.2]){
+    box(.08,.18,.075,tank,0,-.14,z,g);          // twin napalm tanks (in a row)
+    box(.084,.025,.079,yel,0,-.11,z,g);         // hazard bands
+    box(.04,.03,.04,dark,0,-.245,z,g);}         // tank caps
+  box(.025,.025,.16,dark,-.055,-.04,-.33,g);    // feed hose
+  box(.012,.04,.04,lamb(0xeeeeee),-.072,.04,-.02,g); // pressure gauge
+  box(.014,.025,.012,basic(0xff3030),-.08,.045,-.02,g); // gauge needle
+  box(.03,.05,.03,dark,0,.11,-.04,g);           // top carry handle
+  box(.03,.03,.16,dark,0,.14,-.12,g);
+  box(.03,.05,.03,dark,0,.11,-.2,g);
+  box(.06,.14,.07,dark,0,-.1,.05,g).rotation.x=.25; // grip
+  return -.73;
+};
+WM.hvacan=function(g,c){
+  const {box,m,acc,dark,lamb,basic,w,shade}=c;
+  const D=lamb(shade(w.color,.6)),metal=lamb(0x8a8f99),brass=lamb(0xc9a227),tip=lamb(0xd04a1e);
+  box(.17,.16,.36,m,0,0,-.06,g);                // receiver
+  box(.12,.12,.08,D,0,0,.15,g);                 // recoil buffer
+  box(.06,.06,.36,D,0,-.05,-.42,g);             // recoil spring housing
+  box(.08,.08,.5,metal,0,.03,-.46,g);           // barrel
+  box(.1,.1,.04,acc,0,.03,-.26,g);              // barrel collar (rarity)
+  box(.13,.1,.12,dark,0,.03,-.76,g);            // muzzle brake
+  box(.15,.03,.025,metal,0,.03,-.73,g);         // brake baffles
+  box(.15,.03,.025,metal,0,.03,-.79,g);
+  box(.085,.085,.02,basic(0xff9a3a),0,.03,-.825,g); // hot muzzle
+  box(.1,.03,.16,dark,0,.095,-.08,g);           // top feed guide
+  for(const x of [-.032,.032])box(.012,.1,.15,dark,x,.16,-.065,g); // clip frame
+  for(let i=0;i<3;i++){const z=-.02-i*.045;
+    box(.05,.1,.035,brass,0,.16,z,g);           // shells in the top clip
+    box(.04,.035,.03,tip,0,.225,z,g);}          // shell tips
+  box(.012,.05,.08,dark,-.087,.02,-.08,g);      // ejection port (player-facing side)
+  box(.03,.05,.08,dark,-.07,.105,.08,g);        // reflex sight
+  box(.022,.03,.012,basic(0xff5a3a),-.07,.11,.035,g); // sight lens
+  box(.06,.14,.07,dark,0,-.12,.03,g).rotation.x=.25; // grip
+  box(.05,.12,.06,dark,0,-.12,-.32,g);          // front grip
+  return -.84;
+};
+WM.hvballi=function(g,c){
+  const {box,m,acc,dark,lamb,w,shade}=c;
+  const m2=lamb(shade(w.color,.75)),iron=lamb(0x4e535c),str=lamb(0xe8e0c8),shaft=lamb(0x8a6a3a);
+  box(.09,.08,.62,m,0,0,-.18,g);                // heavy wooden stock
+  box(.09,.12,.14,m,0,-.02,.18,g);              // butt
+  box(.092,.13,.025,dark,0,-.02,.26,g);         // butt pad
+  box(.096,.086,.03,iron,0,0,-.05,g);           // iron bands
+  box(.096,.086,.03,iron,0,0,-.32,g);
+  box(.03,.012,.55,dark,0,.046,-.24,g);         // bolt groove
+  box(.12,.07,.07,iron,0,0,-.5,g);              // prod riser
+  box(.26,.045,.045,m2,-.17,0,-.47,g).rotation.y=.3;  // left limb (swept back)
+  box(.26,.045,.045,m2,.17,0,-.47,g).rotation.y=-.3;  // right limb
+  for(const x of [-.295,.295])box(.04,.06,.04,acc,x,0,-.43,g); // limb tips (rarity)
+  box(.407,.012,.012,str,-.1475,.03,-.29,g).rotation.y=-.76; // drawn cable (left)
+  box(.407,.012,.012,str,.1475,.03,-.29,g).rotation.y=.76;   // drawn cable (right)
+  box(.022,.022,.5,shaft,0,.06,-.38,g);         // iron-tipped bolt shaft
+  box(.05,.05,.07,iron,0,.06,-.66,g);           // bolt head
+  box(.09,.012,.05,iron,0,.06,-.65,g);          // head blades
+  box(.012,.09,.05,iron,0,.06,-.65,g);
+  box(.012,.05,.06,acc,0,.09,-.16,g);           // fletching
+  box(.06,.012,.06,acc,0,.06,-.16,g);
+  box(.05,.06,.06,iron,-.07,0,.02,g);           // winch drum (player-facing side)
+  box(.012,.09,.02,dark,-.1,-.03,.02,g);        // crank arm
+  box(.03,.03,.03,dark,-.115,-.07,.02,g);       // crank knob
+  box(.035,.045,.015,dark,0,.07,.06,g);         // leaf sight
+  box(.06,.14,.07,dark,0,-.1,0,g).rotation.x=.25; // grip
+  box(.012,.05,.012,dark,0,-.06,-.06,g);        // trigger lever
+  box(.06,.1,.08,m,0,-.08,-.36,g);              // fore grip
+  return -.7;
+};
+WM.hvrail=function(g,c){
+  const {box,m,acc,glow,dark,lamb,basic,w,shade}=c;
+  const D=lamb(shade(w.color,.6)),metal=lamb(0x9aa3b0),mirror=lamb(0xd6deea),glo=basic(0xffb02e);
+  box(.16,.14,.34,m,0,.02,-.06,g);              // body
+  box(.14,.12,.06,D,0,.02,.13,g);               // rear cap
+  box(.07,.05,.012,glo,0,.02,.161,g);           // rear core
+  box(.07,.03,.56,metal,0,.075,-.5,g);          // upper rail
+  box(.07,.03,.56,metal,0,-.035,-.5,g);         // lower rail
+  box(.03,.03,.54,glo,0,.02,-.5,g);             // amber core between the rails
+  for(let i=0;i<3;i++)box(.11,.11,.03,mirror,0,.02,-.32-i*.14,g).rotation.z=Math.PI/4; // diamond reflector rings
+  box(.012,.1,.12,mirror,-.06,.02,-.74,g).rotation.y=-.5; // splayed deflector fins
+  box(.012,.1,.12,mirror,.06,.02,-.74,g).rotation.y=.5;
+  box(.075,.035,.04,acc,0,.075,-.8,g);          // rail tips (rarity)
+  box(.075,.035,.04,acc,0,-.035,-.8,g);
+  box(.162,.02,.05,glow,0,.095,-.1,g);          // rarity glow band
+  box(.07,.1,.14,D,-.11,0,-.06,g);              // capacitor cell (player-facing side)
+  box(.012,.06,.1,glo,-.146,0,-.06,g);          // cell window
+  box(.012,.012,.06,glo,-.082,.045,-.15,g).rotation.x=.6;  // ricochet chevron
+  box(.012,.012,.06,glo,-.082,.005,-.15,g).rotation.x=-.6;
+  for(let i=0;i<2;i++)box(.1,.014,.03,glo,0,.096,.02+i*.05,g); // top charge lights
+  box(.04,.04,.1,dark,0,.13,-.02,g);            // sight
+  box(.03,.03,.012,glo,0,.13,-.071,g);          // sight lens
+  box(.06,.14,.07,dark,0,-.11,0,g).rotation.x=.25; // grip
+  box(.05,.12,.06,dark,0,-.11,-.3,g);           // front handle
+  return -.83;
 };
 /*NEWWM:heavy*/
 /* ---------- shared resources ---------- */
@@ -4049,7 +4921,7 @@ const SHORT={prism:'プリズム',phoenix:'不死鳥',meteor:'メテオ',titan:'
  knife:'ナイフ',hammer:'ハンマー',katana:'カタナ',flameaxe:'アックス',thunderblade:'大剣',scythe:'大鎌',gl:'ランチャ',laser:'レーザー',flamer:'火炎放射',blackhole:'重力砲',
  sniper:'スナイパ',nailgun:'ネイル',hunt:'ハント',drum:'ドラム',bow:'ボウ',railgun:'レール',stardust:'スター',rocket:'バズーカ',minigun:'ミニガン',swarm:'スウォーム',doom:'キャノン',
  scout:'スカウト',pump:'ポンプ',plasma:'プラズマ',flare:'フレア',mpistol:'マシピス',pipe:'パイプ',spear:'スピア',drill:'ドリル',paint:'ペイント',tesla:'テスラ',crossbow:'クロスボウ',mortar:'モルタル',
- csmg:'コンパクト',dbarrel:'ダブル',lmg:'LMG',dmr:'DMR',blazesg:'ブレイズ',vortexsmg:'ボルテク', /*NEWSHORT:primary*/ pocketsg:'ポケショ',tripist:'トリプル',needlep:'ニードル',pocketgl:'ポケラン',heatlaser:'ヒートL',plasmatwin:'ツインプラ', /*NEWSHORT:backup*/ rivet:'リベット',popgl:'ポップ',frostspray:'クライオ',arcsmg:'アーク',plasmasplit:'スプリッタ',novaplasma:'ノヴァ',astro:'アストロ', /*NEWSHORT:special*/ sdmr:'マークス',firebow:'火炎弓',trisnipe:'トライ',frostsnipe:'氷結',amrifle:'鋼鉄',raitei:'雷霆', /*NEWSHORT:sniper*/ drumsg:'ドラムSG',minibaz:'ミニバズ',flakcan:'フラック',heatgat:'ヒートG',twinrkt:'ツインロケ',voltrail:'雷電', /*NEWSHORT:heavy*/};
+ csmg:'コンパクト',dbarrel:'ダブル',lmg:'LMG',dmr:'DMR',blazesg:'ブレイズ',vortexsmg:'ボルテク',nebula:'ネビュラ', slugsg:'スラッグ',hvyar:'バトルR',frostbr:'氷バースト',crackr:'クラッカー',railcb:'イオン',ricostorm:'リコAR', /*NEWSHORT:primary*/ pocketsg:'ポケショ',tripist:'トリプル',needlep:'ニードル',pocketgl:'ポケラン',heatlaser:'ヒートL',plasmatwin:'ツインプラ', derringer:'デリンジャ',handbow:'ハンドボウ',pyrotorch:'トーチ',apistol:'徹甲',ricopist:'リコピスト',solarcan:'ソーラー', /*NEWSHORT:backup*/ rivet:'リベット',popgl:'ポップ',frostspray:'クライオ',arcsmg:'アーク',plasmasplit:'スプリッタ',novaplasma:'ノヴァ',astro:'アストロ', pulsecarb:'パルス',harpoongun:'ハープン',ricomag:'跳弾',sonicsg:'ソニック',sunlaser:'ランス',stormlob:'ストーム', /*NEWSHORT:special*/ sdmr:'マークス',firebow:'火炎弓',trisnipe:'トライ',frostsnipe:'氷結',amrifle:'鋼鉄',raitei:'雷霆', leversnipe:'レバー',repxbow:'連射弓',blastdmr:'炸裂DMR',ricosnipe:'リコSR',hawkauto:'鷹の目',sougetsu:'双月', /*NEWSHORT:sniper*/ drumsg:'ドラムSG',minibaz:'ミニバズ',flakcan:'フラック',heatgat:'ヒートG',twinrkt:'ツインロケ',voltrail:'雷電', hvturret:'タレット',hvclust:'クラスタ',hvnapalm:'ナパーム',hvacan:'オートキャ',hvballi:'バリスタ',hvrail:'リバレール', /*NEWSHORT:heavy*/};
 WEAPONS.forEach(w=>w.short=SHORT[w.id]||w.name.slice(0,5));
 
 /* ---------- player / run ---------- */
@@ -4172,7 +5044,7 @@ function updHUD(){
   setS('fuelbar','display',P.jetpack?'block':'none');setS('fuelfill','width',(P.fuel*100).toFixed(0)+'%');
   const w=curWeapon();const o=runAmmo[w.id];const lv=wLv(w);
   setT('wname',w.name+(lv>1?' Lv'+lv:''));setS('wname','color',RAR[w.rar].css);
-  setT('ammo',w.melee?'∞':o.mag+'/'+(o.res===Infinity?'∞':o.res));
+  setT('ammo',w.melee?'∞':w.nomag?o.mag+'発':o.mag+'/'+(o.res===Infinity?'∞':o.res));
   setS('ammo','color',!w.melee&&o.mag<=Math.ceil(wMag(w)*0.25)?'#ff5252':'');updSlotAmmo();
   setT('gren','グレネード ×'+P.grenades);if(hudCache.bg!==P.grenades){hudCache.bg=P.grenades;$('bGrenT').innerHTML='グレ<br>×'+P.grenades;}
   updScoreHUD();
@@ -4189,7 +5061,12 @@ function renderWbar(){
   for(const k in hudCache)if(k.startsWith('ws'))delete hudCache[k];updSlotAmmo();
 }
 function updSlotAmmo(){CAT_ORDER.forEach((c,k)=>{const id=runEq[c];if(!id||!$('ws'+k))return;const ww=W(id),o=runAmmo[ww.id];if(!o)return;
-  setT('ws'+k,ww.melee?'∞':o.mag+'/'+(o.res===Infinity?'∞':o.res));setS('ws'+k,'color',!ww.melee&&o.mag<=Math.ceil(wMag(ww)*0.25)?'#ff5252':'');});}
+  setT('ws'+k,ww.melee?'∞':ww.nomag?''+o.mag:o.mag+'/'+(o.res===Infinity?'∞':o.res));setS('ws'+k,'color',!ww.melee&&o.mag<=Math.ceil(wMag(ww)*0.25)?'#ff5252':'');if(ww.nomag)nmSlot(k,ww,o);});}
+// no-magazine weapons (w.nomag): each has its own reload timer o.rt (s) that keeps running after a switch away; its slot strip fills light blue while it loads
+function nmSlot(k,w,o){const r=o.rt>0?Math.min(95,Math.round((1-o.rt/w.rel)*20)*5):100;setS('ws'+k,'background',r<100?'linear-gradient(90deg,rgba(111,216,255,.8) '+r+'%,rgba(30,0,6,.78) '+r+'%)':'');}
+function nmTick(dt){const cw=curWeapon();
+  for(const id in runAmmo){const o=runAmmo[id];if(!(o.rt>0))continue;o.rt-=dt;if(o.rt<=0){o.rt=0;if(id===cw.id&&!P.dead)beep('square',700,950,0.05,0.1);}
+    const w=W(id),k=w?CAT_ORDER.indexOf(w.cat):-1;if(k>=0&&runEq[w.cat]===id&&$('ws'+k))nmSlot(k,w,o);}}
 function wbarPick(e){const d=e.target.closest('#wbar div');if(!d)return;e.preventDefault();e.stopPropagation();if(state==='play'&&+d.dataset.i>=0)switchWeapon(+d.dataset.i);
   if(state==='play'&&e.changedTouches)for(const t of e.changedTouches)lookIds[t.identifier]={x:t.clientX,y:t.clientY,sx:t.clientX,sy:t.clientY,t:-1e9};}
 $('wbar').addEventListener('touchstart',wbarPick,{passive:false});$('wbar').addEventListener('mousedown',wbarPick);
@@ -4403,14 +5280,14 @@ function pkPop(t,c){const e=$('pkPop');e.textContent=t;e.style.color=c||'#fff';e
 function playerTake(k){
   if(k.kind==='hp'){if(P.hp>=P.maxHp)return false;P.hp=Math.min(P.maxHp,P.hp+35);sfx.heal();pkPop('HP +35','#ff8a80');return true;}
   if(k.kind==='armor'){if(P.armor>=100)return false;P.armor=Math.min(100,P.armor+50);sfx.armor();pkPop('アーマー +50','#8fd0ff');return true;}
-  if(k.kind==='ammo'){let got=false;for(const id in runAmmo){const w=W(id),o=runAmmo[id];if(o.res!==Infinity&&o.res<w.res){o.res=w.res;got=true;}}
+  if(k.kind==='ammo'){let got=false;for(const id in runAmmo){const w=W(id),o=runAmmo[id];if(w.nomag){if(o.mag<wMag(w)){o.mag=wMag(w);got=true;}}else if(o.res!==Infinity&&o.res<w.res){o.res=w.res;got=true;}}
     if(P.grenades<P.grenMax){P.grenades++;got=true;}if(got){sfx.reload();pkPop('弾薬補充','#9dff6e');}return got;}
   return false;
 }
 function botTake(e,k){// bots use the same spots; fields the bot record may have: hp/maxHp, armor, lowAmmo + refill()
   if(k.kind==='hp'){if(!(e.hp<e.maxHp))return false;e.hp=Math.min(e.maxHp,e.hp+35);return true;}
   if(k.kind==='armor'){if(typeof e.armor==='number'){if(e.armor>=100)return false;e.armor=Math.min(100,e.armor+50);return true;}if(!(e.hp<e.maxHp))return false;e.hp=Math.min(e.maxHp,e.hp+20);return true;}
-  if(k.kind==='ammo'){let ok=false;if(e.wl&&e.ammo)for(const w of e.wl){const a=e.ammo[w.id];if(a&&a.res!==Infinity&&a.res<w.res){a.res=w.res;ok=true;}}return ok;}
+  if(k.kind==='ammo'){let ok=false;if(e.wl&&e.ammo)for(const w of e.wl){const a=e.ammo[w.id];if(a&&w.nomag){if(a.mag<w.mag){a.mag=w.mag;ok=true;}}else if(a&&a.res!==Infinity&&a.res<w.res){a.res=w.res;ok=true;}}return ok;}
   return false;
 }
 const holes=[],lobs=[];
@@ -4511,8 +5388,9 @@ function tryShoot(){
   const w=curWeapon();const o=runAmmo[w.id];
   if(P.cool>0||P.reloading>0||P.burstLeft>0)return;
   if(w.melee){doMelee(w);return;}
+  if(w.nomag&&o.rt>0)return;// no-magazine weapon still loading (its own timer keeps running after a switch away)
   if(o.mag<=0){sfx.empty();P.cool=0.25;startReload();return;}
-  P.cool=Math.max(P.cool,-0.1)+w.rate;
+  P.cool=Math.max(P.cool,-0.1)+(w.nomag?0.3:w.rate);if(w.nomag)o.rt=w.rel;
   if(w.burst){P.burstLeft=w.burst;P.burstT=0;fireOnce(w);return;}
   fireOnce(w);
 }
@@ -4537,7 +5415,7 @@ function fireOnce(w){
     if(!w.rocket&&!w.lob&&!w.hole&&w.kind!=='bow'&&!(w.tracer&&w.rar>=3&&w.pel<=1&&/laser|rail|neon|aurora|galaxy|stardust|plasma|tesla|raitei|arcsmg|vortex|voltrail|astro/.test(w.id))){tmpB.set(sx,0.8,0.3).applyQuaternion(camera.quaternion);
       if(gm.tw){tmpB.set(sx*0.7,0.75,0).applyQuaternion(camera.quaternion).addScaledVector(camD,0.45);tmpA.set(0.03*sx,0.012,0).applyQuaternion(camera.quaternion).add(tipV).addScaledVector(camD,-0.05);}// twin: brass pops up/out of the firing gun's slide (just behind its on-screen muzzle) and drifts forward, instead of flying into the camera from a fixed point between the guns
       else tmpA.set(0.12*sx,-0.12,-0.35).applyQuaternion(camera.quaternion).add(camO);
-      spawnPart(tmpA,0xd9a23a,gm.tw?0.022:0.03,tmpB.x*2.2+P.vel.x,tmpB.y*2.2+(gm.tw?0.5:1.6),tmpB.z*2.2+P.vel.z,gm.tw?0.45:0.55,false);}
+      spawnPart(tmpA,w.id==='nebula'?0x9a5cff:0xd9a23a,gm.tw?0.022:0.03,tmpB.x*2.2+P.vel.x,tmpB.y*2.2+(gm.tw?0.5:1.6),tmpB.z*2.2+P.vel.z,gm.tw?0.45:0.55,false);}
   }
   if(w.rocket){
     const n=w.rocket.multi||1;
@@ -4617,8 +5495,8 @@ function meleeHit(w){
 }
 function startReload(){
   const w=curWeapon();const o=runAmmo[w.id];
-  if(P.dead||w.melee||P.reloading>0||o.mag>=wMag(w)||o.res<=0)return;
-  P.reloading=w.rel;P.burstLeft=0;setS('reload','--rp','0%');$('reload').style.display='block';$('tut').style.opacity=0;sfx.reload();if(zoomed)setZoom(false);
+  if(P.dead||w.melee||w.nomag||P.reloading>0||o.mag>=wMag(w)||o.res<=0)return;
+  P.reloading=w.rel;P.burstLeft=0;setS('reload','--rp','0%');$('reload').style.display='block';$('reload').firstChild.textContent='リロード中';$('tut').style.opacity=0;sfx.reload();if(zoomed)setZoom(false);
 }
 function finishReload(){
   const w=curWeapon();const o=runAmmo[w.id];const need=wMag(w)-o.mag;
@@ -5666,8 +6544,8 @@ function openArmory(cat){audio();if(cat)arCat=cat;state='armory';$('lobby').clas
 $('arBack').onclick=()=>{$('armory').classList.add('hidden');toLobby();};
 function statRows(w){
   const dps=w.dmg*((w.rocket&&w.rocket.multi)||w.pel)*(w.burst||1);
-  const rg=w.melee?Math.min(1,w.range/4):w.cone?.3:w.kind==='sniper'||w.kind==='bow'?1:w.kind==='shotgun'?.35:.7;
-  return [['威力',Math.min(1,dps/220),Math.round(dps*wDmg(w)/w.dmg)],['連射',w.melee?Math.min(1,.3/w.rate):Math.min(1,.07/w.rate),Math.round(60/w.rate)+'/分'],['装弾',w.mag===Infinity?1:Math.min(1,w.mag/80),w.mag===Infinity?'∞':wMag(w)],['射程',rg,w.melee?w.range+'m':rg>=.9?'長':rg>=.6?'中':'短'],['機動',w.mob!=null?w.mob:MOB[w.cat],Math.round((w.mob!=null?w.mob:MOB[w.cat])*100)]];
+  const rg=w.melee?Math.min(1,w.range/4):w.cone?.3:w.kind==='sniper'||w.kind==='bow'?1:w.kind==='shotgun'&&w.pel>1?.35:.7;
+  return [['威力',Math.min(1,dps/220),Math.round(dps*wDmg(w)/w.dmg)],['連射',w.melee?Math.min(1,.3/w.rate):Math.min(1,.07/w.rate),Math.round(60/w.rate)+'/分'],['装弾',w.mag===Infinity?1:Math.min(1,w.mag/80),w.mag===Infinity?'∞':w.nomag?wMag(w)+'発':wMag(w)],['射程',rg,w.melee?w.range+'m':rg>=.9?'長':rg>=.6?'中':'短'],['機動',w.mob!=null?w.mob:MOB[w.cat],Math.round((w.mob!=null?w.mob:MOB[w.cat])*100)]];
 }
 function renderArmory(){
   $('aCoins').textContent=save.coins;
@@ -5705,13 +6583,13 @@ function renderArmory(){
     const st=document.createElement('div');st.className='stats';
     statRows(w).forEach(([l,v,n])=>{const a=document.createElement('label');a.textContent=l;const sp=document.createElement('span');const ii=document.createElement('i');ii.style.width=Math.round(Math.max(.06,v)*100)+'%';sp.appendChild(ii);st.appendChild(a);st.appendChild(sp);const nv=document.createElement('b');nv.textContent=n;st.appendChild(nv);});
     det.appendChild(st);
-    const info=document.createElement('p');const pm=(w.rocket&&w.rocket.multi)||w.pel;info.textContent='ダメージ '+Math.round(wDmg(w))+(pm>1?'×'+pm:'')+(w.burst?'×'+w.burst+'連':'')+(w.mag!==Infinity?'　装弾 '+wMag(w):'')+(own<MAXLV?'　→ 強化後 ダメージ '+Math.round(w.dmg*lvMult(own+1))+(w.mag!==Infinity?'・装弾 '+Math.round(w.mag*(1+own*0.15)):''):'');det.appendChild(info);
+    const info=document.createElement('p');const pm=(w.rocket&&w.rocket.multi)||w.pel;info.textContent='ダメージ '+Math.round(wDmg(w))+(pm>1?'×'+pm:'')+(w.burst?'×'+w.burst+'連':'')+(w.mag!==Infinity?(w.nomag?'　所持弾 ':'　装弾 ')+wMag(w):'')+(w.nomag?'　1発ごとに装填'+w.rel+'秒':'')+(own<MAXLV?'　→ 強化後 ダメージ '+Math.round(w.dmg*lvMult(own+1))+(w.mag!==Infinity?(w.nomag?'・所持弾 ':'・装弾 ')+Math.round(w.mag*(1+own*0.15)):''):'');det.appendChild(info);
     const eq=document.createElement('button');eq.className='btn';const isEq=save.equipped[w.cat]===w.id;eq.textContent=isEq?'装備中':'装備する';eq.disabled=isEq;
     eq.onclick=()=>{save.equipped[w.cat]=w.id;persist();sfx.buy();toast(w.name+' を'+CATS[w.cat]+'枠に装備');renderArmory();};det.__acts.appendChild(eq);
     if(isEq&&w.cat!=='backup'&&w.cat!=='melee'){const un=document.createElement('button');un.className='btn alt';un.textContent='外す';un.onclick=()=>{delete save.equipped[w.cat];persist();renderArmory();};det.__acts.appendChild(un);}
     const up=document.createElement('button');up.className='btn gold';
     if(own>=MAXLV){up.textContent='最大レベル';up.disabled=true;}else{const cost=upCost(w,own);up.textContent='強化 Lv'+(own+1)+'（🪙'+cost+'）';up.disabled=save.coins<cost;
-      up.onclick=()=>{if(save.coins<cost)return;save.coins-=cost;save.owned[w.id]++;persist();sfx.levelup();toast(w.name+' Lv'+save.owned[w.id]+'！ 威力+20%'+(w.mag!==Infinity?'・装弾+15%':''));renderArmory();};}
+      up.onclick=()=>{if(save.coins<cost)return;save.coins-=cost;save.owned[w.id]++;persist();sfx.levelup();toast(w.name+' Lv'+save.owned[w.id]+'！ 威力+20%'+(w.mag!==Infinity?(w.nomag?'・所持弾+15%':'・装弾+15%'):''));renderArmory();};}
     det.__acts.appendChild(up);
   }
 }
@@ -5995,7 +6873,7 @@ function movePlayer(dt){
   const cl=(v,m)=>Math.max(-m,Math.min(m,v)),idt=1/Math.max(hitStop>0?dt/0.12:dt,1e-3);
   const dYaw=P.yaw-lastYaw,dPit=P.pitch-lastPitch;lastYaw=P.yaw;lastPitch=P.pitch;
   swayX+=(cl(dYaw*idt*0.01,0.05)-swayX)*Math.min(1,10*dt);swayY+=(cl(-dPit*idt*0.01,0.04)-swayY)*Math.min(1,10*dt);
-  const cw=WEAPONS[curW],rp=P.reloading>0&&cw.rel?Math.sin(Math.min(1,1-P.reloading/cw.rel)*Math.PI):0;
+  const cw=WEAPONS[curW],nmo=cw.nomag&&runAmmo[cw.id],rp=P.reloading>0&&cw.rel?Math.sin(Math.min(1,1-P.reloading/cw.rel)*Math.PI):nmo&&nmo.rt>0?Math.min(1,(cw.rel-nmo.rt)*4,nmo.rt*2.5)*0.15:0;
   gunRoot.position.x=Math.cos(P.bob)*0.012+swayX;
   gunRoot.position.y+=(Math.abs(Math.sin(P.bob))*-0.015+swayY-rp*0.12-P.land*0.6-gunRoot.position.y)*Math.min(1,10*dt);
   const twm=cw.twin?gunModels[cw.id]:null,twq=twm&&twm.tw;// twin: each gun kicks on its own (P.twK) and rolls mirrored on reload
@@ -6259,7 +7137,7 @@ function botPickW(en,d){let best=en.cw,bs=-1e9;
       if(w.pel>1)s+=d<7?28:d>14?-26:0;
       if(w.rocket||w.lob||w.hole)s+=d>6&&d<24?4:-40;
       if(w.cone)s+=d<6?34:-60;
-      if(a.mag<=0)s-=14;}
+      if(a.mag<=0)s-=14;if(w.nomag&&a.rt>0)s-=24;}
     if(w===en.cw)s+=6;if(s>bs){bs=s;best=w;}}
   return best;}
 function botPref(w){return w.melee?1.2:w.cone?4:w.pel>1?5:(w.kind==='sniper'||w.kind==='bow')?20:(w.rocket||w.lob||w.hole)?12:10;}
@@ -6280,7 +7158,7 @@ function botFire(en,w,t,dist){
   const sk=en.sk,sid=en.sid,o=botMuzzle(en,bO);tgtPos(t,bAim);bAim.y+=t===P?1.1:1.2;
   {const e=bEnd.set(en.g.position.x,en.y+1.62,en.g.position.z);if(!lineOfSight(e,o))o.copy(e);}// v5.4 nav: the muzzle (0.37 right, ~1.2 ahead) can poke through a wall / door jamb / window edge / crate the eye sees past: ~5% of bot shots on the new maps started inside a wall (wasted, rockets blew up in the bot's face) and ~1% from beyond it (hit targets through the wall). Fire those from the eye
   if(t===P&&sk.react<0.4){bAim.x+=P.vel.x*dist/70;bAim.z+=P.vel.z*dist/70;}
-  const dmg=w.dmg*sk.dmg;en.prot=0;en.firedT=0;const nf=ngHost()?[]:null;// online host: the shot goes out as an 'f' event
+  const dmg=w.burst?Math.min(w.dmg*sk.dmg,85/w.burst):w.dmg*sk.dmg;en.prot=0;en.firedT=0;const nf=ngHost()?[]:null;/* a bot burst deals at most 85 in total per trigger (hard sougetsu 56x2 one-shot a full-HP player through the per-hit cap) */// online host: the shot goes out as an 'f' event
   if(en.cwm&&en.cwm.flash&&!w.cone){en.cwm.flash.visible=true;en.cwm.flash.rotation.z=Math.random()*3;en.flashT=0.05;}
   const pd=Math.hypot(P.pos.x-en.g.position.x,P.pos.z-en.g.position.z);if(botSnd<=0&&pd<40&&!w.cone){sfx.enemyShot(pd);botSnd=0.05;}
   const err=sk.aim*en.skv*(1+(en.seeT<sk.react+0.5?0.8:0)+(en.moving?0.25:0)+(t!==P?-0.2:0));
@@ -6303,11 +7181,12 @@ function botFire(en,w,t,dist){
     if(meAlive()&&hostileId(sid,0))tryHit(P,P.pos.x,P.pos.y,P.pos.z);
     for(const b of enemies){if(b===en||b.dead||b.decor||!hostileId(sid,b.sid))continue;tryHit(b,b.g.position.x,b.y,b.g.position.z);}
     if(nf)ngFire(sid,w.id,o,[]);return;}
+  let nmL=85;const nmK=w.nomag?Math.min(1,85/Math.max(1,dmg*w.pel)):1;// nomag: a whole shot deals at most 85 to a player
   for(let p=0;p<w.pel;p++){// hitscan bullets: aim error is shared, the weapon's own spread is per pellet
     const d=bD2.copy(bD),s=w.spr||0;if(s){d.x+=(Math.random()-.5)*2*s;d.y+=(Math.random()-.5)*2*s;d.z+=(Math.random()-.5)*2*s;d.normalize();}
     if(w.bounce){botBounce(en,w,o,d,dmg,p===0?nf:null,p<3);continue;}
     const wallD=rayBlock(o,d,110);const hits=botRay(en,o,d,wallD);let end=null,left=w.pierce||1;
-    for(const h of hits){const pt=tmpC.copy(o).addScaledVector(d,h.t);botHurt(en,h.e,dmg,h.head,pt,w);end=bEnd.copy(pt);if(--left<=0)break;}
+    for(const h of hits){const pt=tmpC.copy(o).addScaledVector(d,h.t);if(w.nomag&&(h.e===P||h.e.human)){const q=Math.min(nmL,dmg*nmK*(h.head?1.5:1));nmL-=q;if(q>0.01)botHurt(en,h.e,h.head?q/1.5:q,h.head,pt,w);}else botHurt(en,h.e,dmg,h.head,pt,w);end=bEnd.copy(pt);if(--left<=0)break;}
     if(!end)end=bEnd.copy(o).addScaledVector(d,wallD);
     if(w.expl&&(hits.length||wallD<110))explode(end.clone(),w.expl.d*sk.dmg,w.expl.r,false,true,1,undefined,sid,w.id);
     else if(!hits.length&&wallD<110&&p===0)impactFx(end,w.tracer||0xffee88,0.25);
@@ -6385,6 +7264,7 @@ function updBots(dt){
     // weapon choice (re-evaluated about once a second, or right away when the current one is dry)
     en.wT-=dt;{const a=en.ammo[w.id];if(en.wT<=0||(!w.melee&&a.mag<=0&&a.res<=0)){en.wT=0.8+Math.random()*0.5;const nw=botPickW(en,tg?dist:20);if(nw!==w){botEquip(en,nw.id);en.cool=Math.max(en.cool,0.35);}}}
     const cw=en.cw,am=en.ammo[cw.id];
+    if(en.wl)for(const ww of en.wl)if(ww.nomag){const a=en.ammo[ww.id];if(a&&a.rt>0)a.rt-=dt;}
     if(en.rel>0){en.rel-=dt;if(en.rel<=0){const need=cw.mag-am.mag,take=am.res===Infinity?need:Math.min(need,am.res);am.mag+=take;if(am.res!==Infinity)am.res-=take;}}
     else if(!cw.melee&&am.mag<cw.mag&&am.res>0&&(am.mag<=0||(!los&&en.seeT<=0&&am.mag<cw.mag*0.5)))en.rel=cw.rel*1.15;
     // movement goal: health when hurt, else the target (engage when it is visible and in range), else roam
@@ -6469,11 +7349,11 @@ function updBots(dt){
     en.cool-=dt;if(en.fireOn>0){en.fireOn-=dt;if(en.fireOn<=0)en.firePause=0.25+Math.random()*0.45;}else if(en.firePause>0)en.firePause-=dt;
     if(en.burstLeft>0){en.burstT-=dt;if(en.burstT<=0&&am.mag>0&&tg){en.burstT=0.065;en.burstLeft--;am.mag--;botFire(en,cw,tg,dist);}else if(am.mag<=0||!tg)en.burstLeft=0;}
     if(en.swing>0){en.swing-=dt;if(en.mhit>0&&(en.mhit-=dt)<=0)botMelee(en,cw);}
-    const ready=tg&&los&&en.seeT>=sk.react&&en.cool<=0&&en.rel<=0&&en.swing<=0&&en.burstLeft<=0&&face<(cw.melee?0.6:0.3)&&dist<botRange(cw);
+    const ready=tg&&los&&en.seeT>=sk.react&&en.cool<=0&&en.rel<=0&&!(cw.nomag&&am&&am.rt>0)&&en.swing<=0&&en.burstLeft<=0&&face<(cw.melee?0.6:0.3)&&dist<botRange(cw);
     if(ready){
       if(cw.melee){if(Math.abs(ty-en.y)<1.9){const T=melT(cw);en.swing=en.swingT=T;en.mhit=T*melSty(cw).se;en.cool=cw.rate*sk.rate+0.1;en.prot=0;en.firedT=0;if(ngHost())ngFire(en.sid,cw.id,g.position,[]);}}
       else if(am.mag>0){if(cw.auto&&en.fireOn<=0&&en.firePause<=0)en.fireOn=0.45+Math.random()*0.8;
-        if(!cw.auto||en.fireOn>0){am.mag--;botFire(en,cw,tg,dist);en.cool=cw.rate*sk.rate*(cw.auto?1:1+Math.random()*0.35);if(cw.burst){en.burstLeft=cw.burst-1;en.burstT=0.065;}}}}
+        if(!cw.auto||en.fireOn>0){am.mag--;botFire(en,cw,tg,dist);if(cw.nomag){am.rt=cw.rel;en.cool=0.4;}else en.cool=cw.rate*sk.rate*(cw.auto?1:1+Math.random()*0.35);if(cw.burst){en.burstLeft=cw.burst-1;en.burstT=0.065;}}}}
     botPoseUI(en,dt,i,moved,speed,mv);
   }
 }
@@ -6570,15 +7450,16 @@ function ngPuppetSpawn(s,x,z){const e=spawnBot(s,x,z);if(!e)return null;e.net=tr
 // ---- state messages ----
 function netSnapshot(seq){if(!ngHost()||!ngLive())return null;const r=[];
   for(let i=0;i<MP.slots.length;i++){const s=MP.slots[i];
-    if(i===0){r.push(ngQ(P.pos.x),ngQ(P.pos.y),ngQ(P.pos.z),Math.round((P.yaw+Math.PI)*1000),Math.round(P.pitch*1000),curW,(P.dead?0:1)|(P.spawnProt>0?2:0)|(P.reloading>0?4:0)|(Math.hypot(P.vel.x,P.vel.z)>0.5?8:0)|(zoomed?16:0),Math.ceil(Math.max(0,P.hp)),Math.ceil(P.armor));continue;}
+    if(i===0){r.push(ngQ(P.pos.x),ngQ(P.pos.y),ngQ(P.pos.z),Math.round((P.yaw+Math.PI)*1000),Math.round(P.pitch*1000),curW,(P.dead?0:1)|(P.spawnProt>0?2:0)|(P.reloading>0||nmBusy()?4:0)|(Math.hypot(P.vel.x,P.vel.z)>0.5?8:0)|(zoomed?16:0),Math.ceil(Math.max(0,P.hp)),Math.ceil(P.armor));continue;}
     const e=s.ent;if(!e){r.push(0,0,0,0,0,0,0,0,0);continue;}const L=e.human&&e.nlast&&!e.dead?e.nlast:null;
     r.push(ngQ(L?L.x:e.g.position.x),ngQ(L?L.y:e.y),ngQ(L?L.z:e.g.position.z),Math.round((L?L.yaw:e.g.rotation.y)*1000),Math.round((L?L.pitch:e.pitch)*1000),WEAPONS.indexOf(e.cw),
       (e.dead?0:1)|(e.prot>0?2:0)|(e.rel>0?4:0)|(e.moving?8:0)|(L&&L.zoom?16:0),Math.ceil(Math.max(0,e.hp)),Math.ceil(e.armor||0));}
   return ['s',seq|0,Math.max(0,Math.round(MP.timeLeft*10)),MP.teamK[0],MP.teamK[1],r];}
 // flags: 1 alive, 2 spawn protection, 4 reloading, 8 moving, 16 zoom, 32 wants ammo (lets the host hand out ammo boxes)
 function netMyState(seq){if(!ngCli()||!ngLive())return null;let need=P.grenades<P.grenMax;
-  for(const id in runAmmo){const w=W(id),o=runAmmo[id];if(w&&o.res!==Infinity&&o.res<w.res){need=true;break;}}
-  return ['c',seq|0,ngQ(P.pos.x),ngQ(P.pos.y),ngQ(P.pos.z),Math.round((P.yaw+Math.PI)*1000),Math.round(P.pitch*1000),curW,(P.dead?0:1)|(P.spawnProt>0?2:0)|(P.reloading>0?4:0)|(Math.hypot(P.vel.x,P.vel.z)>0.5?8:0)|(zoomed?16:0)|(need?32:0)];}
+  for(const id in runAmmo){const w=W(id),o=runAmmo[id];if(w&&(w.nomag?o.mag<wMag(w):o.res!==Infinity&&o.res<w.res)){need=true;break;}}
+  return ['c',seq|0,ngQ(P.pos.x),ngQ(P.pos.y),ngQ(P.pos.z),Math.round((P.yaw+Math.PI)*1000),Math.round(P.pitch*1000),curW,(P.dead?0:1)|(P.spawnProt>0?2:0)|(P.reloading>0||nmBusy()?4:0)|(Math.hypot(P.vel.x,P.vel.z)>0.5?8:0)|(zoomed?16:0)|(need?32:0)];}
+function nmBusy(){const w=curWeapon(),o=runAmmo[w.id];return !!(w.nomag&&o&&o.rt>0);}
 function netOnSnap(m){if(!ngCli()||!Array.isArray(m)||!ngLive())return;
   const tl=+m[2];if(Number.isFinite(tl))MP.timeLeft=tl/10;
   if(MP.mode==='tdm'){const a=m[3]|0,b=m[4]|0;if(a!==MP.teamK[0]||b!==MP.teamK[1]){MP.teamK=[a,b];updScoreHUD();}}
@@ -6660,6 +7541,7 @@ function netValidateHit(g,ev){const bad=r=>{console.warn('[net] hit from '+g+' r
   if(!hostileId(g,vn))return bad('friendly');
   if(Math.hypot(vp.x-a.g.position.x,vp.z-a.g.position.z,vy-a.y)>125)return bad('range');
   const lm=lvMult((s.lv&&s.lv[wid])||1),base=w?Math.max(w.dmg*lm,w.expl?w.expl.d*lm:0):150;if(dmg>2.2*base+5)return bad('damage');
+  if(w&&w.nomag){const T=s._nmH||(s._nmH={}),q=T[wid]||(T[wid]={t:-1e9,n:0}),tn=performance.now();if(tn-q.t>=w.rel*750){q.t=tn;q.n=0;}else if(tn-q.t>500||q.n>=w.pel)return bad('nomag rate');q.n++;}
   const now=performance.now(),win=a.nWin||(a.nWin=[]);while(win.length&&now-win[0][0]>1000)win.shift();let sum=dmg;for(const q of win)sum+=q[1];
   if(sum>ngDpsCap(s))return bad('dps');win.push([now,dmg]);return true;}
 function ngApplyHit(g,ev){if(!netValidateHit(g,ev))return;
@@ -6726,7 +7608,7 @@ function ngOnPk(ev){const k=pickups[ev[1]|0];if(!k||!k.fixed)return;
   k.active=false;k.m.visible=false;k.cd=20;if(ev[3]===ngMe()&&!P.dead)ngTakeSelf(k);}
 function ngTakeSelf(k){// HP / armor numbers come from the host; ammo is ours
   if(k.kind==='hp'){sfx.heal();pkPop('HP +35','#ff8a80');}else if(k.kind==='armor'){sfx.armor();pkPop('アーマー +50','#8fd0ff');}
-  else if(k.kind==='ammo'){for(const id in runAmmo){const w=W(id),o=runAmmo[id];if(w&&o.res!==Infinity&&o.res<w.res)o.res=w.res;}if(P.grenades<P.grenMax)P.grenades++;sfx.reload();pkPop('弾薬補充','#9dff6e');}
+  else if(k.kind==='ammo'){for(const id in runAmmo){const w=W(id),o=runAmmo[id];if(w&&w.nomag){if(o.mag<wMag(w))o.mag=wMag(w);}else if(w&&o.res!==Infinity&&o.res<w.res)o.res=w.res;}if(P.grenades<P.grenMax)P.grenades++;sfx.reload();pkPop('弾薬補充','#9dff6e');}
   updHUD();}
 // ---- score / end / leaving ----
 function ngScores(){const a=[];for(const s of MP.slots)a.push(s.kills|0,s.deaths|0,s.score|0);return a;}
@@ -6912,7 +7794,7 @@ function netAccept(c,gen){const now=performance.now();
 function netOkFire(g,ev,now){ev[1]=g.nid;const s=MP.slots[g.nid],id=ev[2],w=id==='grenade'?null:W(id);
   if(id!=='grenade'&&(!w||!s||!s.loadout||!CAT_ORDER.some(c=>s.loadout[c]===id)))return false;
   if(Array.isArray(ev[6]))ev[6]=ev[6].slice(0,w&&w.rocket?3*Math.min(6,w.rocket.multi||1):w&&w.bounce?3*Math.min(BN_MAX,w.bounce+1):9);
-  const k=w?'ft':'gt',cost=w?Math.min(500,Math.max(15,500*(w.rate||0.1)/(w.burst||1))):300,nf=Math.max(g[k]||0,now-600)+cost;if(nf>now)return false;g[k]=nf;return true;}// guns capped at 500 so slow weapons (blackhole, doom, amrifle) still fit the reserve; grenades have their own bucket
+  const k=w?'ft':'gt',cost=w?Math.min(500,Math.max(15,500*(w.rate||0.1)/(w.burst||1))):300,nf=Math.max(g[k]||0,now-600)+cost;if(nf>now)return false;if(w&&w.nomag){const m=g.nmF||(g.nmF={});if(now-(m[id]||-1e9)<w.rel*750)return false;m[id]=now;}g[k]=nf;return true;}// guns capped at 500 so slow weapons (blackhole, doom, amrifle) still fit the reserve; grenades have their own bucket
 function netByeClose(g,r){netSend(g.conn,{t:'bye',r});setTimeout(()=>netDropGuest(g,r),400);}
 function netDropGuest(g,why){if(!g||g.gone)return;g.gone=true;clearTimeout(g.helloT);
   NET.pend=NET.pend.filter(x=>x!==g);const had=NET.guests.includes(g);NET.guests=NET.guests.filter(x=>x!==g);try{g.conn.close();}catch(e){}
@@ -7068,11 +7950,13 @@ function simStep(dt,rdt,now){
     if(P.grenades<P.grenMax){P.grenTimer+=dt;if(P.grenTimer>=P.grenRate){P.grenTimer=0;P.grenades++;updHUD();}}else P.grenTimer=0;
     setS('bGren','--g',(P.grenades>=P.grenMax?100:Math.floor(P.grenTimer/P.grenRate*100))+'%');
     if(P.reloading>0){P.reloading-=dt;if(P.reloading<=0){P.reloading=0;finishReload();}}
+    nmTick(dt);
     const w=curWeapon(),o=runAmmo[w.id];if(P.reloading>0&&w.rel)setS('reload','--rp',Math.max(0,Math.min(100,Math.round((1-P.reloading/w.rel)*100)))+'%');
+    if(w.nomag&&P.reloading<=0){const e=$('reload');if(o.rt>0&&!P.dead){if(e.style.display!=='block')e.style.display='block';const s='装填中 '+o.rt.toFixed(1)+'s';if(e.firstChild.textContent!==s)e.firstChild.textContent=s;setS('reload','--rp',Math.round((1-o.rt/w.rel)*100)+'%');}else if(e.style.display==='block')e.style.display='none';}
     if(P.burstLeft>0){P.burstT-=dt;if(P.burstT<=0){P.burstT=0.065;fireOnce(w);}}
     if(!w.melee&&o.mag===0&&o.res>0&&P.reloading<=0&&P.cool<=0&&P.burstLeft<=0)startReload();
     if(fireHeld&&(w.auto||touchUI||w.melee))tryShoot();
-    setS('cross','--sp',Math.round(3+(w.melee?3:(w.spr||0.004)*(P.onGround||w.spr===0?1:1.7)*260))+'px');setS('cross','opacity',P.reloading>0?'0.35':'1');
+    setS('cross','--sp',Math.round(3+(w.melee?3:(w.spr||0.004)*(P.onGround||w.spr===0?1:1.7)*260))+'px');setS('cross','opacity',P.reloading>0||(w.nomag&&o.rt>0)?'0.35':'1');
     tickMatch(dt);
     if(state==='play')(typeof updBots==='function'?updBots:updEnemies)(dt);
     updProjectiles(dt);updShocks(dt);phxUpd(dt);updPickups(dt);

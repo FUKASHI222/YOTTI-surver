@@ -1890,7 +1890,7 @@ const WEAPONS=[
  // part weapons: never come out of the gacha as weapons; collect PART_NEED parts (dropped by gacha pulls) and craft them in the hangar
  {id:'prism',cat:'primary',rar:5,part:1,name:'プリズムブラスター',kind:'rifle',dmg:28,rate:.1,mag:45,res:225,rel:1.4,spr:.018,auto:1,pierce:3,chain:1,color:0xe8f4ff,snd:700,snd2:6000,len:.6,tracer:0x9dfcff,desc:'虹色の光弾が敵を3体まで貫き、電撃が連鎖する。'},
  {id:'phoenix',cat:'melee',rar:5,part:1,name:'不死鳥の剣',kind:'blade',bl:.9,dmg:190,rate:.56,range:3.5,wide:1,burn:1,steal:.08,wave:1,color:0xff7a1a,desc:'重く振り下ろすと、壁に当たるまで地面を走る炎の衝撃波を放つ。敵を燃やし、与ダメージの一部を回復。'},
- {id:'meteor',cat:'sniper',rar:5,part:1,name:'メテオスナイパー',kind:'sniper',dmg:280,rate:1.05,mag:5,res:25,rel:2.2,spr:.001,pierce:99,zoom:1,expl:{r:3,d:120},color:0x5a2a12,snd:200,snd2:7000,len:.88,tracer:0xff9a3a,kb:.5,desc:'一直線に貫き、着弾点に隕石の大爆発を起こす。'},
+ {id:'meteor',cat:'sniper',rar:5,part:1,name:'メテオスナイパー',kind:'sniper',dmg:280,rate:1.05,mag:5,res:25,rel:2.2,spr:.001,pierce:99,zoom:1,expl:{r:3,d:120},rain:{n:15,r:7,d:100,er:2.5},color:0x5a2a12,snd:200,snd2:7000,len:.88,tracer:0xff9a3a,kb:.5,desc:'一直線に貫き、着弾点に大爆発。さらに周囲半径7マスに隕石が15個降り注ぐ（1個100ダメージ・半径2.5マス）。'},
  {id:'titan',cat:'heavy',rar:5,part:1,name:'タイタンガトリング',kind:'minigun',dmg:20,rate:.045,mag:150,res:450,rel:2.6,spr:.045,auto:1,slow:1,color:0x2b3a55,snd:340,len:.75,tracer:0x7fd8ff,desc:'凍気弾の超弾幕。当てた敵をスロウにする。'},
  {id:'csmg',cat:'primary',rar:0,name:'コンパクトSMG',kind:'smg',dmg:12,rate:.07,mag:32,res:192,rel:1.2,spr:.05,auto:1,color:0x5a6b7a,snd:680,len:.42,desc:'小型で取り回しの良いSMG。リロードが速いが遠距離は苦手。'},
  {id:'dbarrel',cat:'primary',rar:0,name:'ダブルバレル',kind:'shotgun',dmg:11,pel:10,rate:.3,mag:2,res:30,rel:2,spr:.12,color:0x8b5a2b,snd:150,snd2:1000,len:.55,kb:.1,desc:'2連発の散弾銃。至近距離の2発は強烈だが装弾は2発だけ。'},
@@ -5518,7 +5518,7 @@ const holes=[],lobs=[];
 function clearWorld(){
   enemies.slice().forEach(removeEnemy);enemies.length=0;hitTargets.length=0;aliveCount=0;
   for(const arr of [eBullets,rockets,grenades,lobs,holes]){arr.forEach(b=>scene.remove(b.m));arr.length=0;}
-  shocks.forEach(s=>{scene.remove(s.m);s.m.material.dispose();});shocks.length=0;hitStop=0;phxClear();boltClear();
+  shocks.forEach(s=>{scene.remove(s.m);s.m.material.dispose();});shocks.length=0;hitStop=0;phxClear();boltClear();metClear();
   for(const s of MP.slots){s.ent=null;s.respawnT=0;}
   $('deathOv').classList.add('hidden');showBoard(false);gunRoot.visible=true;
   pickups.forEach(p=>scene.remove(p.m));pickups.length=0;particles.forEach(p=>partFree.push(p));particles.length=0;partIM.count=0;tracerPool.forEach(t=>{t.life=0;t.l.visible=false;});impPool.forEach(f=>{f.life=0;f.m.visible=false;});ringPool.forEach(f=>{f.life=0;f.m.visible=false;});boomT=0;boomLight.intensity=0;
@@ -5672,6 +5672,36 @@ function boltUpd(dt){for(const b of bolts){if(!b.on)continue;const d0=b.d;let d1
   if(stop>=0){impactFx(boltI,0xffffff,0.3*b.bs);boltEnd(b);continue;}
   if(d1>=b.T-1e-4){const e=b.E[b.n-1];if(b.Wf[b.n-1])bounceSpark(e,b.col,b.bs);else impactFx(e,b.col,0.3,0.14);boltEnd(b);continue;}
   boltHead(b);}}
+/* meteor rain (w.rain={n,r,d,er}): n meteors on seeded random points of a radius-r disc around the shot's end point; each lands as a radius-er small blast of d through explode (falloff, kill credit, teams, spawn protection, never the shooter). Remote copies replay the same seed as visuals only (cos) */
+const MET_FALL=0.5,MET_MAX=45,MET_FC=[0xff7b00,0xffd23f,0xff4a1a],mets=[],metO=new THREE.Object3D(),metV=new V3(),metW=new V3();let metSnd=0,metSeq=0,metN=0;
+const metIM=[[0xc2381a,1,0.62],[0xffd23f,1,0.5],[0xff7b00,0.3,1],[0xff9a3a,0.5,1]].map(q=>{const mat=q[1]<1?new THREE.MeshBasicMaterial({color:q[0],transparent:true,opacity:q[1],depthWrite:false}):new THREE.MeshBasicMaterial({color:q[0]});
+  const m=new THREE.InstancedMesh(unitBox,mat,MET_MAX);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.count=0;m.visible=false;scene.add(m);return m;});
+function metRng(s){return()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
+function metGet(){let best=null,bk=-1;for(const m of mets){if(!m.on)return m;const k=(m.t>0?2:0)+(m.cos?1:0);if(k>bk||(k===bk&&m.seq<best.seq)){bk=k;best=m;}}
+  if(mets.length<MET_MAX){const m={on:false,seq:0};mets.push(m);return m;}best.on=false;return best;}
+// lays the rain around (cx,cy,cz); every rnd() call happens before metGet so a dropped meteor never shifts the others' sequence
+function metRain(w,cx,cy,cz,seed,by,cos,dmg){const R=w.rain,rnd=metRng(seed|0),y0=cy+3;
+  for(let i=0;i<R.n;i++){const a=rnd()*6.283185,rr=R.r*Math.sqrt(rnd()),h=14+4*rnd(),sa=rnd()*6.283185,sl=1.5+2*rnd(),dl=0.2+0.8*rnd(),rs=rnd()*6;
+    const x=Math.max(0.5,Math.min(N-0.5,cx+Math.cos(a)*rr)),z=Math.max(0.5,Math.min(N-0.5,cz+Math.sin(a)*rr)),fy=floorAt(x,z,y0),ty=fy>=99?0:fy,m=metGet();
+    m.on=true;m.cos=!!cos;m.by=by;m.dmg=dmg;m.w=w;m.t=dl;m.f=0;m.pt=0;m.rs=rs;m.seq=++metSeq;m.tx=x;m.ty=ty;m.tz=z;m.sx=x+Math.cos(sa)*sl;m.sy=ty+h;m.sz=z+Math.sin(sa)*sl;
+    const L=Math.hypot(m.tx-m.sx,m.ty-m.sy,m.tz-m.sz)||1;m.dx=(m.tx-m.sx)/L;m.dy=(m.ty-m.sy)/L;m.dz=(m.tz-m.sz)/L;}}
+function metLand(m){const w=m.w;metV.set(m.tx,m.ty+1,m.tz);/* blast centre at body height: a direct hit takes the full d (explode measures to the body centre) */explode(metV,m.dmg,w.rain.er,!m.cos,true,1,w.tracer||0xff9a3a,m.by,w.id,m.cos,1);}
+// landing visuals (explode's rn branch; drawn on the ground, 0.95 below the blast centre): flash, fireball, ring, sparks + debris, a short light flash, one rate-limited quiet impact sound
+function metFx(c,r,col){const p=metW.set(c.x,c.y-0.95,c.z);impactFx(p,0xffffff,0.9,0.14);impactFx(p,col,r*0.8,0.3);ringFx(p,col,r*1.15,0.32);
+  if(particles.length<PMAX*0.75){const nf=touchUI?5:9;for(let i=0;i<nf;i++){const a=Math.random()*6.283,s=3+Math.random()*4;spawnPart(p,MET_FC[i%3],0.09+Math.random()*0.1,Math.cos(a)*s,2+Math.random()*4,Math.sin(a)*s,0.3+Math.random()*0.3,true);}burst(p,0x5a3a2a,touchUI?2:4,6,0.09);}
+  if(boomT<0.12){boomLight.color.setHex(col);boomLight.position.set(p.x,p.y+0.8,p.z);boomLight.distance=r*4;boomI=2.2;boomT=boomMax=0.18;boomLight.intensity=boomI;}
+  if(metSnd<=0){const pd=Math.hypot(p.x-P.pos.x,p.z-P.pos.z),v=Math.max(0.12,1-pd/50);if(pd<60){metSnd=0.11;beep('',600,0,0.3,0.24*v,true);beep('sine',120,40,0.26,0.18*v);}}}
+function metUpd(dt){if(metSnd>0)metSnd-=dt;let n=0;const pe=particles.length<PMAX*0.55;
+  for(const m of mets){if(!m.on)continue;if(m.t>0){m.t-=dt;if(m.t>0)continue;}
+    m.f+=dt/MET_FALL;if(m.f>=1){m.on=false;metLand(m);continue;}
+    const k=m.f,e=k*(0.6+0.4*k),x=m.sx+(m.tx-m.sx)*e,y=m.sy+(m.ty-m.sy)*e+0.35,z=m.sz+(m.tz-m.sz)*e,qx=x-camera.position.x,qy=y-camera.position.y,qz=z-camera.position.z;if(qx*qx+qy*qy+qz*qz<6.25)continue;
+    metO.position.set(x,y,z);metO.rotation.set(m.rs+k*7,m.rs*1.7+k*5,0);metO.scale.setScalar(0.62);metO.updateMatrix();metIM[0].setMatrixAt(n,metO.matrix);
+    metO.rotation.set(m.rs+0.79+k*7,m.rs*1.7+0.79+k*5,0.4);metO.scale.setScalar(0.5);metO.updateMatrix();metIM[1].setMatrixAt(n,metO.matrix);
+    metO.scale.setScalar(1.05+0.15*Math.sin(m.rs*9+k*45));metO.updateMatrix();metIM[2].setMatrixAt(n,metO.matrix);
+    metO.lookAt(m.tx,m.ty+0.35,m.tz);metO.position.set(x-m.dx*1.4,y-m.dy*1.4,z-m.dz*1.4);metO.scale.set(0.34,0.34,2.8);metO.updateMatrix();metIM[3].setMatrixAt(n,metO.matrix);n++;
+    if(pe&&(m.pt-=dt)<=0){m.pt=0.045;metV.set(x-m.dx*0.6,y-m.dy*0.6,z-m.dz*0.6);spawnPart(metV,MET_FC[(m.seq+n)%3],0.13+Math.random()*0.1,(Math.random()-.5)*1.5,0.5+Math.random(),(Math.random()-.5)*1.5,0.22+Math.random()*0.12,true);}}
+  if(n||metN){for(const im of metIM){im.count=n;im.visible=n>0;im.instanceMatrix.needsUpdate=true;}metN=n;}}
+function metClear(){for(const m of mets)m.on=false;metN=0;for(const im of metIM){im.count=0;im.visible=false;}}
 const rayCand=[];
 function rayTargets(o,d,far){rayCand.length=0;
   for(const en of enemies){if(!foe(en))continue;const s=en.t.size*(en.elite?1.15:1),R=1.5*s;
@@ -5737,7 +5767,7 @@ function fireOnce(w){
     for(let i=0;i<2;i++){const sp=8+Math.random()*4;spawnPart(tipV,Math.random()<.5?(w.tracer||0xff7b00):(w.tracer?0xffffff:0xffd23f),0.12,camD.x*sp+(Math.random()-.5)*2,camD.y*sp+(Math.random()-.5)*2+1,camD.z*sp+(Math.random()-.5)*2,0.35,true);}
     if(any){hitMark(killed);}
   } else {
-    P.shots++;let anyHit=false,killed=false;const spread=(w.spr||0)*wModStats(w).acc*(zoomed?0.15:1)*(P.onGround?1:1.7);
+    P.shots++;let anyHit=false,killed=false,rnSeed=0;const spread=(w.spr||0)*wModStats(w).acc*(zoomed?0.15:1)*(P.onGround?1:1.7);
     for(let p=0;p<w.pel;p++){
       const d=camD.clone();d.x+=(Math.random()-.5)*spread*2;d.y+=(Math.random()-.5)*spread*2;d.z+=(Math.random()-.5)*spread*2;d.normalize();
       if(w.bounce&&w.bspd){boltFire(w,d,p===0?nf:null);continue;}
@@ -5749,12 +5779,14 @@ function fireOnce(w){
       for(const h of hits){const en=h.object.userData.enemy;if(en.dead||en.decor||hitSeen.has(en))continue;hitSeen.add(en);hitAny=true;lastHit=h.point;
         const head=h.object.userData.head;const k=damageEnemy(en,wDmg(w)*(head?2:1),head,h.point,w.kb||0,w);anyHit=true;killed=killed||k;
         if(--pierceLeft<=0){end=h.point;break;}}
+      if(w.rain&&p===0){const inM=v=>v.x>=0&&v.x<=N&&v.z>=0&&v.z<=N;if(lastHit&&!inM(end))end=lastHit.clone();if(inM(end)){rnSeed=1+((Math.random()*2147483646)|0);metRain(w,ngQ(end.x)/100,ngQ(end.y)/100,ngQ(end.z)/100,rnSeed,0,false,w.rain.d*lvMult(wLv(w))*wModStats(w).dmg);}}
       if(w.expl&&(hitAny||wallD<110))explode((lastHit||end).clone(),w.expl.d*lvMult(wLv(w))*wModStats(w).dmg,w.expl.r,true,true,1,undefined,0,w.id);
       else if(!hitAny&&wallD<110){burst(end,0x9a9a9a,w.pel>1?1:3,2,0.07);if(w.pel<=1||Math.random()<.3){burst(end,fxc,w.pel>1?2:4,4,0.06);impactFx(end,fxc,w.pel>1?0.22:heavy?0.6:0.36);}}
       else if(hitAny&&(w.pel<=1||p===0))impactFx(end,0xffffff,heavy?0.5:0.3);
       if(nf&&p<3)nf.push(ngQ(end.x),ngQ(end.y),ngQ(end.z));
       tracer(tipV,end,w.tracer||0xffee88,w.kind==='sniper'?0.22:0,(w.kind==='sniper'||w.pierce>=99)?0.07:0);
     }
+    if(nf&&rnSeed)nf.push(rnSeed);
     if(anyHit){P.hits++;hitMark(killed);sfx.hit();}
   }
   if(nf)ngFire(ngMe(),w.id,camO,nf);
@@ -5845,10 +5877,10 @@ const _blO=new V3(),_blD=new V3();
 function solidP(p){return solidAt(Math.floor(p.x),Math.floor(p.y),Math.floor(p.z));}
 // blast line of sight: from just above the blast point, nudged up to 0.5 toward the target (the point can sit on or inside the struck block), so walls / roofs / slabs shield targets
 function blastLOS(p,x,y,z){_blO.set(p.x,p.y+0.2,p.z);_blD.set(x-_blO.x,y-_blO.y,z-_blO.z);let L=_blD.length();if(L<0.7)return true;_blD.divideScalar(L);const n=Math.min(0.5,L*0.5);_blO.addScaledVector(_blD,n);L-=n;return rayBlock(_blO,_blD,L)>=L-0.05;}
-function explode(pos,dmg,radius,fromPlayer,small,selfMul,col,by,wid,vis){if(selfMul===undefined)selfMul=1;if(by===undefined||by===null)by=fromPlayer?0:-1;
-  if(small){const sc=col||(wid&&W(wid)&&W(wid).tracer)||0xc77dff;beep('',1400,0,0.18,0.18,true);burst(pos,sc,8,5,0.12);impactFx(pos,sc,radius*0.7,0.2);ringFx(pos,sc,radius,0.25);}else{sfx.boom();boomFx(pos,radius,col);}
+function explode(pos,dmg,radius,fromPlayer,small,selfMul,col,by,wid,vis,rn){if(selfMul===undefined)selfMul=1;if(by===undefined||by===null)by=fromPlayer?0:-1;
+  if(rn)metFx(pos,radius,col||0xff9a3a);else if(small){const sc=col||(wid&&W(wid)&&W(wid).tracer)||0xc77dff;beep('',1400,0,0.18,0.18,true);burst(pos,sc,8,5,0.12);impactFx(pos,sc,radius*0.7,0.2);ringFx(pos,sc,radius,0.25);}else{sfx.boom();boomFx(pos,radius,col);}
   if(vis)return;// online: cosmetic copy of someone else's shot, effects only (the owner deals the damage)
-  let any=false;const wo=wid?{id:wid,bl:1}:null;
+  let any=false;const wo=wid?(rn?{id:wid,bl:1,rn:1}:{id:wid,bl:1}):null;
   for(const en of enemies){if(en.dead||en.decor||en.prot>0||en.sid===by||!hostileId(by,en.sid))continue;const c=tmpC.set(en.g.position.x,en.y+en.t.size,en.g.position.z);const d=c.distanceTo(pos);
     if(d<radius+0.3*en.t.size&&(blastLOS(pos,c.x,c.y,c.z)||blastLOS(pos,c.x,en.y+1.7*en.t.size,c.z)||blastLOS(pos,c.x,en.y+0.3,c.z))){const cc=c.clone();if(by>0&&en.human&&ngHost()){ngBlastHuman(en,pos,dmg,radius,small,selfMul,by,wid);continue;}damageEnemy(en,dmg*(1-Math.min(1,d/radius)*0.6),false,cc,0,wo,small,by);knock(en,cc.x-pos.x,cc.z-pos.z,small?0.15:0.7);any=true;}}
   if(any&&by===0)hitMark(false);
@@ -6143,7 +6175,7 @@ function endMatch(reason){
     if(NET.host&&reason!=='quit')ngE(['end',reason,MP.teamK[0],MP.teamK[1],ngScores()]);// CORE flushes it before netEndCheck
     if(reason==='quit'&&!NET.applying&&typeof netLeave==='function'){try{netLeave();}catch(e){console.error(e);}}// quitting leaves the room: host → bye host_left (guests' matches end), guest → its slot becomes a bot
     if(typeof NET!=='undefined'&&NET)NET.menu=false;}
-  MP.over=true;state='over';boltClear();fireHeld=false;resetTouch();if(document.pointerLockElement)document.exitPointerLock();setZoom(false);showBoard(false);$('deathOv').classList.add('hidden');gunRoot.visible=true;
+  MP.over=true;state='over';boltClear();metClear();fireHeld=false;resetTouch();if(document.pointerLockElement)document.exitPointerLock();setZoom(false);showBoard(false);$('deathOv').classList.add('hidden');gunRoot.visible=true;
   const me=MP.me(),M=modeById(MP.mode),quit=reason==='quit';
   const res=quit?-1:matchResult(),st=standings(),rank=st.indexOf(me)+1,k=me.kills,win=res===1,place=quit?0:Math.max(0,5-rank);
   const fm=!quit&&save.fmDay!==today();if(fm)save.fmDay=today();
@@ -7990,7 +8022,7 @@ function ngBlastHuman(en,pos,dmg,radius,small,selfMul,by,wid){const pc=ngBp.set(
   let pv=null;if(!small){const aw=ngBa.copy(pc).sub(pos);aw.y=0;if(aw.lengthSq()<1e-4)aw.set(1,0,0);aw.normalize();const k=9*(1-pd/radius)*Math.max(selfMul,0.35);pv={x:aw.x*k,y:6*(1-pd/radius*0.5),z:aw.z*k};}
   netHurtHuman(en,dmg*(small?0.7:0.6)*(1-pd/radius)*selfMul,false,by,wid,pos,pv);}
 // client: own hit on a puppet → 'h' (fx bits: 1 slow, 2 burn, 4 steal, 8 wave; modules: 16 burn, 32 slow, 64 vamp)
-function ngReportHit(en,dmg,head,point,kb,w,msp){const fx=(w&&w.slow?1:0)|(w&&w.burn&&w.dmg?2:0)|(w&&w.steal?4:0)|(w&&w.wv?8:0)|(msp?(msp.includes('burn')?16:0)|(msp.includes('slow')?32:0)|(msp.includes('vamp')?64:0):0);
+function ngReportHit(en,dmg,head,point,kb,w,msp){const fx=(w&&w.slow?1:0)|(w&&w.burn&&w.dmg?2:0)|(w&&w.steal?4:0)|(w&&w.wv?8:0)|(w&&w.rn?128:0)|(msp?(msp.includes('burn')?16:0)|(msp.includes('slow')?32:0)|(msp.includes('vamp')?64:0):0);
   ngE(['h',ngL(en.sid),Math.round(dmg*10)/10,head?1:0,(w&&w.id)||'',Math.round((kb||0)*100)/100,point?ngQ(point.x):0,point?ngQ(point.y):0,point?ngQ(point.z):0,fx]);}
 // host validation of a guest's hit report (deliberately loose; failures are dropped with a console warning)
 function ngDpsCap(s){if(s._dps)return s._dps;let m=0;
@@ -7999,6 +8031,13 @@ function ngDpsCap(s){if(s._dps)return s._dps;let m=0;
     const shot=(w.dmg*lm*(w.pel||1)*((w.rocket&&w.rocket.multi)||1)+(w.expl?w.expl.d*lm*(w.pel||1):0))*(1+0.6*(w.chain||0))*2;
     m=Math.max(m,shot*(w.burst||1)*multi/Math.max(0.05,w.rate||0.1));}
   return s._dps=3*m*MOD_MAXMUL*MOD_MAXMUL*1.3+400;}
+const RN_WIN=4000;
+function ngRnRec(s,now,a){const F=s._rnF||(s._rnF=[]);while(F.length&&now-F[0][0]>RN_WIN)F.shift();if(F.length<12)F.push([now,a[0]/100,a[1]/100,a[2]/100]);}
+function ngRnHit(s,vn,vp,dmg,R,lm){const now=performance.now(),F=s._rnF||[],cap=R.d*lm*MOD_MAXMUL;let nb=0,near=false;
+  for(const f of F)if(now-f[0]<RN_WIN){nb++;if(Math.hypot(vp.x-f[1],vp.z-f[3])<R.r+R.er+6)near=true;}
+  if(!nb)return 'rain time';if(!near)return 'rain pos';if(dmg>cap+5)return 'rain dmg';
+  const U=s._rnU||(s._rnU={}),u=U[vn]||(U[vn]=[]);while(u.length&&now-u[0][0]>RN_WIN)u.shift();let sum=dmg;for(const q of u)sum+=q[1];
+  if(sum>nb*R.n*cap+5)return 'rain budget';u.push([now,dmg]);return '';}
 function netValidateHit(g,ev){const bad=r=>{console.warn('[net] hit from '+g+' rejected: '+r,ev);return false;};
   const s=MP.slots[g];if(!s||s.isBot||g===0)return bad('slot');
   const vn=ev[1],dmg=ev[2],wid=ev[4];
@@ -8007,11 +8046,11 @@ function netValidateHit(g,ev){const bad=r=>{console.warn('[net] hit from '+g+' r
   if(!ngNums(ev,5,9))return bad('fields');
   if(typeof wid!=='string')return bad('wid');const w=wid==='grenade'?null:W(wid);if(wid!=='grenade'&&(!w||!ngHasW(s,wid)))return bad('weapon');
   if(w&&w.bspd&&!(performance.now()-(s._bsT||-1e9)<Math.max(6000,bnLen(w)/w.bspd*1000+3000)))return bad('bolt time');
-  const a=s.ent;if(!a||(a.dead&&!(w&&w.bspd)))return false;// shot from just before death: dropped quietly (a travelling bolt may land after its shooter died)
+  const rn=!!(w&&w.rain&&(ev[9]&128)),a=s.ent;if(!a||(a.dead&&!(w&&w.bspd)&&!rn))return false;// shot from just before death: dropped quietly (a travelling bolt may land after its shooter died)
   let vp,vy;if(vn===0){if(P.dead||P.spawnProt>0)return false;vp=P.pos;vy=P.pos.y;}else{const ve=MP.slots[vn].ent;if(!ve||ve.dead||ve.prot>0)return false;vp=ve.g.position;vy=ve.y;}
   if(!hostileId(g,vn))return bad('friendly');
-  if(Math.hypot(vp.x-a.g.position.x,vp.z-a.g.position.z,vy-a.y)>125)return bad('range');
-  const lm=lvMult((s.lv&&s.lv[wid])||1),base=w?Math.max(w.dmg*lm,w.expl?w.expl.d*lm:0):150;if(dmg>2.2*base*MOD_MAXMUL+5)return bad('damage');
+  if(Math.hypot(vp.x-a.g.position.x,vp.z-a.g.position.z,vy-a.y)>(rn?140:125))return bad('range');
+  const lm=lvMult((s.lv&&s.lv[wid])||1),base=w?Math.max(w.dmg*lm,w.expl?w.expl.d*lm:0):150;if(rn){const r=ngRnHit(s,vn,vp,dmg,w.rain,lm);return r?bad(r):true;}if(dmg>2.2*base*MOD_MAXMUL+5)return bad('damage');
   if(w&&w.nomag){const T=s._nmH||(s._nmH={}),q=T[wid]||(T[wid]={t:-1e9,n:0}),tn=performance.now();if(tn-q.t>=w.rel*750/MOD_MAXMUL){q.t=tn;q.n=0;}else if(tn-q.t>500||q.n>=w.pel*4)return bad('nomag rate');q.n++;}
   const now=performance.now(),win=a.nWin||(a.nWin=[]);while(win.length&&now-win[0][0]>1000)win.shift();let sum=dmg;for(const q of win)sum+=q[1];
   if(sum>ngDpsCap(s))return bad('dps');win.push([now,dmg]);return true;}
@@ -8070,6 +8109,7 @@ function netOnFire(ev){const lid=ngL(ev[1]|0);if(lid===0)return;const s=MP.slots
     for(let i=0;i<2;i++){const sp=8+Math.random()*4;spawnPart(mz,Math.random()<.5?(w.tracer||0xff7b00):(w.tracer?0xffffff:0xffd23f),0.12,dx*sp+(Math.random()-.5)*2,dy*sp+(Math.random()-.5)*2+1,dz*sp+(Math.random()-.5)*2,0.35,true);}return;}
   if(w.bounce&&w.bspd){boltRemote(w,mz,a,lid);return;}
   if(w.bounce){let pv=mz;const nm=3*Math.min(BN_MAX,w.bounce+1);for(let i=0;i+2<a.length&&i<nm;i+=3){const e=BNR[i/3].set(a[i]/100,a[i+1]/100,a[i+2]/100);tracer(pv,e,col,bnLife(w),bnTh(w),!!w.beamW);impactFx(e,col,w.beamW?0.33:0.22,0.12);pv=e;}return;}
+  if(w.rain&&a.length>=4){const c=new V3(a[0]/100,a[1]/100,a[2]/100);if(w.expl)explode(c,0,w.expl.r,false,true,1,undefined,lid,w.id,true);if(Number.isInteger(a[3])&&a[3]>0)metRain(w,c.x,c.y,c.z,a[3],lid,true,0);}
   for(let i=0;i+2<a.length&&i<9;i+=3){const end=new V3(a[i]/100,a[i+1]/100,a[i+2]/100);tracer(mz,end,col,w.kind==='sniper'?0.18:0,(w.kind==='sniper'||w.pierce>=99)?0.05:0);if(i===0)impactFx(end,col,0.25);}}
 // ---- pickups ----
 function netTakeHuman(e,k){
@@ -8267,8 +8307,8 @@ function netAccept(c,gen){const now=performance.now();
 // host: a guest's shot event before relay / drawing: shooter id forced to the sender, weapon must be in its loadout (or the grenade), payload trimmed to what the weapon really sends, and a per-weapon fire-rate bucket (2x the real rate, 0.6 s of burst)
 function netOkFire(g,ev,now){ev[1]=g.nid;const s=MP.slots[g.nid],id=ev[2],w=id==='grenade'?null:W(id);
   if(id!=='grenade'&&(!w||!s||!s.loadout||!CAT_ORDER.some(c=>s.loadout[c]===id)))return false;
-  if(Array.isArray(ev[6]))ev[6]=ev[6].slice(0,w&&w.rocket?3*Math.min(6,w.rocket.multi||1):w&&w.bounce?3*Math.min(BN_MAX,w.bounce+1):9);
-  const k=w?'ft':'gt',cost=w?Math.min(500,Math.max(15,500*(w.rate||0.1)/((w.burst||1)*MOD_MAXMUL))):300,nf=Math.max(g[k]||0,now-600)+cost;if(nf>now)return false;if(w&&w.nomag){const m=g.nmF||(g.nmF={});if(now-(m[id]||-1e9)<w.rel*750/MOD_MAXMUL)return false;m[id]=now;}if(w&&w.bspd)s._bsT=now;g[k]=nf;return true;}// guns capped at 500 so slow weapons (blackhole, doom, amrifle) still fit the reserve; grenades have their own bucket
+  if(Array.isArray(ev[6]))ev[6]=ev[6].slice(0,w&&w.rocket?3*Math.min(6,w.rocket.multi||1):w&&w.bounce?3*Math.min(BN_MAX,w.bounce+1):w&&w.rain?4:9);
+  const k=w?'ft':'gt',cost=w?Math.min(500,Math.max(15,500*(w.rate||0.1)/((w.burst||1)*MOD_MAXMUL))):300,nf=Math.max(g[k]||0,now-600)+cost;if(nf>now)return false;if(w&&w.nomag){const m=g.nmF||(g.nmF={});if(now-(m[id]||-1e9)<w.rel*750/MOD_MAXMUL)return false;m[id]=now;}if(w&&w.bspd)s._bsT=now;if(w&&w.rain&&Array.isArray(ev[6])&&ev[6].length>=4)ngRnRec(s,now,ev[6]);g[k]=nf;return true;}// guns capped at 500 so slow weapons (blackhole, doom, amrifle) still fit the reserve; grenades have their own bucket
 function netByeClose(g,r){netSend(g.conn,{t:'bye',r});setTimeout(()=>netDropGuest(g,r),400);}
 function netDropGuest(g,why){if(!g||g.gone)return;g.gone=true;clearTimeout(g.helloT);
   NET.pend=NET.pend.filter(x=>x!==g);const had=NET.guests.includes(g);NET.guests=NET.guests.filter(x=>x!==g);try{g.conn.close();}catch(e){}
@@ -8433,7 +8473,7 @@ function simStep(dt,rdt,now){
     setS('cross','--sp',Math.round(3+(w.melee?3:(w.spr||0.004)*wModStats(w).acc*(P.onGround||w.spr===0?1:1.7)*260))+'px');setS('cross','opacity',P.reloading>0||(w.nomag&&o.rt>0)?'0.35':'1');
     tickMatch(dt);
     if(state==='play')(typeof updBots==='function'?updBots:updEnemies)(dt);
-    updProjectiles(dt);updShocks(dt);phxUpd(dt);updPickups(dt);boltUpd(dt);
+    updProjectiles(dt);updShocks(dt);phxUpd(dt);updPickups(dt);boltUpd(dt);metUpd(dt);
     P.regenT-=dt;if(!P.dead&&P.regenT<=0&&P.hp<P.maxHp*0.5){P.hp=Math.min(P.maxHp*0.5,P.hp+dt*3);updHUD();}
     if(P.hurtT>0){P.hurtT-=dt;if(P.hurtT<=0)$('dmg').style.opacity=0;}
     {const f=P.hp/P.maxHp,low=P.hp>0&&f<0.3;

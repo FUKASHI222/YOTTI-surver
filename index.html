@@ -1753,7 +1753,7 @@ const WEAPONS=[
  {id:'mortar',cat:'heavy',rar:1,name:'モルタル砲',kind:'gl',dmg:105,rate:1.1,mag:3,res:18,rel:2.2,lob:{r:3.8},color:0x4f5a3a,snd:110,snd2:700,len:.55,desc:'重い砲弾を山なりに撃ち込み、広く爆発させる。'},
  // part weapons: never come out of the gacha as weapons; collect PART_NEED parts (dropped by gacha pulls) and craft them in the hangar
  {id:'prism',cat:'primary',rar:5,part:1,name:'プリズムブラスター',kind:'rifle',dmg:28,rate:.1,mag:45,res:225,rel:1.4,spr:.018,auto:1,pierce:3,chain:1,color:0xe8f4ff,snd:700,snd2:6000,len:.6,tracer:0x9dfcff,desc:'虹色の光弾が敵を3体まで貫き、電撃が連鎖する。'},
- {id:'phoenix',cat:'melee',rar:5,part:1,name:'不死鳥の剣',kind:'blade',bl:.9,dmg:190,rate:.48,range:3.5,wide:1,burn:1,steal:.08,color:0xff7a1a,desc:'炎の斬撃で敵を燃やし、与ダメージの一部を回復。'},
+ {id:'phoenix',cat:'melee',rar:5,part:1,name:'不死鳥の剣',kind:'blade',bl:.9,dmg:190,rate:.56,range:3.5,wide:1,burn:1,steal:.08,wave:1,color:0xff7a1a,desc:'重く振り下ろすと、壁に当たるまで地面を走る炎の衝撃波を放つ。敵を燃やし、与ダメージの一部を回復。'},
  {id:'meteor',cat:'sniper',rar:5,part:1,name:'メテオスナイパー',kind:'sniper',dmg:280,rate:1.05,mag:5,res:25,rel:2.2,spr:.001,pierce:99,zoom:1,expl:{r:3,d:120},color:0x5a2a12,snd:200,snd2:7000,len:.88,tracer:0xff9a3a,kb:.5,desc:'一直線に貫き、着弾点に隕石の大爆発を起こす。'},
  {id:'titan',cat:'heavy',rar:5,part:1,name:'タイタンガトリング',kind:'minigun',dmg:20,rate:.045,mag:150,res:450,rel:2.6,spr:.045,auto:1,slow:1,color:0x2b3a55,snd:340,len:.75,tracer:0x7fd8ff,desc:'凍気弾の超弾幕。当てた敵をスロウにする。'},
  {id:'csmg',cat:'primary',rar:0,name:'コンパクトSMG',kind:'smg',dmg:12,rate:.07,mag:32,res:192,rel:1.2,spr:.05,auto:1,color:0x5a6b7a,snd:680,len:.42,desc:'小型で取り回しの良いSMG。リロードが速いが遠距離は苦手。'},
@@ -1870,13 +1870,13 @@ function buildWeapon(w,withHand){
   if(!fn&&!w.melee&&w.kind!=='bow'){box(.085,.022,L*.5,acc,0,.056,-L*.45,g);}
   if(!fn&&w.rar>=4&&!w.melee)box(.02,.02,.02,glow,.05,.03,-L*.3,g);
   if(withHand){box(.09,.09,.13,handMat,0,w.melee?-.02:-.15,w.melee?.05:0,g);box(.11,.11,.26,sleeveMat,0,w.melee?-.03:-.16,w.melee?.23:.19,g);if(w.melee)box(.11,.11,.5,sleeveMat,0,-.03,.58,g);// melee: longer forearm sleeve (thrust / reap / draw turn the arm toward the camera)
-    if(w.twin){const o=g.clone();o.name='twin2';o.position.x=-.34;g.add(o);}}
+    if(w.twin){const a=new THREE.Group();a.name='twin1';while(g.children.length)a.add(g.children[0]);g.add(a);const o=a.clone();o.name='twin2';o.scale.x=-1;g.add(o);}}// twin: right gun (twin1) + mirrored left-hand copy (twin2); placeGun spreads them either side of the crosshair
   let flash=null;if(!w.melee){// star muzzle flash tinted by the weapon's tracer colour: cross + diagonal arms, white core, additive glow halo, forward jet
     const fc=w.tracer&&w.tracer!==0xffee88?w.tracer:0xffd23f,fm=basicMat(fc),hm=flashHaloMat(fc);
     flash=box(.24,.07,.07,fm,0,.012,tipZ-.03,g);box(.07,.24,.07,fm,0,0,0,flash);
     const dg=box(.17,.05,.05,fm,0,0,0,flash);dg.rotation.z=Math.PI/4;const dg2=box(.17,.05,.05,fm,0,0,0,flash);dg2.rotation.z=-Math.PI/4;
     box(.11,.11,.11,basicMat(0xffffff),0,0,0,flash);box(.06,.06,.2,basicMat(0xfff6d0),0,0,-.1,flash);box(.2,.2,.04,hm,0,0,.01,flash);
-    flash.visible=false;}
+    flash.visible=false;if(withHand&&w.twin)g.getObjectByName('twin1').add(flash);}
   return {g,flash};
 }
 /* small 2D icons for cards (drawn with canvas, pixel style side view) */
@@ -3980,7 +3980,13 @@ function botEquip(en,id){ const w=W(id);if(!w)return;en.cw=w;en.rel=0;en.burstLe
   for(const k in en.wm)en.wm[k].g.visible=false;
   let m=en.wm[id];if(!m){const r=botWeapon(w);r.g.scale.setScalar(w.melee?1.25:1.1);r.g.rotation.y=Math.PI;r.g.position.set(0,-0.02,0.6);en.aim.add(r.g);m=en.wm[id]={g:r.g,flash:r.flash,rx:r.g.rotation.x,rz:r.g.rotation.z+(id==='flameaxe'?Math.PI:0)};}// flameaxe: bit is +y in the model; the bot chop leads with -y
   m.g.visible=true;if(m.flash)m.flash.visible=false;en.cwm=m;
-  if(w.melee)en.armL.rotation.set(-0.45,0,0.22);else en.armL.rotation.set(-1.15,0,0.38);}// melee: left arm hangs relaxed (out of the sweep); guns: support-hand pose
+  if(w.melee)en.armL.rotation.set(-0.45,0,0.22);else en.armL.rotation.set(-1.15,0,0.38);
+  // twin pistols: a second gun in the other hand on its own shoulder pivot (aimL mirrors aim); the support arm hides while twins are out (its hitbox stays)
+  if(w.twin&&!m.gL){if(!en.aimL){const q=new THREE.Group();q.position.set(-.37,1.46,0);q.rotation.order='ZYX';en.g.add(q);const fa=new THREE.Mesh(BOT_G.armF,en.bm);q.add(fa);box(.19,.21,.14,en.hm,0,0,.6,fa);en.aimL=q;}
+    const r2=botWeapon(w);r2.g.scale.set(-1.1,1.1,1.1);r2.g.rotation.y=Math.PI;r2.g.position.set(0,-0.02,0.6);if(r2.flash)r2.g.remove(r2.flash);en.aimL.add(r2.g);m.gL=r2.g;}
+  if(m.flash&&m.flash.parent!==m.g)m.g.add(m.flash);en.twS=1;
+  for(const k in en.wm)if(en.wm[k].gL)en.wm[k].gL.visible=k===id;
+  if(en.aimL)en.aimL.visible=!!w.twin;en.armL.visible=!w.twin;}// melee: left arm hangs relaxed (out of the sweep); guns: support-hand pose
 // MATCH calls this for the first spawn and every respawn of a bot slot; returns the entity (also stored in slot.ent)
 function spawnBot(slot,x,z){if(!slot)return null;let en=slot.ent;
   if(en&&enemies.includes(en)){en.slot=slot;en.sid=slot.id;if(!en.dead)aliveCount--;resetBot(en,x,z);}
@@ -4013,7 +4019,7 @@ WEAPONS.forEach(w=>w.short=SHORT[w.id]||w.name.slice(0,5));
 /* ---------- player / run ---------- */
 const P={pos:new V3(),vel:new V3(),yaw:Math.PI,pitch:0,onGround:true,hp:100,armor:0,maxHp:100,radius:0.3,height:1.6,
   cool:0,reloading:0,recoil:0,bob:0,speedBoost:1,kills:0,hurtT:0,regenT:0,shake:0,grenades:2,grenCool:0,grenMax:3,grenRate:10,grenTimer:0,score:0,flashT:0,
-  boots:false,jetpack:false,fuel:1,airJumps:0,swing:0,combo:0,comboT:0,dirT:0,burstLeft:0,burstT:0,coneSnd:0};
+  boots:false,jetpack:false,fuel:1,airJumps:0,swing:0,combo:0,comboT:0,dirT:0,burstLeft:0,burstT:0,coneSnd:0,twS:1,twK:[0,0]};
 const keys={};let fireHeld=false;const moveTouch={x:0,y:0};let jumpHeld=false;
 let curW=WI('pistol');const runEq={};const runAmmo={};let runCoins=0,runGems=0;
 const curWeapon=()=>WEAPONS[curW];
@@ -4028,14 +4034,17 @@ function viewModel(w){
   if(!gunModels[w.id]){const r=buildWeapon(w,true);const g=r.g;const big=w.kind==='rocket'||w.kind==='minigun'||w.kind==='cannon';
     g.position.set(w.twin?0.22:0.19,-0.18,-0.42);g.scale.setScalar(big?0.62:w.melee?0.72:(w.len||.4)>=0.5?0.66:w.twin?0.74:(w.len||.4)<0.36?0.9:0.76);
     // melee rest pose: blade held upright at the lower right, leaning slightly left (ZYX: tilt first, then screen-plane lean)
-    g.rotation.y=0.07;let spin=null;if(w.melee){const M=melProf(w);g.rotation.order=M.ord;g.scale.setScalar(M.sc);spin=melModelFix(w,M,g);}g.visible=false;gunRoot.add(g);gunModels[w.id]={g,w,flash:r.flash,spin};
+    g.rotation.y=0.07;let spin=null;if(w.melee){const M=melProf(w);g.rotation.order=M.ord;g.scale.setScalar(M.sc);spin=melModelFix(w,M,g);}g.visible=false;gunRoot.add(g);gunModels[w.id]={g,w,flash:r.flash,spin,tw:w.twin?[g.getObjectByName('twin1'),g.getObjectByName('twin2')]:null};
     // melee: the rest pose (userData.base) comes from the weapon's motion profile per orientation (placeGun); the swing animates around it (pivot = grip)
     if(w.melee)g.userData.base={px:0,py:0,pz:0,rx:0,ry:0,rz:0};placeGun(w,g);}
   return gunModels[w.id];
 }
 // portrait has a narrow gun frustum: show one twin pistol only and pull short guns inward/up so they aren't a sliver behind the fire button
 function placeGun(w,g){
-  const pt=vpH>vpW,t=g.getObjectByName('twin2');if(t)t.visible=!pt;
+  const pt=vpH>vpW;
+  // twin pistols: one gun per hand, mirrored either side of the crosshair and toed in slightly; portrait's narrow frustum keeps the right gun only
+  if(w.twin){const a=g.getObjectByName('twin1'),b=g.getObjectByName('twin2');if(a&&b){const X=pt?0:0.22/g.scale.x;g.rotation.y=0;g.position.set(pt?0.13:0,pt?-0.13:-0.18,-0.42);
+    a.userData.rz=pt?0:0.05;a.position.set(X,0,0);a.rotation.set(0,0.07,a.userData.rz);b.position.set(-X,0,0);b.rotation.set(0,-0.07,-a.userData.rz);b.visible=!pt;return;}}
   // melee keeps its own rest pose (userData.base); portrait's narrow frustum needs it pulled inward/up so the blade stays on screen
   if(w.melee){const b=g.userData.base;if(b){const R=melProf(w).rest[pt?'P':(vpH<=480&&melProf(w).rest.Lo)?'Lo':'L'];b.px=R[0];b.py=R[1];b.pz=R[2];b.rx=R[3];b.ry=R[4];b.rz=R[5];g.position.set(b.px,b.py,b.pz);g.rotation.set(b.rx,b.ry,b.rz);}return;}
   const short=!w.melee&&(w.len||.4)<0.45&&w.kind!=='rocket'&&w.kind!=='minigun'&&w.kind!=='cannon';
@@ -4372,7 +4381,7 @@ const holes=[],lobs=[];
 function clearWorld(){
   enemies.slice().forEach(removeEnemy);enemies.length=0;hitTargets.length=0;aliveCount=0;
   for(const arr of [eBullets,rockets,grenades,lobs,holes]){arr.forEach(b=>scene.remove(b.m));arr.length=0;}
-  shocks.forEach(s=>{scene.remove(s.m);s.m.material.dispose();});shocks.length=0;hitStop=0;
+  shocks.forEach(s=>{scene.remove(s.m);s.m.material.dispose();});shocks.length=0;hitStop=0;phxClear();
   for(const s of MP.slots){s.ent=null;s.respawnT=0;}
   $('deathOv').classList.add('hidden');showBoard(false);gunRoot.visible=true;
   pickups.forEach(p=>scene.remove(p.m));pickups.length=0;particles.forEach(p=>partFree.push(p));particles.length=0;partIM.count=0;tracerPool.forEach(t=>{t.life=0;t.l.visible=false;});impPool.forEach(f=>{f.life=0;f.m.visible=false;});ringPool.forEach(f=>{f.life=0;f.m.visible=false;});boomT=0;boomLight.intensity=0;
@@ -4437,15 +4446,19 @@ function fireOnce(w){
   // no firing recoil on the view: P.recoil now only drives the gun model's small kick, and firing adds no screen shake
   if(w.cone){P.coneSnd-=1;if(P.coneSnd<=0){beep('',900,0,0.18,0.12,true);P.coneSnd=3;}}else sfx.shot(w);
   const fxc=w.tracer||0xffee88;
-  const gm=viewModel(w);if(gm.flash&&!w.cone){gm.flash.visible=true;gm.flash.rotation.z=Math.random()*3;gm.flash.scale.setScalar((heavy?1.1:0.8)+Math.random()*0.7);
+  const gm=viewModel(w);let sx=1;if(gm.tw&&gm.flash){const s=gm.tw[1].visible?(P.twS=P.twS?0:1):0;sx=s?-1:1;gm.tw[s].add(gm.flash);P.twK[s]=1;}// twin: shots alternate right/left; flash, light, sparks, tracer start and brass come from the gun that fired, and only that gun kicks
+  muzzleLight.position.x=gunFlashLight.position.x=0.2*sx;if(gm.flash&&!w.cone){gm.flash.visible=true;gm.flash.rotation.z=Math.random()*3;gm.flash.scale.setScalar((heavy?1.1:0.8)+Math.random()*0.7);
     muzzleLight.color.setHex(0xffaa33);if(fxc!==0xffee88)muzzleLight.color.lerp(tmpCol.setHex(fxc),0.5);gunFlashLight.color.copy(muzzleLight.color);muzzleLight.intensity=heavy?2.6:2;gunFlashLight.intensity=heavy?2.2:1.6;P.flashT=heavy?0.07:0.05;}
   camera.getWorldPosition(camO);camera.getWorldDirection(camD);
   tipV.copy(camO).addScaledVector(camD,0.6);tmpA.set(0.2,-0.17,0).applyQuaternion(camera.quaternion);tipV.add(tmpA);
+  if(gm.tw&&gm.flash){gm.flash.getWorldPosition(tmpA).project(gunCam);tmpA.z=0.5;tmpA.unproject(camera).sub(camO).normalize();tipV.copy(camO).addScaledVector(tmpA,0.62);}// twin: start at the muzzle actually on screen (gun camera -> world camera)
   if(!w.cone){// muzzle sparks flying forward + a brass casing kicked out to the right (bullet guns only)
     const ns=heavy?4:w.pel>1?3:(touchUI?1:2);
     for(let i=0;i<ns;i++){const sp=6+Math.random()*6;spawnPart(tipV,Math.random()<.5?fxc:0xfff2b0,0.035+Math.random()*0.03,camD.x*sp+(Math.random()-.5)*2.5,camD.y*sp+(Math.random()-.5)*2.5+0.5,camD.z*sp+(Math.random()-.5)*2.5,0.12+Math.random()*0.08,true);}
-    if(!w.rocket&&!w.lob&&!w.hole&&w.kind!=='bow'&&!(w.tracer&&w.rar>=3&&w.pel<=1&&/laser|rail|neon|aurora|galaxy|stardust|plasma|tesla|raitei|arcsmg|vortex|voltrail/.test(w.id))){tmpB.set(1,0.8,0.3).applyQuaternion(camera.quaternion);
-      spawnPart(tmpA.set(0.12,-0.12,-0.35).applyQuaternion(camera.quaternion).add(camO),0xd9a23a,0.03,tmpB.x*2.2+P.vel.x,tmpB.y*2.2+1.6,tmpB.z*2.2+P.vel.z,0.55,false);}
+    if(!w.rocket&&!w.lob&&!w.hole&&w.kind!=='bow'&&!(w.tracer&&w.rar>=3&&w.pel<=1&&/laser|rail|neon|aurora|galaxy|stardust|plasma|tesla|raitei|arcsmg|vortex|voltrail/.test(w.id))){tmpB.set(sx,0.8,0.3).applyQuaternion(camera.quaternion);
+      if(gm.tw){tmpB.set(sx*0.7,0.75,0).applyQuaternion(camera.quaternion).addScaledVector(camD,0.45);tmpA.set(0.03*sx,0.012,0).applyQuaternion(camera.quaternion).add(tipV).addScaledVector(camD,-0.05);}// twin: brass pops up/out of the firing gun's slide (just behind its on-screen muzzle) and drifts forward, instead of flying into the camera from a fixed point between the guns
+      else tmpA.set(0.12*sx,-0.12,-0.35).applyQuaternion(camera.quaternion).add(camO);
+      spawnPart(tmpA,0xd9a23a,gm.tw?0.022:0.03,tmpB.x*2.2+P.vel.x,tmpB.y*2.2+(gm.tw?0.5:1.6),tmpB.z*2.2+P.vel.z,gm.tw?0.45:0.55,false);}
   }
   if(w.rocket){
     const n=w.rocket.multi||1;
@@ -4520,6 +4533,7 @@ function meleeHit(w){
     if(dist<w.range+0.3*en.t.size&&to.normalize().dot(camD)>dotMin&&lineOfSight(camO,tmpA)){const pt=tmpA.clone();const dm=wDmg(w);const k=damageEnemy(en,dm,false,pt,w.kb||0.6,w);hit=true;killed=killed||k;if(w.steal)healed+=dm*w.steal;}}
   if(healed>0&&!ngCli()){P.hp=Math.min(P.maxHp,P.hp+healed);updHUD();}// online client: the host applies the steal heal
   if(hit){hitMark(killed);sfx.hit();P.melPause=Math.max(P.melPause||0,(w.kb||w.wide)?0.06:0.04);}// viewmodel-only hit-pause (see updSwing)
+  if(w.wave&&!P.dead)phxLaunch(P.pos.x,P.pos.y,P.pos.z,-Math.sin(P.yaw),-Math.cos(P.yaw),0,null,true,PHX.d*lvMult(wLv(w)));// 不死鳥: fire shockwave along the ground
 }
 function startReload(){
   const w=curWeapon();const o=runAmmo[w.id];
@@ -4610,11 +4624,109 @@ const bulGeo=new THREE.BoxGeometry(0.14,0.14,0.14),arrowGeo=new THREE.BoxGeometr
 const holeGeo=new THREE.OctahedronGeometry(0.35,1),holeRingGeo=new THREE.TorusGeometry(0.6,0.06,4,16);
 const holeDiskGeo=new THREE.RingGeometry(0.55,1.5,28,1);holeDiskGeo.computeBoundingSphere();
 const shocks=[];const shockGeo=new THREE.RingGeometry(0.85,1,32);shockGeo.rotateX(-Math.PI/2);
+for(let i=0;i<8;i++){const m=new THREE.Mesh(shockGeo,new THREE.MeshBasicMaterial({transparent:true,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));m.frustumCulled=false;m.visible=false;scene.add(m);ringPool.push({m,life:0,max:0.35,r:1});}// prewarm the ringFx pool (same meshes ringFx would build lazily) so match-found's renderer.compile covers its shader: no compile hitch on the first wave / blast
 const shockMat=new THREE.MeshBasicMaterial({color:0xff3b6b,transparent:true,opacity:0.85,side:THREE.DoubleSide,depthWrite:false});
 function spawnShock(x,z,dmg,maxR){const m=new THREE.Mesh(shockGeo,shockMat.clone());m.position.set(x,0.08,z);scene.add(m);shocks.push({m,r:0.5,maxR,dmg,hit:false});}
 function updShocks(dt){for(let i=shocks.length-1;i>=0;i--){const s=shocks[i];s.r+=dt*9;s.m.scale.setScalar(s.r);s.m.material.opacity=0.85*(1-s.r/s.maxR);
   if(!s.hit&&P.pos.y<0.7){const d=Math.hypot(P.pos.x-s.m.position.x,P.pos.z-s.m.position.z);if(Math.abs(d-s.r)<0.7){s.hit=true;hurtPlayer(s.dmg,s.m.position);P.vel.y=Math.max(P.vel.y,6);P.onGround=false;}}
   if(s.r>=s.maxR){scene.remove(s.m);s.m.material.dispose();shocks.splice(i,1);}}}
+/* ---------- phoenix fire shockwave (不死鳥の剣 = weapons with wave:1) ----------
+   Every overhead chop launches a burning crescent that runs along the ground in the swing's yaw at PHX.spd until it hits a wall
+   (a rise of more than 1 block, a ceiling lower than 1.2, or the map edge: fiery burst) or has run PHX.max (it fades out).
+   real waves (offline, the local player's own swing, the host's bots) deal damage: each target at most once, burn, team and spawn-protection rules;
+   bot waves go through botHurt (the same 85 cap as bot shots). Cosmetic copies (remote swings: melee 'f' event + T*se) only draw.
+   Online the shooter's own copy detects its hits: a client reports them as 'h' (fx bit 8 = wave), the host applies them.
+   Pooled: PHX_N waves (3 additive meshes each, built at load, compiled with the stage) + one InstancedMesh of scorch marks; nothing is allocated per frame. */
+const PHX={d:55,spd:17,max:40,hw:1.15,h:2.3},PHX_W={id:'phoenix',dmg:40,burn:1,wv:1},PHX_N=8,phxBH=[],phxLA=new V3(),phxLB=new V3(),phxPool=[],phxCols=[0xff6a1a,0xffd23f,0xfff2b0,0xff3b1a,0xff9a2a],phxV=new V3();
+// pixel-art flame sheet (32x64, nearest): white-hot base -> yellow -> orange -> red tongues, transparent top and sides
+const phxTex=(()=>{const c=document.createElement('canvas');c.width=32;c.height=64;const x=c.getContext('2d'),gr=x.createLinearGradient(0,64,0,0);
+  gr.addColorStop(0,'rgba(255,250,215,1)');gr.addColorStop(0.2,'rgba(255,210,70,1)');gr.addColorStop(0.48,'rgba(255,120,25,0.97)');gr.addColorStop(0.76,'rgba(225,45,10,0.8)');gr.addColorStop(1,'rgba(130,12,0,0)');
+  x.fillStyle=gr;x.fillRect(0,0,32,64);x.globalCompositeOperation='destination-in';
+  const hg=x.createLinearGradient(0,0,32,0);hg.addColorStop(0,'rgba(0,0,0,0)');hg.addColorStop(0.18,'#000');hg.addColorStop(0.82,'#000');hg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=hg;
+  const T=[20,4,15,1,11,6,0,9,17,3,13,22];x.beginPath();x.moveTo(0,64);for(let i=0;i<12;i++){x.lineTo(i*32/11,T[i]);if(i<11)x.lineTo((i+0.5)*32/11,T[i]+16);}x.lineTo(32,64);x.closePath();x.fill();
+  const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;return t;})();
+const phxFlameGeo=(()=>{const NC=12,NR=3,pos=[],uv=[],ix=[];// crescent: bowed forward in the middle, tips trailing back and lower, leaning back a little at the top
+  for(let i=0;i<=NC;i++){const u=i/NC*2-1,e=1-u*u,hh=0.5+0.5*e;for(let j=0;j<=NR;j++){const v=j/NR;pos.push(u,v*hh,0.5*e-0.25*v);uv.push(i/NC,v);}}
+  for(let i=0;i<NC;i++)for(let j=0;j<NR;j++){const a=i*(NR+1)+j,b=a+NR+1;ix.push(a,b,a+1,b,b+1,a+1);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeBoundingSphere();return g;})();
+const phxGlowGeo=(()=>{const g=new THREE.CircleGeometry(1,20);g.rotateX(-Math.PI/2);const p=g.attributes.position,c=new Float32Array(p.count*3);// radial ground glow
+  for(let i=0;i<p.count;i++){const a=Math.max(0,1-Math.hypot(p.getX(i),p.getZ(i)));c[i*3]=a;c[i*3+1]=a*0.42;c[i*3+2]=a*0.08;}g.setAttribute('color',new THREE.BufferAttribute(c,3));return g;})();
+const phxMat=(add,glow)=>new THREE.MeshBasicMaterial({map:glow?null:phxTex,vertexColors:!!glow,transparent:true,opacity:0,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
+for(let i=0;i<PHX_N;i++){const g=new THREE.Group(),mo=phxMat(false),mi=phxMat(true),mg=phxMat(true,true);// outer flame (reads on bright ground), additive hot core, additive ground glow
+  const outer=new THREE.Mesh(phxFlameGeo,mo),inner=new THREE.Mesh(phxFlameGeo,mi),glow=new THREE.Mesh(phxGlowGeo,mg);
+  inner.position.z=-0.06;glow.position.set(0,0.06,-0.55);glow.scale.set(PHX.hw*1.25,1,1.8);g.add(glow,outer,inner);g.visible=false;scene.add(g);
+  phxPool.push({g,outer,inner,glow,mo,mi,mg,on:false,real:false,by:-1,en:null,dmg:0,x:0,z:0,y:0,gy:0,dx:0,dz:1,dist:0,t:0,ph:0,die:0,emT:0,scD:0,hit:[]});}
+// scorch marks: per mark [life, x, y, z, angle, scale]; dark red embers that cool to soot, shrink away in the last second
+const PHX_SC=touchUI?24:40,phxScL=new Float32Array(PHX_SC*6);let phxScI=0,phxScN=0;
+const phxSc=new THREE.InstancedMesh(new THREE.CircleGeometry(0.5,8).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({transparent:true,opacity:0.55,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}),PHX_SC);
+phxSc.instanceMatrix.setUsage(THREE.DynamicDrawUsage);phxSc.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(PHX_SC*3),3);phxSc.instanceColor.setUsage(THREE.DynamicDrawUsage);
+phxSc.instanceMatrix.array.fill(0);phxSc.frustumCulled=false;phxSc.visible=false;scene.add(phxSc);
+function phxScorch(x,y,z,a,s){const o=phxScI*6;phxScI=(phxScI+1)%PHX_SC;if(!(phxScL[o]>0))phxScN++;phxScL[o]=4.5;phxScL[o+1]=x;phxScL[o+2]=y+0.03;phxScL[o+3]=z;phxScL[o+4]=a;phxScL[o+5]=s;}
+function phxScUpd(dt){if(!phxScN){phxSc.visible=false;return;}phxSc.visible=true;const L=phxScL,a=phxSc.instanceMatrix.array,c=phxSc.instanceColor.array;
+  for(let i=0;i<PHX_SC;i++){const o=i*6,m=i*16;if(!(L[o]>0))continue;L[o]-=dt;
+    if(L[o]<=0){L[o]=0;phxScN--;for(let j=0;j<16;j++)a[m+j]=0;continue;}
+    const k=Math.min(1,(4.5-L[o])/0.9),s=L[o+5]*Math.min(1,L[o]),ca=Math.cos(L[o+4]),sa=Math.sin(L[o+4]),sx=s*PHX.hw*1.3,sz=s*1.0;
+    a[m]=ca*sx;a[m+1]=0;a[m+2]=-sa*sx;a[m+3]=0;a[m+4]=0;a[m+5]=1;a[m+6]=0;a[m+7]=0;a[m+8]=sa*sz;a[m+9]=0;a[m+10]=ca*sz;a[m+11]=0;a[m+12]=L[o+1];a[m+13]=L[o+2];a[m+14]=L[o+3];a[m+15]=1;
+    c[i*3]=0.95-0.87*k;c[i*3+1]=0.32-0.26*k;c[i*3+2]=0.05;}
+  phxSc.instanceMatrix.needsUpdate=true;phxSc.instanceColor.needsUpdate=true;}
+function phxSnd(x,z,big){const d=Math.hypot(P.pos.x-x,P.pos.z-z);if(d>36)return;const f=1-d/40;
+  if(big){beep('',650,0,0.5,0.34*f,true);beep('sine',95,32,0.45,0.3*f);}else{beep('',1100,0,0.38,0.2*f,true);beep('sawtooth',170,45,0.34,0.09*f);}}
+// advance s along the ground: 0 = moving, 1 = wall / map edge, 2 = range spent
+function phxStep(w,s){const n=Math.max(1,Math.ceil(s/0.4)),st=s/n;
+  for(let i=0;i<n;i++){const nx=w.x+w.dx*st,nz=w.z+w.dz*st;if(nx<0.6||nz<0.6||nx>N-0.6||nz>N-0.6)return 1;
+    const k=Math.floor(nz)*N+Math.floor(nx),cc=C[k],f=cc&&w.gy>=cc-0.01?R[k]:H[k];
+    if(f>w.gy+1.01||(cc&&w.gy<cc-0.01&&cc-Math.max(f,w.gy)<1.2))return 1;// a rise of more than 1 block, or a ceiling too low to pass under
+    w.x=nx;w.z=nz;w.gy=f;w.dist+=st;if(w.dist>=PHX.max)return 2;}
+  return 0;}
+function phxEnd(w,r){w.bu=r===1;w.dm=w.bu?0.45:0.28;w.die=w.dm;if(!w.bu)return;// range spent: fade out. wall: the crescent stays and flares up against the wall while it fades (phxUpd)
+  phxV.set(w.x+w.dx*0.3,w.gy+0.9,w.z+w.dz*0.3);boomFx(phxV,3.4,0xff6a1a);impactFx(phxV,0xfff2b0,1.6,0.24);impactFx(phxV.set(w.x+w.dx*0.3,w.gy+1.8,w.z+w.dz*0.3),0xffd23f,1.2,0.3);// wall: big fiery burst
+  for(let i=0;i<(touchUI?6:12);i++){const u=(Math.random()*2-1)*PHX.hw;phxV.set(w.x+w.dx*0.2+w.dz*u,w.gy+0.2+Math.random()*0.6,w.z+w.dz*0.2-w.dx*u);// flame column climbing the wall
+    spawnPart(phxV,phxCols[i%5],0.1+Math.random()*0.12,-w.dx*(0.5+Math.random()*1.5),5+Math.random()*5,-w.dz*(0.5+Math.random()*1.5),0.45+Math.random()*0.35,true);}
+  phxV.set(w.x,w.gy+0.08,w.z);ringFx(phxV,0xffb43a,3.4,0.4);
+  phxScorch(w.x-w.dx*0.5,w.gy,w.z-w.dz*0.5,Math.atan2(w.dx,w.dz),1.7);phxSnd(w.x,w.z,true);}
+// x,y,z = the swinger's feet; dx,dz = horizontal aim; by = attacker slot id; en = the bot entity (bot waves); real = this peer deals the damage
+function phxLaunch(x,y,z,dx,dz,by,en,real,dmg){const L=Math.hypot(dx,dz);if(L<1e-4||!(x>0&&z>0&&x<N&&z<N))return;dx/=L;dz/=L;
+  let w=null;for(const q of phxPool)if(!q.on){w=q;break;}if(!w){w=phxPool[0];for(const q of phxPool)if((q.die>0)!==(w.die>0)?q.die>0:q.t>w.t)w=q;}// all busy: recycle a dying (fading / flaring) wave first, else the oldest
+  w.on=true;w.real=!!real;w.by=by;w.en=en||null;w.dmg=dmg||0;w.x=x;w.z=z;w.dx=dx;w.dz=dz;w.gy=floorAt(x,z,y+0.05);w.y=w.gy;w.dist=0;w.t=0;w.ph=Math.random()*6;w.die=0;w.emT=0;w.scD=0.8;w.hit.length=0;w.g.visible=false;
+  // spawn flash in front of the swinger: hot core, fireball, ground ring, light, a puff of flame
+  phxV.set(x+dx*1.8,w.gy+0.5,z+dz*1.8);impactFx(phxV,0xfff2b0,0.5,0.14);impactFx(phxV,0xff6a1a,0.85,0.24);
+  for(let i=0;i<(touchUI?4:8);i++){const a=Math.random()*6.283,s=1+Math.random()*2;spawnPart(phxV,phxCols[i%5],0.06+Math.random()*0.07,Math.cos(a)*s+dx*6,1+Math.random()*3,Math.sin(a)*s+dz*6,0.3+Math.random()*0.3,true);}
+  phxV.set(x+dx*1.2,w.gy+0.08,z+dz*1.2);ringFx(phxV,0xff7a1a,2.2,0.3);
+  if(!(boomT>0)){boomLight.color.setHex(0xff7a1a);boomLight.position.set(x+dx*2,w.gy+1,z+dz*2);boomLight.distance=7;boomI=1.4;boomT=boomMax=0.18;boomLight.intensity=boomI;}
+  phxSnd(x,z,false);
+  const r=phxStep(w,0.6);if(r)phxEnd(w,r);return w;}// a wall right in front: bursts at once
+function phxIn(w,x0,z0,s,lo,hi,px,py,pz){const rx=px-x0,rz=pz-z0,al=rx*w.dx+rz*w.dz;if(!(al>-0.5&&al<s+0.5&&Math.abs(rx*w.dz-rz*w.dx)<PHX.hw+0.35&&py>lo&&py<hi))return false;
+  const a=Math.max(0,Math.min(s,al)),Y=Math.max(w.gy,py)+1.1;phxLA.set(x0+w.dx*a,Y,z0+w.dz*a);phxLB.set(px,Y,pz);return lineOfSight(phxLA,phxLB);}// a wall between the flame and the target (a wave skimming a wall) shields it; 1-high steps don't
+// targets the front crossed this frame (swept from x0,z0 over s; feet within ~1 below to 1.25 above the flame's ground), each at most once
+function phxHits(w,x0,z0,s,gy0){const lo=Math.min(gy0,w.gy)-1.0,hi=Math.max(gy0,w.gy)+1.25;
+  if(w.by===0){let any=false,killed=false;// the local player's wave: foe() = hostile, alive, not spawn-protected (online: puppets report 'h')
+    for(const en of enemies){if(!foe(en)||w.hit.includes(en)||!phxIn(w,x0,z0,s,lo,hi,en.g.position.x,en.y,en.g.position.z))continue;
+      w.hit.push(en);const k=damageEnemy(en,w.dmg,false,new V3(en.g.position.x,en.y+1.1,en.g.position.z),0.5,PHX_W,false,0);any=true;killed=killed||k;}
+    if(any){hitMark(killed);sfx.hit();}return;}
+  const b=w.en;if(!b)return;// a bot's wave (host / offline): same rules and caps as its other attacks
+  if(meAlive()&&!(P.spawnProt>0)&&hostileId(w.by,0)&&!w.hit.includes(P)&&phxIn(w,x0,z0,s,lo,hi,P.pos.x,P.pos.y,P.pos.z)){w.hit.push(P);botHurt(b,P,w.dmg,false,P.pos,PHX_W);}
+  for(const o of enemies){if(o===b||o.dead||o.decor||o.prot>0||!hostileId(w.by,o.sid)||w.hit.includes(o)||!phxIn(w,x0,z0,s,lo,hi,o.g.position.x,o.y,o.g.position.z))continue;
+    w.hit.push(o);botHurt(b,o,w.dmg,false,phxV.set(o.g.position.x,o.y+1.1,o.g.position.z),PHX_W);}}
+function phxUpd(dt){
+  for(const w of phxPool){if(!w.on)continue;w.t+=dt;
+    if(w.die>0){w.die-=dt;if(w.die<=0){w.on=false;w.g.visible=false;continue;}}
+    else{const x0=w.x,z0=w.z,g0=w.gy,r=phxStep(w,PHX.spd*dt),s=Math.hypot(w.x-x0,w.z-z0);
+      if(w.real&&s>0)phxHits(w,x0,z0,s,g0);
+      w.scD-=s;if(w.scD<=0){w.scD=1.5;phxScorch(w.x,w.gy,w.z,Math.atan2(w.dx,w.dz)+(Math.random()-.5)*0.5,1);}
+      if(r){phxEnd(w,r);if(!w.on)continue;}}
+    const dk=w.die>0?w.die/w.dm:1,fl=w.die>0&&w.bu?1-dk:0,fi=Math.min(1,w.t/0.08)*(fl>0?Math.min(1,dk*2):dk),t=w.t+w.ph,sw=PHX.hw*(0.7+0.3*Math.min(1,w.t/0.15))*(1+0.35*fl);// fades in, spreads out right after launch; at a wall it flares up (fl) while it fades
+    w.y+=(w.gy-w.y)*Math.min(1,dt*16);w.g.position.set(w.x,w.y,w.z);w.g.rotation.y=Math.atan2(w.dx,w.dz);w.g.visible=true;
+    w.outer.scale.set(sw,PHX.h*(1+1.5*fl)*(1+0.1*Math.sin(t*31)+0.06*Math.sin(t*57)),1);w.inner.scale.set(sw*0.72,PHX.h*0.62*(1+1.7*fl)*(1+0.14*Math.sin(t*43+1)),0.85);
+    w.mo.opacity=0.9*fi;w.mi.opacity=0.85*fi;w.mg.opacity=0.55*fi;
+    // fire trail, ember sparks and a little smoke, emitted along the crescent and left behind it
+    w.emT-=dt;let n=0;while(w.emT<=0&&n<3&&particles.length<PMAX*0.7&&(w.by!==0||w.dist>2.5)){w.emT+=touchUI?0.06:0.024;n++;// leaves 30% of the pool for hits / blasts; the local player's own wave starts its trail 2.5 u out (no boxes in the camera)
+      const u=Math.random()*2-1,e=1-u*u,q=Math.random();phxV.set(w.x+w.dz*u*sw+w.dx*0.45*e,w.y+0.05+Math.random()*PHX.h*0.55*e,w.z-w.dx*u*sw+w.dz*0.45*e);
+      if(q<0.18)spawnPart(phxV,0xffe27a,0.035,-w.dx*2+(Math.random()-.5)*3,3+Math.random()*3,-w.dz*2+(Math.random()-.5)*3,0.5,false);
+      else if(q<0.3)spawnPart(phxV,0x3a302c,0.16,-w.dx*0.6,1+Math.random(),-w.dz*0.6,0.7,true);
+      else spawnPart(phxV,phxCols[(Math.random()*5)|0],0.07+Math.random()*0.1,-w.dx*(0.4+Math.random()*1.2)+(Math.random()-.5)*1.2,1.5+Math.random()*2.5,-w.dz*(0.4+Math.random()*1.2)+(Math.random()-.5)*1.2,0.3+Math.random()*0.35,true);}
+    if(w.emT<0)w.emT=0;}
+  phxScUpd(dt);}
+function phxClear(){for(const w of phxPool){w.on=false;w.g.visible=false;w.en=null;w.hit.length=0;}phxScL.fill(0);phxSc.instanceMatrix.array.fill(0);phxSc.instanceMatrix.needsUpdate=true;phxScN=0;phxSc.visible=false;}
 function throwGrenade(){
   if(state!=='play'||P.dead||P.grenades<=0||P.grenCool>0||ngMenu())return;
   if(P.grenades>=P.grenMax)P.grenTimer=0;P.grenades--;P.grenCool=0.6;P.spawnProt=0;sfx.swing();
@@ -4677,7 +4789,7 @@ function updProjectiles(dt){
 let lastSwitch=0;
 function switchWeapon(i){
   if(i===curW||!WEAPONS[i]||runEq[WEAPONS[i].cat]!==WEAPONS[i].id)return;
-  curW=i;P.reloading=0;P.burstLeft=0;P.swing=0;P.meleeHitT=0;P.swooshT=0;P.melPause=0;P.drawT=WEAPONS[i].melee?0:9;$('reload').style.display='none';P.cool=Math.max(P.cool,0.25);if(zoomed)setZoom(false);showGun();gunRoot.position.y=-0.3;lastSwitch=performance.now();renderWbar();updHUD();
+  curW=i;P.twS=1;P.reloading=0;P.burstLeft=0;P.swing=0;P.meleeHitT=0;P.swooshT=0;P.melPause=0;P.drawT=WEAPONS[i].melee?0:9;$('reload').style.display='none';P.cool=Math.max(P.cool,0.25);if(zoomed)setZoom(false);showGun();gunRoot.position.y=-0.3;lastSwitch=performance.now();renderWbar();updHUD();
 }
 function eqIdx(){return CAT_ORDER.map(c=>runEq[c]?WI(runEq[c]):-1).filter(i=>i>=0);}
 function switchCat(k){const c=CAT_ORDER[k];if(c&&runEq[c])switchWeapon(WI(runEq[c]));}
@@ -5806,10 +5918,13 @@ function movePlayer(dt){
   const cw=WEAPONS[curW],rp=P.reloading>0&&cw.rel?Math.sin(Math.min(1,1-P.reloading/cw.rel)*Math.PI):0;
   gunRoot.position.x=Math.cos(P.bob)*0.012+swayX;
   gunRoot.position.y+=(Math.abs(Math.sin(P.bob))*-0.015+swayY-rp*0.12-P.land*0.6-gunRoot.position.y)*Math.min(1,10*dt);
-  gunRoot.position.z=P.recoil*0.3;
-  gunRoot.rotation.x=P.recoil*0.35-rp*0.8;
-  gunRoot.rotation.z=swayX*2.5+rp*0.5;
+  const twm=cw.twin?gunModels[cw.id]:null,twq=twm&&twm.tw;// twin: each gun kicks on its own (P.twK) and rolls mirrored on reload
+  gunRoot.position.z=P.recoil*(twq?0.08:0.3);
+  gunRoot.rotation.x=(twq?0:P.recoil*0.35)-rp*0.8;
+  gunRoot.rotation.z=swayX*2.5+(twq?0:rp*0.5);
   gunRoot.rotation.y=swayX*1.5;
+  if(twq){const K=P.twK,a=twq[0],b=twq[1],rz=(a.userData.rz||0)+rp*0.5;K[0]=Math.max(0,K[0]-dt*8);K[1]=Math.max(0,K[1]-dt*8);
+    a.position.z=K[0]*0.06;a.rotation.x=K[0]*0.25;a.rotation.z=rz;b.position.z=K[1]*0.06;b.rotation.x=K[1]*0.25;b.rotation.z=-rz;}
   updSwing(dt);
 }
 /* ---------- first-person melee: data-driven motion profiles ----------
@@ -5837,11 +5952,12 @@ const MELP_RAW={
     L:{up:[0.15,0.30,-0.70,-0.02,0.06,0.04],dn:[-0.62,0.45,0.50,-0.10,-0.06,-0.04]},
     P:{up:[0.25,0.12,-0.18,-0.05,0.06,0.04],dn:[-0.68,0.15,0.15,-0.045,-0.15,-0.04]},
     fan:{L:[0.26,-0.36,-0.15,0.65,0.98,0.98],Lo:[0.26,-0.44,-0.15,0.65,0.9,0.9],P:[0.14,-0.36,-0.4,0.1,0.69,0.69]}},
-  phoenix:{st:'chop',fse:0.48,ov:0.10,
+  phoenix:{st:'cleave',an:0.42,fse:0.56,ez:'c',ov:0.05,bnc:0.03,tw:[0.46,0.74],draw:0.9,hsl:[0.07,1,0.62],// raised over the head (grip at the top edge), creeps higher, cubic chop: blade crosses the crosshair at se .55, held low ahead to ft .72
     rest:{L:[0.27,-0.19,-0.5,1.2,0.05,0.1],P:[0.13,-0.20,-0.5,1.2,0.05,0]},
-    L:{up:[0.15,0.30,-0.70,-0.02,0.06,0.04],dn:[-0.62,0.45,0.50,-0.10,-0.06,-0.04]},
-    P:{up:[0.25,0.12,-0.18,-0.05,0.06,0.04],dn:[-0.68,0.15,0.15,-0.045,-0.15,-0.04]},
-    fan:{L:[0.26,-0.36,-0.15,0.65,0.98,0.98],Lo:[0.26,-0.44,-0.15,0.65,0.9,0.9],P:[0.14,-0.36,-0.4,0.1,0.69,0.69]}},
+    L:{up:[0.45,0,-0.12,-0.10,0.30,0.02],pre:[0.55,0,-0.12,-0.11,0.34,0.03],dn:[-0.90,0,-0.12,-0.17,-0.24,-0.04]},// dn: hand low, blade angled ~20 deg up so the rigid forearm sleeve never swings up into the view
+    Lo:{up:[0.45,0,-0.12,-0.10,0.22,0.02],pre:[0.55,0,-0.12,-0.11,0.25,0.03],dn:[-0.90,0,-0.12,-0.17,-0.24,-0.04]},// phone landscape: guard kept below the top weapon bar
+    P:{up:[0.45,0,-0.04,-0.06,0.28,0.02],pre:[0.55,0,-0.04,-0.07,0.32,0.03],dn:[-0.90,0,-0.04,-0.12,-0.24,-0.04]},
+    fan:{L:[1.0,-0.05,1.25,1.85,1.4,1.4],Lo:[1.0,-0.1,1.25,1.85,1.3,1.3],P:[0.6,-0.05,1.25,1.85,0.85,0.85]}},// tall crescent through the crosshair, sweeping down
   hammer:{st:'heavy',an:0.40,fse:0.50,ez:'q',bnc:0.06,fx:'impact',fxS:0.9,draw:0.8,
     rest:{L:[0.27,-0.19,-0.5,1.2,0.05,0.2],P:[0.15,-0.20,-0.5,1.2,0.05,0.2],Lo:[0.30,-0.27,-0.5,1.2,0.05,0.2]},// Lo: phone landscape, head kept below the top weapon bar
     Lo:{up:[0.52,0,-0.13,-0.05,-0.02,-0.04],pre:[0.57,0,-0.08,-0.06,-0.01,-0.04],dn:[-0.80,0,0.35,-0.13,0.01,-0.06]},// dn compensates the lower rest: hit (.48) stays on the crosshair
@@ -6068,7 +6184,7 @@ function botPickW(en,d){let best=en.cw,bs=-1e9;
   return best;}
 function botPref(w){return w.melee?1.2:w.cone?4:w.pel>1?5:(w.kind==='sniper'||w.kind==='bow')?20:(w.rocket||w.lob||w.hole)?12:10;}
 function botRange(w){return w.melee?w.range+0.35:w.cone?w.cone.range:w.pel>1?16:(w.rocket||w.lob||w.hole)?34:(w.kind==='sniper'||w.kind==='bow')?60:42;}
-function botMuzzle(en,out){const a=en.g.rotation.y,p=en.pitch,f=0.6+1.1*((en.cw.len||0.4)+0.15),lz=f*Math.cos(p),lx=0.37;
+function botMuzzle(en,out){const a=en.g.rotation.y,p=en.pitch,f=0.6+1.1*((en.cw.len||0.4)+0.15),lz=f*Math.cos(p),lx=en.cw.twin?(en.twS?-0.32:0.32):0.37;
   return out.set(en.g.position.x+lx*Math.cos(a)+lz*Math.sin(a),en.y+1.44+Math.sin(p)*f,en.g.position.z-lx*Math.sin(a)+lz*Math.cos(a));}
 // ray (unit d) vs an upright body column at x,y,z (height h, half-width r): distance along the ray or -1
 function segHit(o,d,maxD,x,y,z,h,r){const q=d.x*d.x+d.z*d.z;if(q<1e-6)return -1;const t=((x-o.x)*d.x+(z-o.z)*d.z)/q;if(t<0||t>maxD)return -1;
@@ -6080,6 +6196,7 @@ function botRay(en,o,d,maxD){bHits.length=0;
 function botHurt(en,e,dmg,head,pt,w){if(e===P)hurtPlayer(head?dmg*1.5:Math.min(dmg,85),en.g.position,en.sid,w&&w.id);else if(e.human&&ngHost())netHurtHuman(e,head?dmg*1.5:Math.min(dmg,85),head,en.sid,w&&w.id,en.g.position,null);else damageEnemy(e,dmg*(head?2:1),head,pt.clone(),w.kb||0,w,false,en.sid);}
 // one shot of weapon w at target t, using the weapon's real stats (dmg, pel, spr, pierce, expl, rocket, lob, cone) scaled by skill
 function botFire(en,w,t,dist){
+  if(w.twin){en.twS=en.twS?0:1;const m=en.cwm;if(m&&m.flash&&m.gL)(en.twS?m.gL:m.g).add(m.flash);}// twin: alternate hands; muzzle, flash and tracer come from the gun that fired
   const sk=en.sk,sid=en.sid,o=botMuzzle(en,bO);tgtPos(t,bAim);bAim.y+=t===P?1.1:1.2;
   {const e=bEnd.set(en.g.position.x,en.y+1.62,en.g.position.z);if(!lineOfSight(e,o))o.copy(e);}// v5.4 nav: the muzzle (0.37 right, ~1.2 ahead) can poke through a wall / door jamb / window edge / crate the eye sees past: ~5% of bot shots on the new maps started inside a wall (wasted, rockets blew up in the bot's face) and ~1% from beyond it (hit targets through the wall). Fire those from the eye
   if(t===P&&sk.react<0.4){bAim.x+=P.vel.x*dist/70;bAim.z+=P.vel.z*dist/70;}
@@ -6121,13 +6238,14 @@ function botFire(en,w,t,dist){
 // T=melT(w); wu = end of wind-up, se = strike end = damage frame (hit at T*se), ft = end of follow-through / hold, then an ease-in-out recover;
 // e = strike easing (2 quad-in, 3 cubic-in, -3 cubic-out punch); bk = third-person motion kind (BOT_MK)
 const MEL_DEF={wu:.28,se:.46,ft:.56,e:3,bk:'chop'};
-const MEL_STY={knife:{wu:.26,se:.46,ft:.55,e:2,bk:'chop'},pipe:{wu:.22,se:.40,ft:.46,e:2,bk:'chop'},katana:{wu:.30,se:.46,ft:.56,e:3,bk:'chop'},phoenix:{wu:.30,se:.46,ft:.56,e:3,bk:'chop'},thunderblade:{wu:.30,se:.46,ft:.56,e:3,bk:'chop'},
+const MEL_STY={knife:{wu:.26,se:.46,ft:.55,e:2,bk:'chop'},pipe:{wu:.22,se:.40,ft:.46,e:2,bk:'chop'},katana:{wu:.30,se:.46,ft:.56,e:3,bk:'chop'},phoenix:{wu:.32,se:.55,ft:.72,e:3,bk:'cleave'},thunderblade:{wu:.30,se:.46,ft:.56,e:3,bk:'chop'},
   hammer:{wu:.30,se:.48,ft:.58,e:2,bk:'chop'},flameaxe:{wu:.30,se:.46,ft:.54,e:3,bk:'chop'},drill:{wu:.30,se:.46,ft:.52,e:3,bk:'grind'},scythe:{wu:.30,se:.45,ft:.54,e:3,bk:'sweep'},spear:{wu:.30,se:.46,ft:.54,e:-3,bk:'thrust'}};// se = measured first-person crosshair crossing (damage frame for player and bots)
 const melSty=w=>MEL_STY[w.id]||MEL_DEF,melT=w=>Math.min(0.6,Math.max(0.27,w.rate-0.06));
 // bot melee keys: rest | wind-up top (wu) | impact (se) | follow-through (ft), each [arm pitch, swing-plane roll, yaw, wrist, grip slide, blade roll, aim weight].
 // The arm also follows the aim pitch (clamped to +-0.45 rad, scaled by the key's aim weight; full at impact), so the strike lands on targets above/below without the blade entering the body or cap.
 // chop = diagonal overhead (blade up at rest), thrust = spear slides through the hand, sweep = flat scythe reap, grind = short spinning drill sweep. Checked clip-free vs head/cap/body/left arm at 1.25x, pitch -1.1..1.1.
 const BOT_MK={chop:[.30,-.30,0,-1.15,.60,0,.5, -1.90,-.50,0,-.40,.60,0,.7, .10,-.50,0,0,.60,0,1, .50,-.50,0,0,.60,0,.5],
+  cleave:[.30,-.30,0,-1.15,.60,0,.5, -2.55,-.10,0,.45,.60,0,.6, .20,-.12,0,-.05,.60,0,1, .85,-.12,0,.10,.60,0,.4],
   thrust:[.15,0,0,-.15,.60,0,1, .30,0,.30,-.30,.25,0,1, 0,0,0,0,.88,0,1, 0,0,0,0,.86,0,1],
   sweep:[.30,-.25,0,-1.20,.60,0,.3, -.30,0,1.20,-.20,.60,-1.57,.4, .35,-.15,-.10,0,.60,-1.57,.3, .70,-.15,-.25,0,.60,-1.57,.2],
   grind:[.25,0,0,-.35,.60,0,.3, -.20,0,1.00,-.10,.60,0,.5, .35,-.15,-.10,0,.60,0,.3, .70,-.15,-.25,0,.60,0,.2]};
@@ -6143,13 +6261,14 @@ function botMelPose(en,cw,dt){const st=melSty(cw),K=BOT_MK[st.bk],m=en.cwm,p=en.
   m.g.rotation.x=m.rx+bmk(K,a,b,t,3);m.g.rotation.z=m.rz+bmk(K,a,b,t,5)+spn;m.g.position.z=bmk(K,a,b,t,4);}
 // melee strike frame: every hostile in reach in front of the bot
 function botMelee(en,w){
-  const sid=en.sid,a=en.g.rotation.y,fx=Math.sin(a),fz=Math.cos(a),dm=w.dmg*en.sk.dmg,dotMin=w.wide?0.3:0.6;let healed=0;
+  const sid=en.sid,a=en.g.rotation.y,fx=Math.sin(a),fz=Math.cos(a),dm=w.dmg*en.sk.dmg,dotMin=w.wide?0.3:0.6;let healed=0;phxBH.length=0;
   const tryHit=(e,x,y,z)=>{const dx=x-en.g.position.x,dz=z-en.g.position.z,d=Math.hypot(dx,dz);
-    if(d<w.range+0.35&&Math.abs(y-en.y)<1.9&&(d<0.5||(dx*fx+dz*fz)/d>dotMin)&&lineOfSight(bO.set(en.g.position.x,en.y+1.3,en.g.position.z),bTP.set(x,y+1.1,z))){botHurt(en,e,dm,false,bTP.set(x,y+1.1,z),w);if(w.steal)healed+=dm*w.steal;}};
+    if(d<w.range+0.35&&Math.abs(y-en.y)<1.9&&(d<0.5||(dx*fx+dz*fz)/d>dotMin)&&lineOfSight(bO.set(en.g.position.x,en.y+1.3,en.g.position.z),bTP.set(x,y+1.1,z))){botHurt(en,e,dm,false,bTP.set(x,y+1.1,z),w);if(w.steal)healed+=dm*w.steal;if(w.wave)phxBH.push(e);}};
   if(meAlive()&&hostileId(sid,0))tryHit(P,P.pos.x,P.pos.y,P.pos.z);
   for(const b of enemies){if(b===en||b.dead||b.decor||!hostileId(sid,b.sid))continue;tryHit(b,b.g.position.x,b.y,b.g.position.z);}
   if(healed)en.hp=Math.min(en.maxHp,en.hp+healed);
   if(Math.hypot(P.pos.x-en.g.position.x,P.pos.z-en.g.position.z)<14)sfx.swing();
+  if(w.wave){const q=phxLaunch(en.g.position.x,en.y,en.g.position.z,fx,fz,sid,en,true,PHX.d*en.sk.dmg);if(q&&q.on)for(const e of phxBH)q.hit.push(e);}// a target the sword just struck isn't hit again by this swing's wave (keeps the 85 per-swing bot cap)
 }
 // nearest usable health pickup (fixed pickup spots are owned by the match code; only kind/m/visibility are read here)
 function botPickup(en,kind,maxD){let best=null,bd=maxD;for(const p of pickups){if(p.kind!==kind||!p.m||p.m.visible===false||p.taken||p.respawnT>0||p===en.hpkBan)continue;
@@ -6282,7 +6401,7 @@ function botPoseUI(en,dt,i,moved,speed,mv){const g=en.g,cw=en.cw;
     // pose: legs walk, right arm + weapon follow the aim pitch; melee = per-kind swing keys (botMelPose)
     en.walk+=dt*speed*mv*2.6*(moved?1:0);
     en.legL.rotation.x=Math.sin(en.walk)*0.7;en.legR.rotation.x=-Math.sin(en.walk)*0.7;
-    if(cw.melee)botMelPose(en,cw,dt);else en.aim.rotation.set(-en.pitch-(en.rel>0?0.5:0),0,0);
+    if(cw.melee)botMelPose(en,cw,dt);else if(cw.twin&&en.aimL){const px=-en.pitch-(en.rel>0?0.5:0),kk=en.flashT>0?0.18:0;en.aim.rotation.set(px-(en.twS?0:kk),-0.06,0);en.aimL.rotation.set(px-(en.twS?kk:0),0.06,0);}else en.aim.rotation.set(-en.pitch-(en.rel>0?0.5:0),0,0);
     if(en.flinch>0||en.headKick>0){en.flinch=Math.max(0,en.flinch-dt);en.headKick=Math.max(0,en.headKick-dt);}en.body.rotation.x=-en.flinch*2;en.head.rotation.x=-en.flinch*2-en.headKick*3.5;
     en.flash-=dt;const fl=en.flash>0?0xffffff:0;en.bm.emissive.setHex(fl);en.hm.emissive.setHex(fl);
     // overhead UI: health bar + marker for opponents only; enemy name tags show while they can see you
@@ -6412,7 +6531,7 @@ function ngInterp(en,o){const b=en.nbuf;if(!b||!b.length)return false;const n=b.
   o.yaw=A.yaw+Math.atan2(Math.sin(B.yaw-A.yaw),Math.cos(B.yaw-A.yaw))*Math.min(k,1);o.pitch=A.pitch+(B.pitch-A.pitch)*ky;return true;}
 // puppet frame (from updBots): interpolated pose; host also runs regen / spawn protection / kill credit timers for remote humans
 function netDrive(en,dt,i){const g=en.g,host=ngHost();
-  en.firedT+=dt;if(en.flashT>0&&(en.flashT-=dt)<=0&&en.cwm&&en.cwm.flash)en.cwm.flash.visible=false;if(en.swing>0)en.swing-=dt;
+  en.firedT+=dt;if(en.flashT>0&&(en.flashT-=dt)<=0&&en.cwm&&en.cwm.flash)en.cwm.flash.visible=false;if(en.swing>0){en.swing-=dt;if(en.mwv>0&&(en.mwv-=dt)<=0&&en.cw.wave)phxLaunch(g.position.x,en.y,g.position.z,Math.sin(g.rotation.y),Math.cos(g.rotation.y),en.sid,en,false,0);}
   if(host){en.hurtT+=dt;if(en.nLastT>0)en.nLastT-=dt;if(en.prot>0)en.prot-=dt;if(en.hurtT>5&&en.hp<en.maxHp*0.5)en.hp=Math.min(en.maxHp*0.5,en.hp+dt*3);}
   en.pbT=(en.pbT||0)+dt;g.visible=!(en.prot>0)||Math.floor((host?en.prot:en.pbT)*12)%2===0;
   const ox=g.position.x,oz=g.position.z;let moved=false,sp=0;
@@ -6439,7 +6558,7 @@ function ngBlastHuman(en,pos,dmg,radius,small,selfMul,by,wid){const pc=ngBp.set(
   let pv=null;if(!small){const aw=ngBa.copy(pc).sub(pos);aw.y=0;if(aw.lengthSq()<1e-4)aw.set(1,0,0);aw.normalize();const k=9*(1-pd/radius)*Math.max(selfMul,0.35);pv={x:aw.x*k,y:6*(1-pd/radius*0.5),z:aw.z*k};}
   netHurtHuman(en,dmg*(small?0.7:0.6)*(1-pd/radius)*selfMul,false,by,wid,pos,pv);}
 // client: own hit on a puppet → 'h' (fx bits: 1 slow, 2 burn, 4 steal)
-function ngReportHit(en,dmg,head,point,kb,w){const fx=(w&&w.slow?1:0)|(w&&w.burn&&w.dmg?2:0)|(w&&w.steal?4:0);
+function ngReportHit(en,dmg,head,point,kb,w){const fx=(w&&w.slow?1:0)|(w&&w.burn&&w.dmg?2:0)|(w&&w.steal?4:0)|(w&&w.wv?8:0);
   ngE(['h',ngL(en.sid),Math.round(dmg*10)/10,head?1:0,(w&&w.id)||'',Math.round((kb||0)*100)/100,point?ngQ(point.x):0,point?ngQ(point.y):0,point?ngQ(point.z):0,fx]);}
 // host validation of a guest's hit report (deliberately loose; failures are dropped with a console warning)
 function ngDpsCap(s){if(s._dps)return s._dps;let m=0;
@@ -6467,7 +6586,7 @@ function ngApplyHit(g,ev){if(!netValidateHit(g,ev))return;
   if(vn===0)hurtPlayer(dmg,a.g.position,g,wid,head);
   else{const ve=MP.slots[vn].ent;
     if(ve.human)netHurtHuman(ve,dmg,head,g,wid,a.g.position,null);
-    else damageEnemy(ve,dmg,head,new V3(ev[6]/100,ev[7]/100,ev[8]/100),Math.max(0,Math.min(3,ev[5])),W0?{id:wid,dmg:W0.dmg,cone:W0.cone,slow:!!(fx&1&&W0.slow),burn:!!(fx&2&&W0.burn)}:{id:wid},false,g);}
+    else damageEnemy(ve,dmg,head,new V3(ev[6]/100,ev[7]/100,ev[8]/100),Math.max(0,Math.min(3,ev[5])),W0?{id:wid,dmg:fx&8&&W0.wave?PHX_W.dmg:W0.dmg,cone:W0.cone,slow:!!(fx&1&&W0.slow),burn:!!(fx&2&&W0.burn)}:{id:wid},false,g);}
   if(fx&4&&W0&&W0.steal&&!a.dead)a.hp=Math.min(a.maxHp,a.hp+dmg*W0.steal);}
 // client: the host says we were hurt (HP / armor are the host's numbers; the push comes from blasts)
 function netOnHurt(ev){if(state!=='play'||P.dead)return;
@@ -6496,9 +6615,10 @@ function netOnFire(ev){const lid=ngL(ev[1]|0);if(lid===0)return;const s=MP.slots
   const pd=Math.hypot(P.pos.x-en.g.position.x,P.pos.z-en.g.position.z);
   if(wid==='grenade'){if(a.length>=3){const m=new THREE.Mesh(grenGeo,grenMat);m.position.copy(o);scene.add(m);grenades.push({m,v:new V3(a[0]/100,a[1]/100,a[2]/100),fuse:1.6,cos:true,by:lid});if(pd<20)sfx.swing();}return;}
   const w=W(wid);if(!w)return;if(en.cw!==w)botEquip(en,w.id);
-  if(w.melee){const T=melT(w);en.swing=en.swingT=T;en.mhit=0;if(pd<14)sfx.swing();return;}
+  if(w.melee){const T=melT(w);en.swing=en.swingT=T;en.mhit=0;en.mwv=w.wave?T*melSty(w).se:0;if(pd<14)sfx.swing();return;}
   if(en.cwm&&en.cwm.flash&&!w.cone){en.cwm.flash.visible=true;en.cwm.flash.rotation.z=Math.random()*3;en.flashT=0.05;}
   if(botSnd<=0&&pd<40&&!w.cone){sfx.enemyShot(pd);botSnd=0.05;}
+  if(w.twin){en.twS=en.twS?0:1;const m=en.cwm;if(m&&m.flash&&m.gL)(en.twS?m.gL:m.g).add(m.flash);}// twin: alternate hands (cosmetic)
   const mz=botMuzzle(en,new V3()),col=w.tracer||0xffee88,hum=!s.isBot;
   if(w.rocket){for(let i=0;i+2<a.length;i+=3){const v=new V3(a[i]/100,a[i+1]/100,a[i+2]/100),d=v.clone().normalize(),st=hum?o.clone().addScaledVector(d,0.6):o.clone();
       const m=makeRocket(!!w.rocket.big);if(w.rocket.big)m.scale.setScalar(2.2);else if((w.rocket.multi||1)>1)m.scale.setScalar(0.7);
@@ -6873,7 +6993,7 @@ function simStep(dt,rdt,now){
     setS('cross','--sp',Math.round(3+(w.melee?3:(w.spr||0.004)*(P.onGround?1:1.7)*260))+'px');setS('cross','opacity',P.reloading>0?'0.35':'1');
     tickMatch(dt);
     if(state==='play')(typeof updBots==='function'?updBots:updEnemies)(dt);
-    updProjectiles(dt);updShocks(dt);updPickups(dt);
+    updProjectiles(dt);updShocks(dt);phxUpd(dt);updPickups(dt);
     P.regenT-=dt;if(!P.dead&&P.regenT<=0&&P.hp<P.maxHp*0.5){P.hp=Math.min(P.maxHp*0.5,P.hp+dt*3);updHUD();}
     if(P.hurtT>0){P.hurtT-=dt;if(P.hurtT<=0)$('dmg').style.opacity=0;}
     {const f=P.hp/P.maxHp,low=P.hp>0&&f<0.3;
